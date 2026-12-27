@@ -1,0 +1,36 @@
+import Image from "next/image";
+import { hospital } from "@/lib/site";
+
+type LogoProps = {
+  /** Tailwind height utility for the full logo canvas, e.g. `h-[60px]`. Width follows the original 3:2 aspect ratio. */
+  className?: string;
+  alt?: string;
+  loading?: "eager" | "lazy";
+};
+
+/**
+ * Official Mane Hospital & Diabetes Care Unit logo.
+ *
+ * Renders the original supplied artwork `public/images/hospital-logo.png`
+ * (1536×1024, transparent RGBA) directly — no recreation, recolouring or
+ * distortion. The full transparent canvas is kept with `object-contain`, so
+ * proportions and clarity match the source file; the height utilities choose a
+ * size that keeps the visible lockup balanced in the header and drawer.
+ */
+export function Logo({
+  className = "h-[60px]",
+  alt = `${hospital.name} — logo`,
+  loading = "eager",
+}: LogoProps) {
+  return (
+    <Image
+      src="/images/hospital-logo.png"
+      alt={alt}
+      width={1536}
+      height={1024}
+      loading={loading}
+      sizes="(min-width: 1280px) 144px, (min-width: 1200px) 138px, (min-width: 640px) 102px, (min-width: 380px) 90px, 84px"
+      className={`${className} w-auto shrink-0 select-none object-contain`}
+    />
+  );
+}

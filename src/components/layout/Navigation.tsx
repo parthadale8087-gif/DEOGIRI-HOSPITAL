@@ -1,0 +1,121 @@
+"use client";
+
+import { primaryNavigation, type NavItem } from "@/lib/site";
+import { useLanguage } from "@/lib/language";
+
+type NavigationProps = {
+  variant?: "desktop" | "mobile";
+  /** Called after a live navigation link is activated (used to close the mobile menu). */
+  onNavigate?: () => void;
+  className?: string;
+  /** Labels to exclude from rendering (e.g. Location when shown elsewhere). */
+  exclude?: readonly string[];
+};
+
+const desktopItemBase =
+  "relative inline-flex items-center whitespace-nowrap py-2 font-sans text-[11px] font-bold uppercase leading-none tracking-[0.11em] transition-colors duration-200 after:absolute after:bottom-0 after:left-1/2 after:h-[2px] after:-translate-x-1/2 after:rounded-full after:bg-primary after:transition-[width] after:duration-300 after:content-[''] xl:text-[11.5px] xl:tracking-[0.115em]";
+
+function desktopItemClasses(item: NavItem): string {
+  if (!item.href) {
+    // Section reserved for a future stage: visible for the layout, but not a broken link.
+    return `${desktopItemBase} cursor-default text-navy/70 after:hidden`;
+  }
+
+  return item.current
+    ? `${desktopItemBase} text-primary after:w-6`
+    : `${desktopItemBase} text-navy/80 after:w-0 hover:text-primary hover:after:w-6`;
+}
+
+const mobileItemBase =
+  "flex w-full items-center justify-between gap-3 py-[17px] text-left font-sans text-[15px] font-semibold uppercase leading-none tracking-[0.13em] transition-colors duration-200";
+
+function mobileItemClasses(item: NavItem): string {
+  if (!item.href) return `${mobileItemBase} cursor-default text-navy/60`;
+
+  return item.current
+    ? `${mobileItemBase} text-primary`
+    : `${mobileItemBase} text-navy hover:text-primary`;
+}
+
+/**
+ * Primary navigation shared by the desktop header and the mobile drawer.
+ *
+ * Items without an `href` are sections planned for later stages. They render as
+ * disabled controls instead of dead links; wiring one up only requires moving
+ * its reserved `plannedHref` anchor into `href` in `src/lib/site.ts`.
+ */
+export function Navigation({
+  variant = "desktop",
+  onNavigate,
+  className,
+  exclude,
+}: NavigationProps) {
+  const { t } = useLanguage();
+  const isMobile = variant === "mobile";
+  const excluded = new Set(exclude ?? []);
+
+  return (
+    <nav aria-label="Primary" className={className}>
+      <ul
+        className={
+          isMobile
+            ? "flex flex-col"
+            : "flex items-center gap-x-5 xl:gap-x-7 2xl:gap-x-8"
+        }
+      >
+        {primaryNavigation
+          .filter((item) => !excluded.has(item.label))
+          .map((item) => (
+          <li
+            key={item.label}
+            className={
+              isMobile
+                ? "border-b border-line/80 last:border-b-0"
+                : "flex items-center"
+            }
+          >
+            {item.href ? (
+              <a
+                href={item.href}
+                aria-current={item.current ? "page" : undefined}
+                onClick={onNavigate}
+                className={
+                  isMobile ? mobileItemClasses(item) : desktopItemClasses(item)
+                }
+              >
+                <span>{t(`nav${item.label.replace(/\s+/g, '')}`)}</span>
+                {isMobile && item.current ? (
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 rounded-full bg-accent"
+                  />
+                ) : null}
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                title={t("navComingSoon")}
+                data-planned-href={item.plannedHref}
+                aria-label={`${t(`nav${item.label.replace(/\s+/g, '')}`)} (${t("navComingSoon")})`}
+                className={
+                  isMobile ? mobileItemClasses(item) : desktopItemClasses(item)
+                }
+              >
+                <span>{t(`nav${item.label.replace(/\s+/g, '')}`)}</span>
+                {isMobile ? (
+                  <span
+                    aria-hidden="true"
+                    className="rounded-full bg-cream px-2.5 py-1.5 text-[9px] font-bold leading-none tracking-[0.14em] text-muted ring-1 ring-line"
+                  >
+                    {t("navSoon")}
+                  </span>
+                ) : null}
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
