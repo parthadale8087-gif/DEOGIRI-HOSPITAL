@@ -17,10 +17,6 @@ export function DoctorQualificationCard({
   qualification: DoctorQualification;
 }) {
   const { t } = useLanguage();
-  const label =
-    qualification.name === "Diploma"
-      ? t("doctorQualificationsPlaceholder")
-      : qualification.name;
 
   return (
     <div className="flex items-center gap-4 rounded-[20px] border border-line bg-white p-5 shadow-panel ring-1 ring-navy/[0.04] sm:gap-5 sm:p-6">
@@ -32,7 +28,7 @@ export function DoctorQualificationCard({
       </span>
       <div className="min-w-0">
         <h4 className="font-display text-[21px] font-semibold leading-none tracking-[-0.01em] text-navy sm:text-[23px]">
-          {label}
+          {qualification.name}
         </h4>
         <p className="mt-2 text-[9.5px] font-bold uppercase leading-none tracking-[0.13em] text-muted sm:text-[10px]">
           {t("doctorQualificationListedLabel")}

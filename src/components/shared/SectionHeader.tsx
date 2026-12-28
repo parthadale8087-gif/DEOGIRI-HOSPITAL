@@ -3,9 +3,9 @@
 import { useLanguage } from "@/lib/language";
 
 /**
- * Shared section header: crimson-dash eyebrow + serif heading.
- * Keeps the About Hospital and Doctor Profile headings visually consistent
- * with the editorial style established on the homepage hero.
+ * Shared section header: blue-dash eyebrow + serif heading.
+ * Keeps section headings visually consistent with the editorial style
+ * established on the homepage hero.
  */
 export function SectionHeader({
   eyebrowKey,

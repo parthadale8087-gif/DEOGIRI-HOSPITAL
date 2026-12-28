@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { hospital, seo, siteUrl } from "@/lib/site";
+import { assets, hospital, seo, siteUrl } from "@/lib/site";
 import { LanguageProvider } from "@/lib/language";
 import { HtmlShell } from "./HtmlShell";
 import "./globals.css";
@@ -33,10 +33,10 @@ export const metadata: Metadata = {
     description: seo.description,
     images: [
       {
-        url: "/images/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: seo.ogImageAlt,
+        url: assets.hospitalLogo.src,
+        width: assets.hospitalLogo.width,
+        height: assets.hospitalLogo.height,
+        alt: assets.hospitalLogo.alt,
       },
     ],
   },
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: seo.title,
     description: seo.description,
-    images: [{ url: "/images/og-image.png", alt: seo.ogImageAlt }],
+    images: [{ url: assets.hospitalLogo.src, alt: assets.hospitalLogo.alt }],
   },
   robots: {
     index: true,
@@ -55,6 +55,19 @@ export const metadata: Metadata = {
     address: false,
     email: false,
   },
+  icons: [
+    {
+      url: "/icon.png",
+      sizes: "128x128",
+      type: "image/png",
+    },
+    {
+      url: "/apple-icon.png",
+      sizes: "180x180",
+      type: "image/png",
+      rel: "apple-touch-icon",
+    },
+  ],
 };
 
 export const viewport: Viewport = {

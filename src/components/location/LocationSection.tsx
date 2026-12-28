@@ -1,79 +1,89 @@
 "use client";
 
 import {
-  ArrowRight,
   ArrowUpRight,
   MapPin,
   Navigation,
   Phone,
   PhoneCall,
 } from "lucide-react";
-import {
-  externalLinkProps,
-  googleMaps,
-  hospital,
-} from "@/lib/site";
-import { pillButtonBase, primaryPill, secondaryPill } from "@/lib/styles";
+import { hospital } from "@/lib/site";
 import { SectionHeader } from "@/components/shared/SectionHeader";
+import { pillButtonBase, primaryPill, secondaryPill } from "@/lib/styles";
 import { useLanguage } from "@/lib/language";
 
 /**
- * Location section (#location) — the last main content section before the
- * Footer.
+ * Location section (#location).
  *
- * Uses only approved public facts from src/lib/site.ts. The location card and
- * the "Get Directions" action open the hospital's configurable Google Maps
- * destination directly (app where supported, otherwise the browser) with safe
- * external-link attributes. No exact plot/house number is published because
- * listings conflict, and no invented coordinates or fake map are shown.
+ * Presents Tawde Hospital's location using only approved public facts from
+ * src/lib/site.ts: the general address and the supplied map coordinates.
+ * No invented plot/house number and no fabricated map marker are shown.
+ *
+ * Google Maps is reached through a genuine coordinates-based directions URL
+ * (no API key, no invented Place ID) that opens in a new tab. No map is
+ * embedded, avoiding an unauthorised API key and keeping the pin dependent on
+ * hospital confirmation of positional accuracy.
  */
 export function LocationSection() {
   const { t } = useLanguage();
+
+  const { latitude, longitude } = hospital.coordinates;
+
+  /** Google Maps directions destination built from the supplied coordinates. */
+  const coordinatesDirectionsUrl =
+    `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${latitude},${longitude}`)}`;
+
+  /** Google Maps search for the hospital's general address. */
+  const coordinatesPlaceUrl =
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `${hospital.name}, ${hospital.addressLines.join(" ")}`,
+    )}`;
 
   return (
     <section
       id="location"
       aria-labelledby="location-heading"
-      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#faf7f2_100%)] py-16 sm:py-20 lg:py-24 scroll-margin-[7rem]"
+      className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20 scroll-margin-[7rem] bg-mist"
     >
       <LocationBackdrop />
 
       <div className="site-container relative z-10">
-        <div className="grid grid-cols-1 gap-y-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-x-12 xl:gap-x-16">
+        <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-x-10 xl:gap-x-12">
           {/* Left column — heading, supporting text, phone and directions CTA */}
           <div>
             <SectionHeader
               eyebrowKey="locationEyebrow"
               headingKey="locationHeading"
               headingId="location-heading"
-              className="mb-5"
+              className="mb-4"
             />
 
             <p className="max-w-[31rem] text-[15.5px] leading-[1.75] text-ink sm:text-[16.5px]">
               {t("locationIntro")}
             </p>
 
-            <div className="mt-8 border-t border-line pt-6 sm:mt-9 sm:pt-7">
+            <div className="mt-6 border-t border-line pt-4 sm:mt-7 sm:pt-5">
               <p className="text-[10px] font-bold uppercase leading-none tracking-[0.14em] text-muted sm:text-[10.5px]">
                 {t("contactPhoneLabel")}
               </p>
               <a
                 href={hospital.phoneHref}
-                className="mt-2.5 inline-flex items-center gap-2.5 font-display text-[24px] font-semibold leading-none tracking-[-0.015em] text-navy underline-offset-4 transition-colors duration-200 hover:text-primary hover:underline sm:text-[27px]"
+                className="mt-2.5 inline-flex items-center gap-2.5 font-display text-[24px] font-semibold leading-none tracking-[-0.015em] text-navy underline-offset-4 transition-colors duration-200 hover:text-primary underline-offset-4 sm:text-[27px]"
               >
                 <Phone
                   aria-hidden="true"
-                  className="size-5 shrink-0 text-accent sm:size-[22px]"
+                  className="size-5 shrink-0 text-primary sm:size-[22px]"
                   strokeWidth={1.9}
                 />
                 <span className="whitespace-nowrap">{hospital.phoneDisplay}</span>
               </a>
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
-                href={googleMaps.directionsUrl}
-                {...externalLinkProps}
+                href={coordinatesDirectionsUrl}
+                rel="noopener noreferrer"
+                target="_blank"
                 aria-label={`${t("getDirections")} — ${hospital.name} (Google Maps)`}
                 className={`${pillButtonBase} ${primaryPill} h-[52px] w-full shrink-0 gap-2.5 px-7 text-[12px] sm:h-[54px] sm:w-auto sm:px-8 sm:text-[12.5px]`}
               >
@@ -91,7 +101,7 @@ export function LocationSection() {
               >
                 <PhoneCall
                   aria-hidden="true"
-                  className="size-[17px] shrink-0 text-accent"
+                  className="size-[17px] shrink-0 text-primary"
                   strokeWidth={2}
                 />
                 <span className="whitespace-nowrap">{t("callHospital")}</span>
@@ -102,10 +112,11 @@ export function LocationSection() {
           {/* Right column — clickable location/address card */}
           <div>
             <a
-              href={googleMaps.placeUrl}
-              {...externalLinkProps}
+              href={coordinatesPlaceUrl}
+              rel="noopener noreferrer"
+              target="_blank"
               aria-label={`${t("openInGoogleMaps")} — ${t("hospitalAddressLabel")}: ${hospital.name}, ${hospital.locationAddressLines.join(", ")}`}
-              className="group relative block overflow-hidden rounded-[28px] border border-line bg-white p-7 shadow-panel ring-1 ring-navy/[0.04] transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-float sm:p-9 lg:p-10"
+              className="group relative block overflow-hidden rounded-[28px] border border-line bg-white p-7 sm:p-9 shadow-panel ring-1 ring-navy/[0.04] transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-float"
             >
               <LocationCardDecor />
 
@@ -114,7 +125,7 @@ export function LocationSection() {
                   <div className="flex items-center gap-3.5 sm:gap-4">
                     <span
                       aria-hidden="true"
-                      className="flex size-12 shrink-0 items-center justify-center rounded-full bg-blush text-accent ring-1 ring-accent/10 sm:size-14"
+                      className="flex size-12 shrink-0 items-center justify-center rounded-full bg-tint text-primary ring-1 ring-line-blue sm:size-14"
                     >
                       <MapPin
                         className="size-[22px] sm:size-6"
@@ -135,11 +146,14 @@ export function LocationSection() {
                     aria-hidden="true"
                     className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-tint text-primary ring-1 ring-line-blue transition-colors duration-200 group-hover:bg-primary group-hover:text-white sm:flex"
                   >
-                    <ArrowUpRight className="size-[18px]" strokeWidth={1.9} />
+                    <ArrowUpRight
+                      className="size-[18px]"
+                      strokeWidth={1.9}
+                    />
                   </span>
                 </div>
 
-                <div className="mt-6 border-t border-line pt-6 sm:mt-7 sm:pt-7">
+                <div className="mt-5 border-t border-line pt-4 sm:mt-6 sm:pt-5">
                   <address className="not-italic">
                     {hospital.locationAddressLines.map((line, index) => (
                       <span
@@ -156,7 +170,7 @@ export function LocationSection() {
                   </address>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between gap-4 border-t border-line pt-5 sm:mt-7">
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4 sm:mt-6">
                   <span className="inline-flex items-center gap-2 text-[10.5px] font-bold uppercase leading-none tracking-[0.12em] text-primary sm:text-[11px]">
                     <MapPin
                       aria-hidden="true"
@@ -165,7 +179,7 @@ export function LocationSection() {
                     />
                     {t("openInGoogleMaps")}
                   </span>
-                  <ArrowRight
+                  <ArrowUpRight
                     aria-hidden="true"
                     className="size-4 shrink-0 text-primary transition-transform duration-200 group-hover:translate-x-1"
                     strokeWidth={2}
@@ -180,15 +194,15 @@ export function LocationSection() {
   );
 }
 
-/** Subtle brand-coloured glows and a fine corner dot matrix — no fake map. */
+/** Subtle healthcare-blue decorative glows — no fake map. */
 function LocationBackdrop() {
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
-      <div className="absolute -top-32 -right-24 size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(10,61,130,0.10)_0%,rgba(10,61,130,0)_58%)]" />
-      <div className="absolute -bottom-28 left-[-8%] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(200,16,46,0.07)_0%,rgba(200,16,46,0)_60%)]" />
+      <div className="absolute -top-32 -right-24 size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(8,103,169,0.10)_0%,rgba(8,103,169,0)_58%)]" />
+      <div className="absolute -bottom-28 left-[-8%] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(26,130,189,0.07)_0%,rgba(26,130,189,0)_60%)]" />
     </div>
   );
 }
@@ -200,7 +214,7 @@ function LocationCardDecor() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      <div className="absolute -right-24 -top-28 size-80 rounded-full bg-[radial-gradient(circle,rgba(28,126,214,0.10)_0%,rgba(28,126,214,0)_65%)]" />
+      <div className="absolute -right-24 -top-28 size-80 rounded-full bg-[radial-gradient(circle,rgba(26,130,189,0.10)_0%,rgba(26,130,189,0)_65%)]" />
       <svg
         viewBox="0 0 240 240"
         fill="none"
@@ -217,7 +231,7 @@ function LocationCardDecor() {
           cx="120"
           cy="120"
           r="82"
-          stroke="rgba(200,16,46,0.13)"
+          stroke="rgba(26,130,189,0.13)"
           strokeWidth="1.5"
           strokeDasharray="4 8"
           strokeLinecap="round"

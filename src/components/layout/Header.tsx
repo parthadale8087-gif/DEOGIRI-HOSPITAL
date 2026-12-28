@@ -13,7 +13,11 @@ import { HeaderAppointmentButton } from "./HeaderAppointmentButton";
  * items), appointment enquiry button and language switcher (right).
  * A soft shadow appears once the page is scrolled.
  */
-export function Header() {
+export function Header({
+  activeSection,
+}: {
+  activeSection: string | null;
+}) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -48,13 +52,14 @@ export function Header() {
         <Navigation
           variant="desktop"
           className="hidden min-w-0 flex-1 justify-center nav:flex"
+          activeSection={activeSection}
         />
 
         {/* Right side: appointment button then language selector. */}
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-4 nav:gap-5">
           <HeaderAppointmentButton />
           <LanguageSwitcher />
-          <ResponsiveMobileMenu />
+          <ResponsiveMobileMenu activeSection={activeSection} />
         </div>
       </div>
     </header>

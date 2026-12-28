@@ -1,45 +1,40 @@
 "use client";
 
 import Image from "next/image";
-import { HeartPulse, MapPin, Phone, Stethoscope } from "lucide-react";
-import { doctor, hospital } from "@/lib/site";
+import { Hospital, MapPin, Phone } from "lucide-react";
+import { assets, hospital } from "@/lib/site";
 import { useLanguage } from "@/lib/language";
 
 type InfoRow = {
   labelKey: string;
   value: string;
-  Icon: typeof HeartPulse;
-  tone?: "blue" | "accent";
+  Icon: typeof Hospital;
   link?: boolean;
 };
 
 /**
  * Hospital-information card for the About Hospital section.
- * Built only from Mane tokens: a white panel, thin border, subtle shadow and
- * tinted circular icon badges — matching the homepage information strip.
+ *
+ * A white panel, thin border, subtle shadow and tinted circular icon badges —
+ * matching the homepage information strip. Built only from approved Tawde
+ * facts: name, type, general address and public telephone number.
  */
 export function HospitalInformationCard() {
   const { t } = useLanguage();
 
   const rows: readonly InfoRow[] = [
     {
-      labelKey: "stripPrimaryFocus",
-      value: hospital.primaryFocus,
-      Icon: HeartPulse,
-      tone: "accent",
+      labelKey: "cardHospitalType",
+      value: hospital.type,
+      Icon: Hospital,
     },
     {
-      labelKey: "stripListedMedicalSpeciality",
-      value: doctor.listedSpeciality,
-      Icon: Stethoscope,
-    },
-    {
-      labelKey: "stripLocation",
+      labelKey: "cardAddress",
       value: hospital.addressLines.join(" "),
       Icon: MapPin,
     },
     {
-      labelKey: "contactHospital",
+      labelKey: "cardTelephone",
       value: hospital.phoneDisplay,
       Icon: Phone,
       link: true,
@@ -47,35 +42,34 @@ export function HospitalInformationCard() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-[26px] border border-line bg-white p-7 shadow-panel ring-1 ring-navy/[0.04] sm:p-8 lg:p-9">
-      <div className="flex items-center gap-4 sm:gap-5">
+    <div className="overflow-hidden rounded-[24px] border border-line bg-white p-6 shadow-panel ring-1 ring-navy/[0.04] sm:p-7 lg:p-8">
+      <div className="flex items-center gap-3 sm:gap-3.5">
         <span
           aria-hidden="true"
-          className="flex size-14 shrink-0 items-center justify-center rounded-full bg-tint ring-1 ring-line-blue sm:size-16"
+          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-tint ring-1 ring-line-blue sm:size-14"
         >
           <Image
-            src="/images/mane-logo-emblem.png"
-            alt=""
-            width={360}
-            height={406}
+            src={assets.hospitalEmblem.src}
+            alt={assets.hospitalEmblem.alt}
+            width={assets.hospitalEmblem.width}
+            height={assets.hospitalEmblem.height}
             sizes="56px"
             className="h-[70%] w-auto shrink-0 select-none object-contain"
           />
         </span>
         <div className="min-w-0">
-          <p className="font-display text-[18px] font-semibold leading-[1.15] tracking-[-0.01em] text-navy sm:text-[20px]">
+          <p className="font-display text-[17px] font-semibold leading-[1.15] tracking-[-0.01em] text-navy sm:text-[19px]">
             {hospital.name}
           </p>
-          <p className="mt-1.5 text-[10px] font-bold uppercase leading-none tracking-[0.14em] text-primary sm:text-[10.5px]">
+          <p className="mt-1 text-[10px] font-bold uppercase leading-none tracking-[0.14em] text-primary sm:text-[10.5px]">
             {hospital.locationShort}
           </p>
         </div>
       </div>
 
-      <dl className="mt-7 space-y-4 border-t border-line pt-6 sm:mt-8 sm:space-y-5 sm:pt-7">
+      <dl className="mt-6 space-y-3 border-t border-line pt-5 sm:mt-7 sm:space-y-4 sm:pt-6">
         {rows.map((row) => {
           const Icon = row.Icon;
-          const isAccent = row.tone === "accent";
 
           return (
             <div
@@ -84,11 +78,7 @@ export function HospitalInformationCard() {
             >
               <span
                 aria-hidden="true"
-                className={`mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full ring-1 sm:size-10 ${
-                  isAccent
-                    ? "bg-blush text-accent ring-accent/10"
-                    : "bg-tint text-primary ring-line-blue"
-                }`}
+                className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full ring-1 sm:size-10 bg-tint text-primary ring-line-blue"
               >
                 <Icon className="size-[17px] sm:size-[18px]" strokeWidth={1.8} />
               </span>

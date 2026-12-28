@@ -7,9 +7,9 @@
 export const pillButtonBase =
   "inline-flex items-center justify-center gap-2.5 rounded-full text-center font-sans font-bold uppercase leading-none transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out motion-safe:hover:-translate-y-0.5";
 
-/** Signature Mane crimson action — used for primary "Contact Hospital" actions. */
+/** Tawde primary action — deep healthcare blue, used for primary "Call Hospital" actions. */
 export const primaryPill =
-  "bg-accent text-white shadow-cta hover:bg-accent-strong";
+  "bg-primary text-white shadow-cta-blue hover:bg-primary-strong";
 
 /** Quiet secondary action on light surfaces. */
 export const secondaryPill =

@@ -1,10 +1,10 @@
 "use client";
 
 import {
-  HeartPulse,
   Hospital,
   MapPin,
   Stethoscope,
+  User,
   type LucideIcon,
 } from "lucide-react";
 import { doctor, hospital } from "@/lib/site";
@@ -14,11 +14,9 @@ type InfoItem = {
   icon: LucideIcon;
   labelKey: string;
   value: string;
-  /** Optional tone override for the icon badge. */
-  tone?: "blue" | "accent";
 };
 
-/** The four approved Stage 1 facts — no statistics, fees, timings or claims. */
+/** The four approved Stage 2 facts — no statistics, fees, timings or claims. */
 const infoItems: readonly InfoItem[] = [
   {
     icon: Hospital,
@@ -26,10 +24,9 @@ const infoItems: readonly InfoItem[] = [
     value: hospital.name,
   },
   {
-    icon: HeartPulse,
-    labelKey: "stripPrimaryFocus",
-    value: hospital.primaryFocus,
-    tone: "accent",
+    icon: User,
+    labelKey: "stripAssociatedDoctor",
+    value: doctor.name,
   },
   {
     icon: Stethoscope,
@@ -45,8 +42,8 @@ const infoItems: readonly InfoItem[] = [
 
 /**
  * Floating white information panel that overlaps the lower boundary of the
- * hero. Values use the Mane display serif; icons sit in tinted circular badges.
- * Four equal-width columns at xl keep the facts balanced and aligned.
+ * hero. Values use the brand display serif; icons sit in tinted circular
+ * badges. Four equal-width columns at xl keep the facts balanced and aligned.
  */
 export function InformationStrip() {
   const { t } = useLanguage();
@@ -60,7 +57,6 @@ export function InformationStrip() {
         <dl className="grid grid-cols-1 overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#ffffff_0%,#fdfcf9_100%)] shadow-panel ring-1 ring-navy/[0.06] sm:grid-cols-2 sm:rounded-[30px] xl:grid-cols-4">
           {infoItems.map((item, index) => {
             const Icon = item.icon;
-            const isAccent = item.tone === "accent";
             const label = t(item.labelKey);
 
             return (
@@ -75,16 +71,9 @@ export function InformationStrip() {
               >
                 <span
                   aria-hidden="true"
-                  className={`flex size-12 shrink-0 items-center justify-center rounded-full ring-1 xl:size-[50px] ${
-                    isAccent
-                      ? "bg-blush text-accent ring-accent/10"
-                      : "bg-tint text-primary ring-line-blue"
-                  }`}
+                  className="flex size-12 shrink-0 items-center justify-center rounded-full ring-1 xl:size-[50px] bg-tint text-primary ring-line-blue"
                 >
-                  <Icon
-                    className="size-[22px] xl:size-[23px]"
-                    strokeWidth={1.7}
-                  />
+                  <Icon className="size-[22px] xl:size-[23px]" strokeWidth={1.7} />
                 </span>
 
                 <div className="min-w-0">

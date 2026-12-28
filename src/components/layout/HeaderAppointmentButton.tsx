@@ -1,22 +1,26 @@
 "use client";
 
 import { Send } from "lucide-react";
-import { whatsappUrl } from "@/lib/site";
+import { whatsappUrlOrNull } from "@/lib/site";
 import { pillButtonBase, primaryPill } from "@/lib/styles";
 import { useLanguage } from "@/lib/language";
 
 /**
- * Header appointment enquiry call to action — opens WhatsApp with a
- * pre-filled appointment enquiry message. Preserves the existing red pill
- * button's styling, dimensions, typography, border radius and visual
- * appearance; only the label, icon and destination URL change.
+ * Header appointment enquiry call to action.
+ *
+ * Opens WhatsApp with a pre-filled appointment enquiry message addressed to
+ * Tawde Hospital. Uses the established primary blue pill style. The label is
+ * "Appointment Enquiry" — never "Book Now", because no confirmed booking
+ * system exists. WhatsApp is rendered regardless of confirmation status;
+ * manual verification with the hospital is required.
  */
 export function HeaderAppointmentButton() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const url = whatsappUrlOrNull(language);
 
   return (
     <a
-      href={whatsappUrl()}
+      href={url}
       rel="noopener noreferrer"
       target="_blank"
       aria-label={t("headerAppointmentEnquiry")}

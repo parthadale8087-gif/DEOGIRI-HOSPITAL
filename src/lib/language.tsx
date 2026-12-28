@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Client-side language state for the Mane Hospital bilingual website.
+ * Client-side language state for the Tawde Hospital bilingual website.
  *
  * - Stores the user's language choice in localStorage.
  * - Exposes the current language and a setter.

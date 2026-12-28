@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import {
+  assets,
   doctor,
-  portrait,
   doctorPortraitVisibility,
   doctorRegistrationVisibility,
 } from "@/lib/site";
@@ -29,7 +29,7 @@ export function DoctorProfileSection() {
     <section
       id="doctor"
       aria-labelledby="doctor-heading"
-      className="relative py-16 sm:py-20 lg:py-24"
+      className="relative py-12 sm:py-16 lg:py-20"
     >
       {/* Subtle, brand-coloured decorative glows — no new palette colours. */}
       <div
@@ -37,7 +37,7 @@ export function DoctorProfileSection() {
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
         <div className="absolute -top-28 -left-24 size-[40rem] rounded-full bg-[radial-gradient(circle,rgba(28,126,214,0.09)_0%,rgba(28,126,214,0)_55%)]" />
-        <div className="absolute -bottom-28 right-[-6%] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(200,16,46,0.06)_0%,rgba(200,16,46,0)_58%)]" />
+        <div className="absolute -bottom-28 right-[-6%] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(26,130,189,0.06)_0%,rgba(26,130,189,0)_58%)]" />
       </div>
 
       <div className="site-container relative z-10">
@@ -45,10 +45,10 @@ export function DoctorProfileSection() {
           eyebrowKey="doctorEyebrow"
           headingKey="doctorName"
           headingId="doctor-heading"
-          className="mb-8 sm:mb-10 lg:mb-12"
+          className="mb-6 sm:mb-8 lg:mb-10"
         />
 
-        <div className="grid grid-cols-1 gap-y-9 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:items-start lg:gap-x-12 xl:gap-x-16">
+        <div className="grid grid-cols-1 gap-y-7 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:items-start lg:gap-x-10 xl:gap-x-12">
           {/* Factual directory portrait */}
           <div className="mx-auto w-full max-w-[320px] lg:mx-0">
             <DoctorPhoto />
@@ -65,19 +65,19 @@ export function DoctorProfileSection() {
               </p>
             </div>
 
-            <p className="mt-5 text-[15.5px] leading-[1.75] text-ink sm:text-[16.5px]">
+            <p className="mt-4 text-[15.5px] leading-[1.75] text-ink sm:text-[16.5px]">
               {t("doctorIntro1")}
             </p>
-            <p className="mt-4 text-[14px] leading-relaxed text-muted sm:text-[14.5px]">
+            <p className="mt-3 text-[14px] leading-relaxed text-muted sm:text-[14.5px]">
               {t("doctorIntro2")}
             </p>
 
             {/* Educational qualifications */}
-            <div className="mt-8 sm:mt-9">
+            <div className="mt-6 sm:mt-7">
               <h3 className="font-display text-[1.4rem] font-semibold leading-none tracking-[-0.01em] text-navy sm:text-[1.55rem]">
                 {t("doctorQualificationsHeading")}
               </h3>
-              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2">
                 {doctor.qualifications.map((qualification) => (
                   <DoctorQualificationCard
                     key={qualification.name}
@@ -88,7 +88,7 @@ export function DoctorProfileSection() {
             </div>
 
             {/* Associated hospital */}
-            <HospitalAssociationCard className="mt-6" />
+            <HospitalAssociationCard className="mt-4" />
 
             {/* Registration details render only when verified & published. */}
             {doctorRegistrationVisibility.published ? (
@@ -114,12 +114,13 @@ function DoctorPhoto() {
       <figure className="overflow-hidden rounded-[24px] border border-line bg-white p-2 shadow-portrait ring-1 ring-navy/[0.04]">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-tint">
           <Image
-            src={portrait.src}
-            alt={portrait.alt}
-            width={portrait.width}
-            height={portrait.height}
+            src={assets.doctorPortrait.src}
+            alt={assets.doctorPortrait.alt}
+            width={assets.doctorPortrait.width}
+            height={assets.doctorPortrait.height}
             sizes="(min-width: 1024px) 320px, (min-width: 640px) 320px, 80vw"
-            className="h-full w-full object-cover object-[50%_18%]"
+            className="h-full w-full object-cover"
+            style={{ objectPosition: assets.doctorPortrait.objectPosition }}
             loading="lazy"
           />
         </div>
@@ -140,15 +141,15 @@ function DoctorPhoto() {
 
 /**
  * Brand-consistent non-photographic card kept as an explicit opt-out when
- * `NEXT_PUBLIC_DOCTOR_PORTRAIT_APPROVED=false`. Built only from Mane tokens
- * and the supplied emblem — no synthetic photo.
+ * `NEXT_PUBLIC_DOCTOR_PORTRAIT_APPROVED=false`. Built only from Tawde design
+ * tokens and the supplied emblem — no synthetic photo.
  */
 function PortraitPlaceholder() {
   const { t } = useLanguage();
 
   return (
     <div className="overflow-hidden rounded-[24px] border border-line bg-white p-2 shadow-portrait ring-1 ring-navy/[0.04]">
-      <div className="relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden rounded-[18px] bg-[linear-gradient(165deg,#0b1f3f_0%,#0b2a66_40%,#0b4ea2_100%)] px-5 pb-10 text-center">
+      <div className="relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden rounded-[18px] bg-[linear-gradient(165deg,#102b43_0%,#0867a9_40%,#0867a9_100%)] px-5 pb-10 text-center">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-1/2 size-[118%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
           <div className="absolute left-1/2 top-1/2 size-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
@@ -168,12 +169,12 @@ function PortraitPlaceholder() {
         </div>
         <div className="relative flex size-[92px] items-center justify-center rounded-full bg-white shadow-[0_24px_48px_-18px_rgba(0,0,0,0.55)] ring-[6px] ring-white/15">
           <Image
-            src="/images/mane-logo-emblem.png"
-            alt=""
-            width={360}
-            height={406}
+            src={assets.hospitalEmblem.src}
+            alt={assets.hospitalEmblem.alt}
+            width={assets.hospitalEmblem.width}
+            height={assets.hospitalEmblem.height}
             sizes="64px"
-            className="h-[74%] w-auto select-none"
+            className="h-[74%] w-auto select-none object-contain"
           />
         </div>
         <p className="relative mt-5 text-[10px] font-bold uppercase leading-none tracking-[0.18em] text-white/65">

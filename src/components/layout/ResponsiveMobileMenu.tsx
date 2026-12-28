@@ -9,7 +9,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { MapPin, Menu, PhoneCall, X } from "lucide-react";
-import { hospital } from "@/lib/site";
+import { assets, hospital } from "@/lib/site";
 import { pillButtonBase, primaryPill } from "@/lib/styles";
 import { Logo } from "./Logo";
 import { Navigation } from "./Navigation";
@@ -23,7 +23,11 @@ const DESKTOP_QUERY = "(min-width: 1200px)";
  * Rendered on the client only from the trigger click onwards, so the dialog is
  * never in the DOM (or tab order) while closed.
  */
-export function ResponsiveMobileMenu() {
+export function ResponsiveMobileMenu({
+  activeSection,
+}: {
+  activeSection: string | null;
+}) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
@@ -45,13 +49,13 @@ export function ResponsiveMobileMenu() {
       {/* Portalled to <body>: the header's backdrop-filter would otherwise become
           the containing block for this fixed overlay and collapse it to header height. */}
       {open
-        ? createPortal(<MobileMenuDialog onClose={close} />, document.body)
+        ? createPortal(<MobileMenuDialog onClose={close} activeSection={activeSection} />, document.body)
         : null}
     </>
   );
 }
 
-function MobileMenuDialog({ onClose }: { onClose: () => void }) {
+function MobileMenuDialog({ onClose, activeSection }: { onClose: () => void; activeSection: string | null }) {
   const { t } = useLanguage();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -131,7 +135,7 @@ function MobileMenuDialog({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-center justify-between gap-4 border-b border-line/80 px-6 py-4">
           <Logo
-            alt={`${hospital.name} — logo`}
+            alt={assets.hospitalLogo.alt}
             className="h-[56px] xs:h-[60px] sm:h-[68px]"
             loading="lazy"
           />
@@ -147,7 +151,7 @@ function MobileMenuDialog({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-4">
-          <Navigation variant="mobile" onNavigate={onClose} />
+          <Navigation variant="mobile" onNavigate={onClose} activeSection={activeSection} />
 
           <div className="mt-6 rounded-[24px] bg-cream p-5 ring-1 ring-line">
             <p className="text-[10px] font-bold uppercase leading-none tracking-[0.17em] text-accent">

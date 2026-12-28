@@ -10,18 +10,22 @@ type NavigationProps = {
   className?: string;
   /** Labels to exclude from rendering (e.g. Location when shown elsewhere). */
   exclude?: readonly string[];
+  /** The ID of the currently active section, used to highlight the nav item. */
+  activeSection: string | null;
 };
 
 const desktopItemBase =
   "relative inline-flex items-center whitespace-nowrap py-2 font-sans text-[11px] font-bold uppercase leading-none tracking-[0.11em] transition-colors duration-200 after:absolute after:bottom-0 after:left-1/2 after:h-[2px] after:-translate-x-1/2 after:rounded-full after:bg-primary after:transition-[width] after:duration-300 after:content-[''] xl:text-[11.5px] xl:tracking-[0.115em]";
 
-function desktopItemClasses(item: NavItem): string {
+function desktopItemClasses(item: NavItem, activeSection: string | null): string {
+  const isCurrent = activeSection === item.href;
+
   if (!item.href) {
     // Section reserved for a future stage: visible for the layout, but not a broken link.
     return `${desktopItemBase} cursor-default text-navy/70 after:hidden`;
   }
 
-  return item.current
+  return isCurrent
     ? `${desktopItemBase} text-primary after:w-6`
     : `${desktopItemBase} text-navy/80 after:w-0 hover:text-primary hover:after:w-6`;
 }
@@ -29,10 +33,12 @@ function desktopItemClasses(item: NavItem): string {
 const mobileItemBase =
   "flex w-full items-center justify-between gap-3 py-[17px] text-left font-sans text-[15px] font-semibold uppercase leading-none tracking-[0.13em] transition-colors duration-200";
 
-function mobileItemClasses(item: NavItem): string {
+function mobileItemClasses(item: NavItem, activeSection: string | null): string {
+  const isCurrent = activeSection === item.href;
+
   if (!item.href) return `${mobileItemBase} cursor-default text-navy/60`;
 
-  return item.current
+  return isCurrent
     ? `${mobileItemBase} text-primary`
     : `${mobileItemBase} text-navy hover:text-primary`;
 }
@@ -49,6 +55,7 @@ export function Navigation({
   onNavigate,
   className,
   exclude,
+  activeSection,
 }: NavigationProps) {
   const { t } = useLanguage();
   const isMobile = variant === "mobile";
@@ -77,14 +84,16 @@ export function Navigation({
             {item.href ? (
               <a
                 href={item.href}
-                aria-current={item.current ? "page" : undefined}
+                aria-current={activeSection === item.href ? "page" : undefined}
                 onClick={onNavigate}
                 className={
-                  isMobile ? mobileItemClasses(item) : desktopItemClasses(item)
+                  isMobile
+                    ? mobileItemClasses(item, activeSection)
+                    : desktopItemClasses(item, activeSection)
                 }
               >
                 <span>{t(`nav${item.label.replace(/\s+/g, '')}`)}</span>
-                {isMobile && item.current ? (
+                {isMobile && activeSection === item.href ? (
                   <span
                     aria-hidden="true"
                     className="size-1.5 rounded-full bg-accent"
@@ -99,7 +108,9 @@ export function Navigation({
                 data-planned-href={item.plannedHref}
                 aria-label={`${t(`nav${item.label.replace(/\s+/g, '')}`)} (${t("navComingSoon")})`}
                 className={
-                  isMobile ? mobileItemClasses(item) : desktopItemClasses(item)
+                  isMobile
+                    ? mobileItemClasses(item, activeSection)
+                    : desktopItemClasses(item, activeSection)
                 }
               >
                 <span>{t(`nav${item.label.replace(/\s+/g, '')}`)}</span>

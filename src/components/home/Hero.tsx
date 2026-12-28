@@ -7,7 +7,7 @@ import { HeroButtons } from "./HeroButtons";
 import { useLanguage } from "@/lib/language";
 
 /**
- * Homepage hero: editorial Mane typography and factual introduction on the
+ * Homepage hero: editorial Tawde typography and factual introduction on the
  * left, the doctor visual in an arch frame on the right. The floating
  * InformationStrip overlaps the lower edge of this section.
  */
@@ -22,7 +22,7 @@ export function Hero() {
       <HeroBackdrop />
 
       <div className="site-container relative">
-        <div className="grid grid-cols-1 gap-y-10 pb-28 pt-8 xs:pt-10 sm:gap-y-12 sm:pb-32 sm:pt-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-x-6 lg:gap-y-0 lg:pb-[8.5rem] lg:pt-12 xl:gap-x-10 xl:pb-[9.5rem] xl:pt-14 2xl:gap-x-16">
+        <div className="grid grid-cols-1 gap-y-8 pb-20 pt-6 xs:pt-8 sm:gap-y-10 sm:pb-24 sm:pt-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-x-8 lg:gap-y-0 lg:pb-[6rem] lg:pt-8 xl:gap-x-10 xl:pb-[7rem] xl:pt-10 2xl:gap-x-12">
           {/* Copy */}
           <div className="relative z-10 order-1 motion-safe:animate-rise-in lg:pb-2">
             <p className="flex items-start gap-2.5 font-sans text-[10px] font-bold uppercase leading-[1.5] tracking-[0.16em] text-primary xs:text-[10.5px] sm:text-[11px] sm:tracking-[0.18em] xl:text-[11.5px] xl:tracking-[0.2em]">
@@ -35,26 +35,32 @@ export function Hero() {
 
             <h1
               id="hero-heading"
-              className="mt-4 font-display text-[clamp(2.4rem,11.8vw,3.05rem)] font-semibold leading-[0.95] tracking-[-0.02em] text-navy sm:mt-5 sm:text-[3.6rem] md:text-[4.3rem] lg:text-[clamp(3.9rem,5.35vw,5.5rem)]"
+              className="mt-3 font-display text-[clamp(2.4rem,11.8vw,3.05rem)] font-semibold leading-[0.95] tracking-[-0.02em] text-navy sm:mt-4 sm:text-[3.6rem] md:text-[4.3rem] lg:text-[clamp(3.9rem,5.35vw,5.5rem)]"
             >
               <span className="block whitespace-nowrap">
                 {t("heroH1Part1")} <span className="text-accent">{t("heroH1Part2")}</span>
               </span>
-              <span className="mt-1.5 block text-[0.56em] font-medium leading-[1.05] tracking-[-0.012em] text-primary-deep sm:mt-2">
-                {t("heroH1Part3")}
-              </span>
+              {t("heroH1Part3") && (
+                <span className="mt-1.5 block text-[0.56em] font-medium leading-[1.05] tracking-[-0.012em] text-primary-deep sm:mt-2">
+                  {t("heroH1Part3")}
+                </span>
+              )}
             </h1>
+
+            <p className="mt-3 font-display text-[clamp(1.25rem,3vw,1.55rem)] font-semibold leading-[1.15] tracking-[-0.015em] text-navy sm:mt-4 sm:text-[clamp(1.4rem,3vw,1.75rem)]">
+              {t("heroSupport")}
+            </p>
 
             <span
               aria-hidden="true"
               className="mt-5 block h-[2px] w-11 rounded-full bg-accent sm:mt-6"
             />
 
-            <p className="mt-5 max-w-[31rem] text-[15.5px] leading-[1.72] text-ink sm:text-[16.5px] xl:text-[17.5px]">
+            <p className="mt-4 max-w-[31rem] text-[15.5px] leading-[1.72] text-ink sm:text-[16.5px] xl:text-[17.5px]">
               {t("heroDescription")}
             </p>
 
-            <p className="mt-5 flex w-fit max-w-full items-center gap-2 rounded-2xl border border-navy/10 bg-white/70 px-3.5 py-2 text-[9.5px] font-bold uppercase leading-[1.35] tracking-[0.11em] text-muted xs:text-[10px] xs:tracking-[0.13em] sm:gap-2.5 sm:rounded-full sm:px-4 sm:text-[10.5px] sm:tracking-[0.15em]">
+            <p className="mt-4 flex w-fit max-w-full items-center gap-2 rounded-2xl border border-navy/10 bg-white/70 px-3.5 py-2 text-[9.5px] font-bold uppercase leading-[1.35] tracking-[0.11em] text-muted xs:text-[10px] xs:tracking-[0.13em] sm:gap-2.5 sm:rounded-full sm:px-4 sm:text-[10.5px] sm:tracking-[0.15em]">
               <MapPin
                 aria-hidden="true"
                 className="size-[15px] shrink-0 text-primary"
@@ -63,9 +69,9 @@ export function Hero() {
               <span>{t("heroLocationPill")}</span>
             </p>
 
-            <HeroButtons className="mt-7 sm:mt-8" />
+            <HeroButtons className="mt-6 sm:mt-7" />
 
-            <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-relaxed text-muted sm:text-[12.5px]">
+            <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-relaxed text-muted sm:text-[12.5px]">
               <Phone
                 aria-hidden="true"
                 className="size-3.5 shrink-0 text-accent"
@@ -105,8 +111,8 @@ function HeroBackdrop() {
       className="pointer-events-none absolute inset-0 -z-20 overflow-hidden"
     >
       <div className="absolute -left-52 -top-72 size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0)_68%)]" />
-      <div className="absolute -right-40 -top-40 size-[42rem] rounded-full bg-[radial-gradient(circle,rgba(28,126,214,0.18)_0%,rgba(28,126,214,0)_66%)]" />
-      <div className="absolute -bottom-64 right-[6%] h-[32rem] w-[46rem] rounded-full bg-[radial-gradient(ellipse,rgba(200,16,46,0.08)_0%,rgba(200,16,46,0)_70%)]" />
+      <div className="absolute -right-40 -top-40 size-[42rem] rounded-full bg-[radial-gradient(circle,rgba(26,130,189,0.18)_0%,rgba(26,130,189,0)_66%)]" />
+      <div className="absolute -bottom-64 right-[6%] h-[32rem] w-[46rem] rounded-full bg-[radial-gradient(ellipse,rgba(8,103,169,0.06)_0%,rgba(8,103,169,0)_70%)]" />
 
       <svg
         viewBox="0 0 120 96"
@@ -145,7 +151,7 @@ function PortraitBackdrop() {
       >
         <defs>
           <radialGradient
-            id="mane-portrait-glow"
+            id="tawde-portrait-glow"
             cx="0"
             cy="0"
             r="1"
@@ -157,7 +163,7 @@ function PortraitBackdrop() {
             <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <circle cx="320" cy="320" r="318" fill="url(#mane-portrait-glow)" />
+        <circle cx="320" cy="320" r="318" fill="url(#tawde-portrait-glow)" />
         <circle
           cx="320"
           cy="320"
@@ -178,8 +184,8 @@ function PortraitBackdrop() {
           cx="320"
           cy="320"
           r="246"
-          stroke="#C8102E"
-          strokeOpacity="0.28"
+          stroke="#0867a9"
+          strokeOpacity="0.18"
           strokeWidth="1.5"
           strokeDasharray="2 9"
           strokeLinecap="round"

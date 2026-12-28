@@ -7,7 +7,7 @@
  * English to avoid misleading or inaccurate medical translations.
  *
  * Marathi copy uses natural Devanagari phrasing suitable for visitors in
- * Gevrai and Beed, Maharashtra. All Marathi medical copy should be reviewed
+ * Hadgaon and Nanded, Maharashtra. All Marathi medical copy should be reviewed
  * by the hospital before publication.
  */
 
@@ -18,7 +18,7 @@ export const LANGUAGES: readonly { code: Language; label: string; dir: "ltr" | "
   { code: "mr", label: "मराठी", dir: "ltr" },
 ];
 
-export const LANGUAGE_STORAGE_KEY = "mane-hospital-language";
+export const LANGUAGE_STORAGE_KEY = "tawde-hospital-language";
 export const DEFAULT_LANGUAGE: Language = "en";
 
 /**
@@ -39,8 +39,8 @@ export const translations: Record<Language, Record<string, string>> = {
     navHome: "Home",
     navAboutHospital: "About Hospital",
     navDoctor: "Doctor",
-    navDiabetesCare: "Diabetes Care",
-    navServices: "Services",
+    navMedicalServices: "Medical Services",
+    navAppointment: "Appointment",
     navContact: "Contact",
     navLocation: "Location",
     navComingSoon: "Coming soon",
@@ -50,6 +50,7 @@ export const translations: Record<Language, Record<string, string>> = {
     headerOpenMenu: "Open menu",
     headerCloseMenu: "Close menu",
     headerAppointmentEnquiry: "APPOINTMENT ENQUIRY",
+    headerCallHospital: "CALL HOSPITAL",
     languageSwitcherLabel: "Switch language",
     languageEnglish: "EN",
     languageMarathi: "मराठी",
@@ -58,15 +59,16 @@ export const translations: Record<Language, Record<string, string>> = {
     skipLink: "Skip to main content",
 
     // ---------- Hero ----------
-    heroEyebrow: "Mane Hospital & Diabetes Care Unit",
-    heroH1Part1: "Mane",
+    heroEyebrow: "TAWDE HOSPITAL · HADGAON · NANDED",
+    heroH1Part1: "Tawde",
     heroH1Part2: "Hospital",
-    heroH1Part3: "& Diabetes Care Unit",
+    heroH1Part3: "",
     heroDescription:
-      "Hospital information and diabetes-care consultation details in Gevrai, District Beed.",
-    heroLocationPill: "TAKADGAON ROAD · GEVRAI · DISTRICT BEED",
-    heroContactHospital: "APPOINTMENT & ENQUIRY",
-    heroCallHospital: "Call Hospital",
+      "Tawde Hospital is located in Hadgaon, Nanded district, and is associated with Dr. Pradip Tawde, a listed Pulmonologist and Chest Physician.",
+    heroLocationPill: "DONGARGAON ROAD · HADGAON · NANDED",
+    heroSupport: "Respiratory & Chest Healthcare",
+    heroCallHospital: "CALL HOSPITAL",
+    heroAboutHospital: "ABOUT HOSPITAL",
     heroPublicContact: "Public hospital contact:",
 
     // ---------- Doctor summary card (hero) ----------
@@ -74,105 +76,170 @@ export const translations: Record<Language, Record<string, string>> = {
 
     // ---------- Information strip ----------
     stripHospital: "Hospital",
-    stripPrimaryFocus: "Primary Focus",
+    stripAssociatedDoctor: "Associated Doctor",
     stripListedMedicalSpeciality: "Listed Medical Speciality",
     stripLocation: "Location",
 
     // ---------- About Hospital ----------
     aboutEyebrow: "About Hospital",
-    aboutHeading: "Mane Hospital & Diabetes Care Unit",
+    aboutHeading: "About Tawde Hospital",
     aboutIntro1:
-      "Mane Hospital & Diabetes Care Unit is located on Takadgaon Road in Gevrai (Georai), Taluka Georai, District Beed, Maharashtra – 431127. The hospital is publicly identified with a focus on Diabetes Care and is associated with Dr. Dhananjay Mane, whose listed medical speciality is Endocrinology.",
+      "Tawde Hospital is a private hospital located on Dongargaon Road in Hadgaon, Nanded district, Maharashtra. It is associated with Dr. Pradip Tawde, who is listed as a Pulmonologist and Chest Physician.",
     aboutIntro2:
-      "For hospital information, appointment enquiries or directions, please call the public hospital contact number listed alongside the hospital's location.",
+      "Tawde Hospital provides hospital information, details about the associated doctor, respiratory-health speciality information and ways for visitors to contact the hospital.",
     aboutAssociationLabel: "Associated Doctor",
-    aboutAssociationPrefix: "Listed medical speciality: ",
+    aboutAssociationPrefix: "Listed speciality: ",
     aboutAssociationNote:
-      "Associated with Mane Hospital & Diabetes Care Unit, Gevrai.",
-    aboutDoctorProfileLink: "View doctor profile",
-    aboutLocationLink: "See location",
+      "Qualifications and registration details are published only after hospital verification.",
+    aboutLocationSummary: "Hadgaon, District Nanded, Maharashtra, India.",
 
     // ---------- Doctor Profile ----------
     doctorEyebrow: "Doctor Profile",
     doctorListedSpecialityLabel: "Listed Medical Speciality",
     doctorIntro1:
-      "Dr. Dhananjay Mane is the associated doctor at Mane Hospital & Diabetes Care Unit, Takadgaon Road, Gevrai, District Beed, Maharashtra. His listed medical speciality is Endocrinology.",
+      "Dr. Pradip Tawde is listed as a Pulmonologist and Chest Physician at Tawde Hospital, Hadgaon. His listed professional focus is pulmonology — respiratory and chest-related healthcare.",
     doctorIntro2:
-      "His listed qualifications are MBBS and Diploma. For consultation availability and appointment enquiries, please contact Mane Hospital & Diabetes Care Unit directly.",
+      "For consultation availability and appointment enquiries, please contact Tawde Hospital directly.",
     doctorQualificationsHeading: "Educational Qualifications",
     doctorQualificationListedLabel: "Listed qualification",
     doctorQualificationsPlaceholder: "Diploma",
     doctorRegistrationHeading: "Professional Registration",
     doctorRegistrationNote:
-      "Council, registration number and year as listed for Dr. Dhananjay Mane.",
+      "Registration details are published only after hospital verification.",
     registrationMedicalCouncil: "Medical council",
     registrationRegistrationNumber: "Registration number",
     registrationRegistrationYear: "Registration year",
     doctorAssociationHeading: "Associated Hospital",
-    doctorName: "Dr. Dhananjay Mane",
+    doctorName: "Dr. Pradip Tawde",
     doctorPhotoCaption:
-      "Associated doctor, Mane Hospital & Diabetes Care Unit, Gevrai",
+      "Dr. Pradip Tawde, Pulmonologist and Chest Physician, Tawde Hospital, Hadgaon",
 
     // ---------- Diabetes Care ----------
     diabetesEyebrow: "Diabetes Care",
     diabetesHeading: "Diabetes Care",
     diabetesIntroduction:
-      "Diabetes Care is the primary publicly identified focus of Mane Hospital & Diabetes Care Unit, Gevrai. The hospital is associated with Dr. Dhananjay Mane, whose listed medical speciality is Endocrinology. For details about consultations and currently offered services, please contact the hospital directly.",
+      "Tawde Hospital's listed professional focus is pulmonology — respiratory and chest-related healthcare. For details about consultations and currently offered services, please contact the hospital directly.",
     diabetesFocusLabel: "Hospital Focus",
     diabetesEnquiryHeading: "Need Hospital Information?",
     diabetesEnquiryText:
-      "Contact Mane Hospital & Diabetes Care Unit for information about consultation availability and currently offered services.",
+      "Contact Tawde Hospital for information about consultation availability and currently offered services.",
     diabetesEnquiryButton: "CALL HOSPITAL",
 
     // ---------- Medical Services ----------
     servicesEyebrow: "Medical Services & Consultation",
     servicesHeading: "Medical Services & Consultation",
     servicesSupporting:
-      "Information about the hospital's publicly identified focus and associated medical speciality.",
+      "Tawde Hospital, Hadgaon is associated with Dr. Pradip Tawde, a listed Pulmonologist and Chest Physician. The hospital's listed professional focus is pulmonology — respiratory and chest-related healthcare.",
     servicesEducational:
-      "Diabetes care and endocrinology concern blood-sugar regulation and hormone health. This information is general and educational only — it is not personal medical advice. Please consult a qualified clinician for diagnosis or treatment.",
+      "This information is general and educational only — it is not personal medical advice. Please consult a qualified clinician for diagnosis or treatment.",
     servicesConsultationHeading: "Consultation Information",
     servicesContactHospital: "CONTACT HOSPITAL",
     servicesNote:
       "For information about currently available consultations and services, please contact the hospital directly.",
     consultationInformationLabel: "Consultation information",
-    consultationCallHospital: "Call Mane Hospital & Diabetes Care Unit at +91 94030 40106",
-    servicesArea0Title: "Diabetes Care",
-    servicesArea0Classification: "Hospital Focus",
+    consultationCallHospital: "Call Tawde Hospital at +91 93594 53235",
+    servicesArea0Title: "Pulmonology Consultation",
+    servicesArea0Classification: "Pulmonology",
     servicesArea0Description:
-      "Diabetes Care is the primary publicly identified focus of Mane Hospital & Diabetes Care Unit, Gevrai.",
-    servicesArea1Title: "Endocrinology",
-    servicesArea1Classification: "Listed Doctor Speciality",
+      "Consultation for respiratory and chest-related healthcare with a listed Pulmonologist and Chest Physician.",
+    servicesArea1Title: "Chest and Respiratory Health Consultation",
+    servicesArea1Classification: "Respiratory Health",
     servicesArea1Description:
-      "Endocrinology is the speciality listed in association with Dr. Dhananjay Mane at Mane Hospital & Diabetes Care Unit.",
+      "Evaluation and consultation for chest and breathing concerns as part of listed pulmonology care.",
+    servicesArea2Title: "Consultation for Cough and Breathing Concerns",
+    servicesArea2Classification: "Breathing Concerns",
+    servicesArea2Description:
+      "Assessment and guidance for persistent cough, shortness of breath and related respiratory symptoms.",
 
     // ---------- Contact ----------
     contactEyebrow: "Contact",
-    contactHeading: "Contact Mane Hospital & Diabetes Care Unit",
+    contactHeading: "Contact Tawde Hospital",
     contactIntro:
-      "Mane Hospital & Diabetes Care Unit is located on Takadgaon Road, Gevrai (Georai), Taluka Georai, District Beed, Maharashtra – 431127. For hospital information, appointment enquiries or directions, please call the public hospital contact number.",
+      "Tawde Hospital is located on Dongargaon Road in Hadgaon, District Nanded, Maharashtra – 431712. For hospital information, appointment enquiries or directions, please call the public hospital contact number.",
     contactPhoneLabel: "Public hospital contact number",
     contactAddressLabel: "General location",
     enquiryNote:
       "For appointment enquiries and directions, please call the public hospital contact number.",
     contactAddress:
-      "Takadgaon Road, Gevrai, Taluka Georai, District Beed, Maharashtra – 431127.",
+      "Dongargaon Road, Hadgaon, District Nanded, Maharashtra – 431712.",
+
+    // ---------- Appointment Enquiry ----------
+    appointmentEyebrow: "Appointment Enquiry",
+    appointmentHeading: "Need a Consultation?",
+    appointmentSupporting:
+      "Contact Tawde Hospital to enquire about a consultation with Dr. Pradip Tawde, a listed Pulmonologist and Chest Physician. Send us a message on WhatsApp to request an appointment.",
+    appointmentCallButton: "CALL HOSPITAL",
+    appointmentEnquiry: "Book Appointment on WhatsApp",
+    appointmentWhatsAppButton: "Request Appointment on WhatsApp",
+    appointmentNote:
+      "Enquiring about an appointment does not automatically confirm a booking. Please call the hospital to confirm availability and timings.",
 
     // ---------- Location ----------
     locationEyebrow: "Location",
     locationHeading: "Find Our Hospital",
     locationIntro:
-      "Visit Mane Hospital & Diabetes Care Unit, located on Takadgaon Road, Gevrai, District Beed.",
+      "Visit Tawde Hospital, located on Dongargaon Road, Hadgaon, District Nanded, Maharashtra – 431712.",
     locationAddressLabel: "General location",
     locationAddress:
-      "Takadgaon Road, Gevrai, Taluka Georai, District Beed, Maharashtra – 431127.",
+      "Dongargaon Road, Hadgaon, District Nanded, Maharashtra – 431712.",
     hospitalAddressLabel: "Hospital address",
     openInGoogleMaps: "Open in Google Maps",
     getDirections: "Get Directions",
 
+    // ---------- FAQ ----------
+    faqEyebrow: "Frequently Asked Questions",
+    faqHeading: "Frequently Asked Questions",
+    faqIntro:
+      "Common questions about Tawde Hospital, answered using the information available. If your question is not listed here, please call the hospital.",
+    faqCallToAction: "Still need help? Call the hospital.",
+    faqQ1: "Where is Tawde Hospital located?",
+    faqA1:
+      "Tawde Hospital is located on Dongargaon Road, Hadgaon, District Nanded, Maharashtra, India – 431712.",
+    faqQ2: "How can I contact Tawde Hospital?",
+    faqA2:
+      "You can call the public hospital contact number +91 93594 53235.",
+    faqQ3: "How can I enquire about an appointment?",
+    faqA3:
+      "Call the hospital using its public contact number to enquire about appointment availability.",
+    faqQ4: "Which doctor is associated with Tawde Hospital?",
+    faqA4:
+      "Dr. Pradip Tawde is the associated doctor at Tawde Hospital, listed as a Pulmonologist and Chest Physician.",
+    faqQ5: "What is the medical focus of the hospital?",
+    faqA5:
+      "The hospital's listed professional focus is pulmonology — respiratory and chest-related healthcare.",
+    faqQ6: "Which languages are listed for the doctor?",
+    faqA6: "Marathi, Hindi and English are listed for Dr. Pradip Tawde.",
+    faqQ7: "What should I bring when visiting?",
+    faqA7:
+      "You may wish to bring any relevant previous prescriptions and medical reports, if available. This is a general suggestion, not a mandatory hospital policy.",
+    faqQ8: "How can I find the hospital?",
+    faqA8:
+      "Tawde Hospital is on Dongargaon Road, Hadgaon, District Nanded. Use the Get Directions link to open the location in Google Maps.",
+
+    // ---------- Patient Information ----------
+    patientEyebrow: "Patient Information",
+    patientHeading: "Visitor Guidance",
+    patientIntro:
+      "Helpful information to prepare for contacting or visiting Tawde Hospital.",
+    patientAddress: "Hospital address",
+    patientContact: "Hospital contact number",
+    patientBring: "Bring previous prescriptions and reports, if available.",
+    patientBringNote:
+      "This is a general suggestion, not a mandatory hospital policy.",
+    patientConfirm: "Confirm consultation availability and timings.",
+    patientConfirmNote:
+      "Please call the hospital to confirm availability before visiting.",
+    patientLocation: "Find the hospital",
+    patientLocationNote: "Visit the Location section for directions.",
+
+    // ---------- About Hospital card ----------
+    cardHospitalType: "Hospital Type",
+    cardAddress: "Address",
+    cardTelephone: "Telephone",
+
     // ---------- Footer ----------
     footerDescription:
-      "Mane Hospital & Diabetes Care Unit, Gevrai — with Diabetes Care as the hospital's primary publicly identified focus.",
+      "Tawde Hospital, Dongargaon Road, Hadgaon, District Nanded — respiratory and chest healthcare with Dr. Pradip Tawde, Pulmonologist and Chest Physician.",
     footerQuickLinksHeading: "Quick Links",
     footerContactHeading: "Contact",
     footerLocationHeading: "Location",
@@ -195,8 +262,8 @@ export const translations: Record<Language, Record<string, string>> = {
     navHome: "मुख्यपृष्ठ",
     navAboutHospital: "हॉस्पिटलचे परिचय",
     navDoctor: "डॉक्टर",
-    navDiabetesCare: "मधुमेह देखभाल",
-    navServices: "सेवा",
+    navMedicalServices: "वैद्यकीय सेवा",
+    navAppointment: "अपॉइंटमेंट",
     navContact: "संपर्क",
     navLocation: "स्थान",
     navComingSoon: "लवकरच येणार",
@@ -206,6 +273,7 @@ export const translations: Record<Language, Record<string, string>> = {
     headerOpenMenu: "मेनू उघडा",
     headerCloseMenu: "मेनू बंद करा",
     headerAppointmentEnquiry: "अपॉइंटमेंट विचार",
+    headerCallHospital: "रुग्णालयाला कॉल करा",
     languageSwitcherLabel: "भाषा बदला",
     languageEnglish: "EN",
     languageMarathi: "मराठी",
@@ -214,15 +282,16 @@ export const translations: Record<Language, Record<string, string>> = {
     skipLink: "मुख्य मजकुरा कडे जा",
 
     // ---------- Hero ----------
-    heroEyebrow: "माने हॉस्पिटल आणि मधुमेह देखभाल युनिट",
-    heroH1Part1: "माने",
+    heroEyebrow: "तावडे हॉस्पिटल · हदगाव · नांदेड",
+    heroH1Part1: "तावडे",
     heroH1Part2: "हॉस्पिटल",
-    heroH1Part3: "& मधुमेह देखभाल युनिट",
+    heroH1Part3: "",
     heroDescription:
-      "गेवरई, जिल्हा बीड येथील रुग्णालय माहिती आणि मधुमेह-देखभाल सल्ला तपशिल.",
-    heroLocationPill: "ताकडगाव रस्ता · गेवरई · जिल्हा बीड",
-    heroContactHospital: "अपॉइंटमेंट आणि विचार",
+      "तावडे हॉस्पिटल नांदेड जिल्ह्यातील हदगाव येथे स्थित आहे व डॉ. प्रदीप तावडे यांच्याशी संबंधित आहे, ज्यांची नोंदविलेली विशेषता छाती आणि श्वसन वैद्यकीय (पल्मोनॉलॉजी) आहे.",
+    heroLocationPill: "डोंगरगाव रोड · हदगाव · नांदेड",
+    heroSupport: "श्वसन व छाती आरोग्य सेवा",
     heroCallHospital: "रुग्णालयाला कॉल करा",
+    heroAboutHospital: "हॉस्पिटलबद्दल",
     heroPublicContact: "सार्वजनिक रुग्णालय संपर्क:",
 
     // ---------- Doctor summary card (hero) ----------
@@ -230,105 +299,165 @@ export const translations: Record<Language, Record<string, string>> = {
 
     // ---------- Information strip ----------
     stripHospital: "रुग्णालय",
-    stripPrimaryFocus: "मुख्य विशेषता",
+    stripAssociatedDoctor: "संबद्ध डॉक्टर",
     stripListedMedicalSpeciality: "नोंदविलेली वैद्यकीय विशेषता",
     stripLocation: "स्थान",
 
     // ---------- About Hospital ----------
     aboutEyebrow: "हॉस्पिटलबद्दल",
-    aboutHeading: "माने हॉस्पिटल आणि मधुमेह देखभाल युनिट",
+    aboutHeading: "तावडे हॉस्पिटल बद्दल",
     aboutIntro1:
-      "माने हॉस्पिटल आणि मधुमेह देखभाल युनिट ताकडगाव रोड, गेवरई (गेओराई), तालुका गेवरई, जिल्हा बीड, महाराष्ट्र – 431127 येथे स्थित आहे. हे रुग्णालय मधुमेह देखभाल या विषयावर सार्वजनिकरित्या ओळखले जाते आणि डॉ. धनंजय माने यांच्याशी संबंधित आहे, ज्यांची नोंदविलेली वैद्यकीय विशेषता एंडोक्रिनोलॉजी आहे.",
+      "तावडे हॉस्पिटल हा नांदेड जिल्ह्यातील हदगाव येथील डोंगरगाव रोड वर स्थित एक खासगी रुग्णालय आहे. हा हॉस्पिटल डॉ. प्रदीप तावडे यांच्याशी संबंधित आहे, ज्यांची नोंदविलेली वैद्यकीय विशेषता छाती आणि श्वसन वैद्यकीय (पल्मोनॉलॉजी) आहे.",
     aboutIntro2:
-      "रुग्णालयाची माहिती, अपॉइंटमेंट विचार किंवा दिशांसाठी, कृपया रुग्णालयाच्या ठिकाणासोबत दिलेल्या सार्वजनिक रुग्णालय संपर्क क्रमांकावर कॉल करा.",
+      "तावडे हॉस्पिटल रुग्णालयाची माहिती, संबद्ध डॉक्टरांची तपशील, श्वसन-आरोग्य विशेषतेची माहिती आणि रुग्णालयाशी संपर्क साधण्याचे मार्ग प्रदान करते.",
     aboutAssociationLabel: "संबद्ध डॉक्टर",
     aboutAssociationPrefix: "नोंदविलेली वैद्यकीय विशेषता: ",
     aboutAssociationNote:
-      "माने हॉस्पिटल आणि मधुमेह देखभाल युनिट, गेवरई यांच्याशी संबंधित.",
-    aboutDoctorProfileLink: "डॉक्टरांचे प्रोफाइल पहा",
-    aboutLocationLink: "स्थान पहा",
+      "पात्रता आणि नोंदणीची तपशील रुग्णालयाची पडताळणी झाल्यावर प्रकाशित केली जाणार आहे.",
+    aboutLocationSummary: "हदगाव, जिल्हा नांदेड, महाराष्ट्र, भारत.",
 
     // ---------- Doctor Profile ----------
     doctorEyebrow: "डॉक्टर प्रोफाइल",
     doctorListedSpecialityLabel: "नोंदविलेली वैद्यकीय विशेषता",
     doctorIntro1:
-      "डॉ. धनंजय माने हे माने हॉस्पिटल आणि मधुमेह देखभाल युनिट, ताकडगाव रोड, गेवरई, जिल्हा बीड, महाराष्ट्र येथील संबद्ध डॉक्टर आहेत. त्यांची नोंदविलेली वैद्यकीय विशेषता एंडोक्रिनोलॉजी आहे.",
+      "डॉ. प्रदीप तावडे यांची नोंद हदगाव येथील तावडे हॉस्पिटलमध्ये छाती आणि श्वसन वैद्यकीय (पल्मोनॉलॉजी) तज्ञ म्हणून आहे. त्यांची नोंदविलेली व्यावसायिक विशेषता श्वसन व छाती-संबंधित आरोग्यसेवा ही आहे.",
     doctorIntro2:
-      "त्यांची नोंदविलेली शैक्षणिक पात्रता MBBS आणि डिप्लोमा आहे. सल्ल्याची उपलब्धता आणि अपॉइंटमेंट विचारासाठी, कृपया माने हॉस्पिटल आणि मधुमेह देखभाल युनिटशी थेट संपर्क साधा.",
+      "सल्ल्यासाठी रुग्णालयाशी थेट संपर्क साधा.",
     doctorQualificationsHeading: "शैक्षणिक पात्रता",
     doctorQualificationListedLabel: "नोंदविलेली पात्रता",
     doctorQualificationsPlaceholder: "डिप्लोमा",
     doctorRegistrationHeading: "व्यावसायिक नोंदणी",
     doctorRegistrationNote:
-      "डॉ. धनंजय माने यांच्यासाठी नोंदविलेली वैद्यकीय परिषद, नोंदणी क्रमांक आणि वर्ष.",
+      "नोंदणीची तपशील रुग्णालयाची पडताळणी झाल्यावरच प्रकाशित केली जाणार आहे.",
     registrationMedicalCouncil: "वैद्यकीय परिषद",
     registrationRegistrationNumber: "नोंदणी क्रमांक",
     registrationRegistrationYear: "नोंदणी वर्ष",
     doctorAssociationHeading: "संबद्ध रुग्णालय",
-    doctorName: "डॉ. धनंजय माने",
+    doctorName: "डॉ. प्रदीप तावडे",
     doctorPhotoCaption:
-      "संबद्ध डॉक्टर, माने हॉस्पिटल आणि मधुमेह देखभाल युनिट, गेवरई",
+      "डॉ. प्रदीप तावडे, छाती आणि श्वसन वैद्यकीय तज्ञ, तावडे हॉस्पिटल, हदगाव",
 
     // ---------- Diabetes Care ----------
     diabetesEyebrow: "मधुमेह देखभाल",
     diabetesHeading: "मधुमेह देखभाल",
     diabetesIntroduction:
-      "मधुमेह देखभाल हे माने हॉस्पिटल आणि मधुमेह देखभाल युनिट, गेवरई यांचे प्राथमिक सार्वजनिकरित्या ओळखले जाणारे लक्ष आहे. हे रुग्णालय डॉ. धनंजय माने यांच्याशी संबंधित आहे, ज्यांची नोंदविलेली वैद्यकीय विशेषता एंडोक्रिनोलॉजी आहे. सल्ला आणि सध्या दिल्या जाणाऱ्या सेवांबद्दल तपशीलासाठी, कृपया रुग्णालयाशी थेट संपर्क साधा.",
+      "तावडे हॉस्पिटलची नोंदविलेली व्यावसायिक विशेषता श्वसन — छाती आणि श्वसन-संबंधित आरोग्यसेवा ही आहे. सल्ला आणि सध्या दिल्या जाणाऱ्या सेवांबद्दल तपशीलासाठी, कृपया रुग्णालयाशी थेट संपर्क साधा.",
     diabetesFocusLabel: "रुग्णालयाचे लक्ष",
     diabetesEnquiryHeading: "हॉस्पिटलची माहिती हवी आहे का?",
     diabetesEnquiryText:
-      "सल्ला उपलब्धता आणि सध्या दिल्या जाणाऱ्या सेवांबद्दल माहितीसाठी माने हॉस्पिटल आणि मधुमेह देखभाल युनिटशी संपर्क साधा.",
+      "सल्ला उपलब्धता आणि सध्या दिल्या जाणाऱ्या सेवांबद्दल माहितीसाठी तावडे हॉस्पिटलशी संपर्क साधा.",
     diabetesEnquiryButton: "रुग्णालयाला कॉल करा",
 
     // ---------- Medical Services ----------
     servicesEyebrow: "वैद्यकीय सेवा आणि सल्ला",
     servicesHeading: "वैद्यकीय सेवा आणि सल्ला",
     servicesSupporting:
-      "रुग्णालयाच्या सार्वजनिकरित्या ओळखल्या जाणाऱ्या लक्ष आणि संबद्ध वैद्यकीय विशेषता याबद्दल माहिती.",
+      "तावडे हॉस्पिटल, हदगाव डॉ. प्रदीप तावडे यांच्याशी संबंधित आहे, जे छाती आणि श्वसन वैद्यकीय (पल्मोनॉलॉजी) तज्ञ आहेत. रुग्णालयाची नोंदविलेली व्यावसायिक विशेषता श्वसन व छाती-संबंधित आरोग्यसेवा ही आहे.",
     servicesEducational:
-      "मधुमेह देखभाल आणि एंडोक्रिनोलॉजी हे रक्तातील साखरेचे नियमन आणि हार्मोन आरोग्याशी संबंधित आहेत. ही माहिती फक्त सामान्य आणि शैक्षणिक आहे — ती वैयक्तिक वैद्यकीय सल्ला नाही. निदान किंवा उपचारासाठी पात्र वैद्यकाशी सल्ला घ्या.",
+      "ही माहिती फक्त सामान्य आणि शैक्षणिक आहे — ती वैयक्तिक वैद्यकीय सल्ला नाही. निदान किंवा उपचारासाठी पात्र वैद्यकाशी सल्ला घ्या.",
     servicesConsultationHeading: "सल्ला माहिती",
     servicesContactHospital: "रुग्णालयाशी संपर्क साधा",
     servicesNote:
       "सध्या उपलब्ध सल्ला आणि सेवांबद्दल माहितीसाठी, कृपया रुग्णालयाशी थेट संपर्क साधा.",
     consultationInformationLabel: "सल्ला माहिती",
-    consultationCallHospital: "माने हॉस्पिटल आणि मधुमेह देखभाल युनिटला कॉल करा +91 94030 40106",
-    servicesArea0Title: "मधुमेह देखभाल",
-    servicesArea0Classification: "रुग्णालयाचे लक्ष",
+    consultationCallHospital: "तावडे हॉस्पिटलला कॉल करा +91 93594 53235",
+    servicesArea0Title: "श्वसन तज्ज्ञ सल्ला",
+    servicesArea0Classification: "श्वसन वैद्यकीय",
     servicesArea0Description:
-      "मधुमेह देखभाल हे माने हॉस्पिटल आणि मधुमेह देखभाल युनिट, गेवरई यांचे प्राथमिक सार्वजनिकरित्या ओळखले जाणारे लक्ष आहे.",
-    servicesArea1Title: "एंडोक्रिनोलॉजी",
-    servicesArea1Classification: "डॉक्टरांची नोंदविलेली वैद्यकीय विशेषता",
+      "छाती आणि श्वसन-संबंधित आरोग्यसेबाबत छाती आणि श्वसन वैद्यकीय तज्ञांसोबत सल्ला.",
+    servicesArea1Title: "छाती आणि श्वसन आरोग्य सल्ला",
+    servicesArea1Classification: "श्वसन आरोग्य",
     servicesArea1Description:
-      "एंडोक्रिनोलॉजी ही डॉ. धनंजय माने यांच्याशी संबंधित, माने हॉस्पिटल आणि मधुमेह देखभाल युनिट येथे नोंदविलेली वैद्यकीय विशेषता आहे.",
+      "छाती व श्वसनाशी संबंधित समस्यांचा आढावा आणि सल्ला, यादीतील श्वसन तज्ज्ञ काळजीअंतर्गत.",
+    servicesArea2Title: "खोकला आणि श्वसन घेण्यात अडथळा सल्ला",
+    servicesArea2Classification: "श्वसन त्रास",
+    servicesArea2Description:
+      "लगतचं खोकला, श्वसन घेण्यात त्रास आणि संबंधित श्वसन लक्षणांचा आढावा व मार्गदर्शन.",
 
     // ---------- Contact ----------
     contactEyebrow: "संपर्क",
-    contactHeading: "माने हॉस्पिटल आणि मधुमेह देखभाल युनिटशी संपर्क साधा",
+    contactHeading: "तावडे हॉस्पिटलशी संपर्क साधा",
     contactIntro:
-      "माने हॉस्पिटल आणि मधुमेह देखभाल युनिट ताकडगाव रोड, गेवरई (गेओराई), तालुका गेवरई, जिल्हा बीड, महाराष्ट्र – 431127 येथे स्थित आहे. रुग्णालयाची माहिती, अपॉइंटमेंट विचार किंवा दिशांसाठी, कृपया सार्वजनिक रुग्णालय संपर्क क्रमांकावर कॉल करा.",
+      "तावडे हॉस्पिटल नांदेड जिल्ह्यातील हदगाव येथील डोंगरगाव रोड वर स्थित आहे. रुग्णालयाची माहिती, अपॉइंटमेंट विचार किंवा दिशांसाठी, कृपया सार्वजनिक रुग्णालय संपर्क क्रमांकावर कॉल करा.",
     contactPhoneLabel: "सार्वजनिक रुग्णालय संपर्क क्रमांक",
     contactAddressLabel: "सामान्य ठिकाण",
     enquiryNote:
       "अपॉइंटमेंट विचार आणि दिशांसाठी, कृपया सार्वजनिक रुग्णालय संपर्क क्रमांकावर कॉल करा.",
     contactAddress:
-      "ताकडगाव रोड, गेवरई, तालुका गेवरई, जिल्हा बीड, महाराष्ट्र – 431127.",
+      "डोंगरगाव रोड, हदगाव, जिल्हा नांदेड, महाराष्ट्र – 431712.",
+
+    // ---------- Appointment Enquiry ----------
+    appointmentEyebrow: "अपॉइंटमेंट विचार",
+    appointmentHeading: "सल्ल्यासाठी हवा आहे का?",
+    appointmentSupporting:
+      "सल्ल्यासाठी तावडे हॉस्पिटलशी संपर्क साधा. हा हॉस्पिटल डॉ. प्रदीप तावडे यांच्याशी संबंधित आहे, जे छाती आणि श्वसन वैद्यकीय (पल्मोनॉलॉजी) तज्ञ आहेत. अपॉइंटमेंट विचारासाठी सार्वजनिक रुग्णालय संपर्क क्रमांक उपलब्ध आहे.",
+    appointmentCallButton: "रुग्णालयाला कॉल करा",
+    appointmentEnquiry: "व्हॉट्सऍपवर अपॉइंटमेंट बुक करा",
+    appointmentWhatsAppButton: "व्हॉट्सऍपवर अपॉइंटमेंट मागवा",
+    appointmentNote:
+      "अपॉइंटमेंट विचार करल्याने बुकिंग अंतिम रूपे निश्चित होत नाही. उपलब्धता आणि वेळा पुष्टी करण्यासाठी कृपया रुग्णालयाला कॉल करा.",
 
     // ---------- Location ----------
     locationEyebrow: "स्थान",
     locationHeading: "आमचे हॉस्पिटल शोधा",
     locationIntro:
-      "ताकडगाव रोड, गेवरई, जिल्हा बीड येथे स्थित माने हॉस्पिटल आणि मधुमेह देखभाल युनिटला भेट द्या.",
+      "तावडे हॉस्पिटलला भेट द्या, हा नांदेड जिल्ह्यातील हदगाव येथील डोंगरगाव रोड वर स्थित आहे, महाराष्ट्र – 431712.",
     locationAddressLabel: "सामान्य ठिकाण",
     locationAddress:
-      "ताकडगाव रोड, गेवरई, तालुका गेवरई, जिल्हा बीड, महाराष्ट्र – 431127.",
+      "डोंगरगाव रोड, हदगाव, जिल्हा नांदेड, महाराष्ट्र – 431712.",
     hospitalAddressLabel: "रुग्णालयाचा पत्ता",
     openInGoogleMaps: "Google Maps मध्ये उघडा",
     getDirections: "दिशा मिळवा",
 
+    // ---------- FAQ ----------
+    faqEyebrow: "सामान्य प्रश्न",
+    faqHeading: "सामान्य प्रश्न",
+    faqIntro:
+      "तावडे हॉस्पिटलाबद्दल सामान्य प्रश्नांची उत्तरे, उपलब्ध माहितीवर आधारित. तुमचा प्रश्न यादीत नसेल, तर कृपया रुग्णालयाला कॉल करा.",
+    faqCallToAction: "मदत हवी आहे का? रुग्णालयाला कॉल करा.",
+    faqQ1: "तावडे हॉस्पिटल कुठे स्थित आहे?",
+    faqA1:
+      "तावडे हॉस्पिटल महाराष्ट्र, भारत – 431712, जिल्हा नांदेड, हदगाव येथील डोंगरगाव रोड वर स्थित आहे.",
+    faqQ2: "मी तावडे हॉस्पिटलशी कशी संपर्क साधू शकतो?",
+    faqA2:
+      "तुम्ही सार्वजनिक रुग्णालय संपर्क क्रमांक +91 93594 53235 वर कॉल करू शकता.",
+    faqQ3: "मी अपॉइंटमेंटसाठी कसे विचारू शकतो?",
+    faqA3:
+      "अपॉइंटमेंट उपलब्धतेबद्दल विचारण्यासाठी रुग्णालयाच्या सार्वजनिक संपर्क क्रमांकावर कॉल करा.",
+    faqQ4: "तावडे हॉस्पिटलशी कोणता डॉक्टर संबंधित आहे?",
+    faqA4:
+      "डॉ. प्रदीप तावडे हे तावडे हॉस्पिटलशी संबंधित आहेत, ज्यांची नोंदविलेली वैद्यकीय विशेषता छाती आणि श्वसन वैद्यकीय (पल्मोनॉलॉजी) आहे.",
+    faqQ5: "हॉस्पिटलचे वैद्यकीय लक्ष काय आहे?",
+    faqA5:
+      "हॉस्पिटलची नोंदविलेली व्यावसायिक विशेषता श्वसन — छाती आणि श्वसन-संबंधित आरोग्यसेवा ही आहे.",
+    faqQ6: "डॉक्टरासाठी कोणती भाषा नोंदविली आहेत?",
+    faqA6: "डॉ. प्रदीप तावडे साठी मराठी, हिंदी आणि इंग्रजी नोंदविली आहेत.",
+    faqQ7: "भेट देताना मी काय आणले पाहिजे?",
+    faqA7:
+      "जर उपलब्ध असते तर तुमचे मागील प्रसंग आणि वैद्यकीय अहवाल आणू शकता. ही एक सामान्य सूचना आहे, अनिवार्य रुग्णालय धोरण नाही.",
+    faqQ8: "मी हॉस्पिटल कशाला शोधू शकतो?",
+    faqA8:
+      "तावडे हॉस्पिटल हदगाव, जिल्हा नांदेड येथील डोंगरगाव रोड वर आहे. Google Maps मध्ये स्थान उघडण्यासाठी दिशा मिळवा लिंक वापरा.",
+
+    // ---------- Patient Information ----------
+    patientEyebrow: "रुग्ण माहिती",
+    patientHeading: "भेट देणार्यांसाठी मार्गदर्शन",
+    patientIntro:
+      "तावडे हॉस्पिटलशी संपर्क साधण्यासाठी किंवा भेट देण्यासाठी उपयुक्त माहिती.",
+    patientAddress: "रुग्णालयाचा पत्ता",
+    patientContact: "रुग्णालयाचा संपर्क क्रमांक",
+    patientBring: "जर उपलब्ध असते तर मागील प्रसंग आणि अहवाल आणा.",
+    patientBringNote:
+      "ही एक सामान्य सूचना आहे, अनिवार्य रुग्णालय धोरण नाही.",
+    patientConfirm: "सल्ला उपलब्धता आणि वेळा पुष्टी करा.",
+    patientConfirmNote:
+      "भेट देण्यापूर्वी उपलब्धता पुष्टी करण्यासाठी कृपया रुग्णालयाला कॉल करा.",
+    patientLocation: "हॉस्पिटल शोधा",
+    patientLocationNote: "दिशांसाठी स्थान विभागाला भेट द्या.",
+
     // ---------- Footer ----------
     footerDescription:
-      "माने हॉस्पिटल आणि मधुमेह देखभाल युनिट, गेवरई — मधुमेह देखभाल हे रुग्णालयाचे सार्वजनिकरित्या ओळखले जाणारे प्राथमिक लक्ष.",
+      "तावडे हॉस्पिटल, डोंगरगाव रोड, हदगाव, जिल्हा नांदेड — डॉ. प्रदीप तावडे यांच्यासोबत छाती आणि श्वसन आरोग्य सेवा.",
     footerQuickLinksHeading: "महत्त्वाचे दुवे",
     footerContactHeading: "संपर्क",
     footerLocationHeading: "स्थान",

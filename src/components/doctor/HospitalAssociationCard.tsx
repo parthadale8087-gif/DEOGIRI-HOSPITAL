@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { MapPin, Phone } from "lucide-react";
-import { doctor } from "@/lib/site";
+import { assets, doctor } from "@/lib/site";
 import { useLanguage } from "@/lib/language";
 
 /**
@@ -28,10 +28,10 @@ export function HospitalAssociationCard({
           className="flex size-11 shrink-0 items-center justify-center rounded-full bg-tint ring-1 ring-line-blue"
         >
           <Image
-            src="/images/mane-logo-emblem.png"
-            alt=""
-            width={360}
-            height={406}
+            src={assets.hospitalEmblem.src}
+            alt={assets.hospitalEmblem.alt}
+            width={assets.hospitalEmblem.width}
+            height={assets.hospitalEmblem.height}
             sizes="44px"
             className="h-[70%] w-auto select-none object-contain"
           />

@@ -17,7 +17,6 @@ type FocusItem = {
  * unverified facilities are listed.
  */
 const focusItems: readonly FocusItem[] = [
-  { labelKey: "stripPrimaryFocus", value: hospital.primaryFocus },
   {
     labelKey: "stripListedMedicalSpeciality",
     value: doctor.listedSpeciality,
@@ -101,13 +100,13 @@ function FocusDecor() {
           cx="120"
           cy="120"
           r="82"
-          stroke="rgba(200,16,46,0.13)"
+          stroke="rgba(26,130,189,0.13)"
           strokeWidth="1.5"
           strokeDasharray="4 8"
           strokeLinecap="round"
         />
       </svg>
-      <span className="absolute -bottom-20 -left-16 size-60 rounded-full bg-[radial-gradient(circle,rgba(200,16,46,0.07)_0%,rgba(200,16,46,0)_65%)]" />
+      <span className="absolute -bottom-20 -left-16 size-60 rounded-full bg-[radial-gradient(circle,rgba(26,130,189,0.07)_0%,rgba(26,130,189,0)_65%)]" />
     </div>
   );
 }

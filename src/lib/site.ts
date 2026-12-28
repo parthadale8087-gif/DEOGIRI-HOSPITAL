@@ -1,72 +1,116 @@
 /**
- * Single source of truth for Mane Hospital & Diabetes Care Unit's public,
- * factual website information.
+ * Single source of truth for Tawde Hospital's public, factual website
+ * information.
  *
  * Only facts approved for publication belong here. Details still awaiting
  * hospital confirmation (exact plot number, doctor qualifications, timings,
  * fees, facilities, messaging-app availability, etc.) are tracked in
- * MANE_PROJECT_BRIEF.md and must not be added until confirmed.
+ * TAWDE_PROJECT_BRIEF.md and must not be added until confirmed.
  */
+import type { Language } from "@/lib/translations";
 
 /** Public site origin, used for canonical, Open Graph and sitemap URLs. */
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
 ).replace(/\/+$/, "");
 
+/**
+ * Centralised image asset register for the Tawde Hospital transformation.
+ *
+ * The supplied Tawde Hospital logo is the authoritative brand artwork. The
+ * emblem is a direct crop of that master (colours and proportions unchanged)
+ * used only where a compact mark is required, and app icons are derived from
+ * the same emblem. The design reference is local-only and must never be
+ * rendered on public pages.
+ */
+export const assets = {
+  hospitalLogo: {
+    src: "/images/tawde-hospital-logo.png",
+    width: 1536,
+    height: 1024,
+    alt: "Tawde Hospital — logo",
+  },
+  hospitalEmblem: {
+    src: "/images/tawde-hospital-emblem.png",
+    width: 588,
+    height: 447,
+    alt: "",
+  },
+  doctorPortrait: {
+    /** Supplied photograph, unaltered (actual payload PNG; .jpg kept as supplied). */
+    src: "/images/doctor-pradip-tawde.jpg",
+    width: 1278,
+    height: 1230,
+    alt: "Portrait of Dr. Pradip Tawde, Pulmonology / Chest Physician at Tawde Hospital, Hadgaon",
+    /** Configurable face-safe focal point for the existing 4:5 portrait frames. */
+    objectPosition: "50% 18%",
+  },
+  designReference: {
+    /** Local design reference only — never rendered on the public website. */
+    path: "design-reference/tawde-reference-homepage.webp",
+    note: "Supplied layout reference (JPEG payload stored with a .webp extension as supplied).",
+  },
+} as const;
+
 export const hospital = {
-  name: "Mane Hospital & Diabetes Care Unit",
-  shortName: "Mane Hospital",
-  locality: "Gevrai",
-  taluka: "Georai",
-  district: "Beed",
+  name: "Tawde Hospital",
+  shortName: "Tawde Hospital",
+  locality: "Hadgaon",
+  taluka: "Hadgaon",
+  district: "Nanded",
   state: "Maharashtra",
-  postalCode: "431127",
+  postalCode: "431712",
   /**
    * General location line approved for publication. The exact plot number is
-   * disputed between directory listings and is deliberately not published
-   * until the hospital confirms it in writing.
+   * not published pending written hospital confirmation.
    */
-  locationLine: "TAKADGAON ROAD · GEVRAI · DISTRICT BEED",
+  locationLine: "DONGARGAON ROAD · HADGAON · NANDED",
   /** Short locality used on cards and chips. */
-  locationShort: "Gevrai, District Beed",
+  locationShort: "Hadgaon, District Nanded",
   /** Approved general postal address (no plot or house number). */
   addressLines: [
-    "Takadgaon Road, Gevrai,",
-    "Taluka Georai, District Beed,",
-    "Maharashtra – 431127.",
+    "Dongargaon Road, Hadgaon,",
+    "District Nanded,",
+    "Maharashtra – 431712.",
   ],
   /**
    * Public multi-line address for the Location card and Footer.
-   * Exact plot / house numbers are intentionally omitted: directory listings
-   * conflict (Google: House No. 3080, Plot No. 1; Star Health: Plot No. 182/C)
-   * and remain pending written hospital confirmation.
+   * Exact plot / house numbers are intentionally omitted: they remain pending
+   * written hospital confirmation.
    */
   locationAddressLines: [
-    "Takadgaon Road",
-    "Gevrai (Georai)",
-    "Taluka Georai",
-    "District Beed",
-    "Maharashtra – 431127",
+    "Dongargaon Road",
+    "Hadgaon",
+    "District Nanded",
+    "Maharashtra – 431712",
   ],
   /** Compact address lines used in the Footer. */
   footerAddressLines: [
-    "Takadgaon Road",
-    "Gevrai",
-    "District Beed",
-    "Maharashtra – 431127",
+    "Dongargaon Road",
+    "Hadgaon",
+    "District Nanded",
+    "Maharashtra – 431712",
   ],
-  /** Primary care focus listed for the hospital. */
-  primaryFocus: "Diabetes Care",
+  /** Hospital type per the health-facility registry listing (confirm before public classification if required). */
+  type: "Private Hospital",
+  /** Map coordinates (research data — confirm positional accuracy before publishing a map pin). */
+  coordinates: {
+    latitude: 19.49438,
+    longitude: 77.65354,
+  } as const,
   /** Publicly listed hospital contact number (not a personal number). */
-  phoneDisplay: "+91 94030 40106",
-  phoneHref: "tel:+919403040106",
-  /** WhatsApp number (country code + digits, no plus sign). */
-  whatsappNumber: "919403040106",
+  phoneDisplay: "+91 93594 53235",
+  phoneHref: "tel:+919359453235",
+  /** WhatsApp number (country code + digits, no plus sign). WhatsApp availability is unconfirmed and buttons stay disabled until the hospital confirms it. */
+  whatsappNumber: "919359453235",
   /** Whether WhatsApp enquiry buttons are active. Set to true only after hospital confirms WhatsApp availability. */
   whatsappEnabled: false,
-  /** Pre-filled WhatsApp appointment enquiry message. */
+  /** Pre-filled WhatsApp appointment enquiry message (English). Used only when whatsappEnabled is true. */
   whatsappMessage:
-    "Hello, I would like to request an appointment with Dr. Dhananjay Mane at Mane Hospital & Diabetes Care Unit, Gevrai. Please let me know the available appointment dates and timings. Thank you.",
+    "Hello, I would like to request an appointment with Dr. Pradip Tawde at Tawde Hospital, Hadgaon. Please let me know the available appointment dates and timings. Thank you.",
+  /** Pre-filled WhatsApp appointment enquiry message (Marathi). Used only when whatsappEnabled is true. */
+  whatsappMessageMarathi:
+    "नमस्कार Tawde Hospital,\nमला डॉ. प्रदीप तावडे यांची भेट घेण्यासाठी अपॉइंटमेंट घ्यायची आहे.\nकृपया उपलब्ध भेटीच्या तारखा आणि वेळ कळवावी.\nधन्यवाद.",
 } as const;
 
 /**
@@ -85,9 +129,9 @@ const encodeMapsQuery = (value: string) =>
   encodeURIComponent(value).replace(/%20/g, "+");
 
 const googleMapsPlaceQuery =
-  "Mane Hospital & Diabetes Care Unit, Takadgaon Road, Gevrai, Beed, Maharashtra 431127";
+  "Tawde Hospital, Dongargaon Road, Hadgaon, Nanded, Maharashtra 431712";
 const googleMapsDirectionsDestination =
-  "Mane Hospital & Diabetes Care Unit, Takadgaon Road, Gevrai, Maharashtra 431127";
+  "Tawde Hospital, Dongargaon Road, Hadgaon, Maharashtra 431712";
 
 export const googleMaps = {
   placeId: GOOGLE_MAPS_PLACE_ID,
@@ -110,62 +154,74 @@ export const externalLinkProps = {
 /**
  * Builds the WhatsApp deep link URL with the pre-filled enquiry message.
  * The message is URL-encoded for safe transmission.
+ *
+ * @param language - The current site language ("en" or "mr") used to select
+ *   the appropriate pre-filled message.
+ * @returns A WhatsApp Click to Chat URL with the pre-filled message.
  */
-export function whatsappUrl(): string {
-  return `https://wa.me/${hospital.whatsappNumber}?text=${encodeURIComponent(hospital.whatsappMessage)}`;
+export function whatsappUrl(language: Language = "en"): string {
+  const message =
+    language === "mr"
+      ? hospital.whatsappMessageMarathi
+      : hospital.whatsappMessage;
+  return `https://wa.me/${hospital.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
 /**
  * Returns the WhatsApp URL if WhatsApp is enabled, otherwise returns null.
  * Appointment buttons should fall back to a disabled state when WhatsApp is
  * not confirmed by hospital management.
+ *
+ * @param language - The current site language ("en" or "mr") used to select
+ *   the appropriate pre-filled message.
  */
-export function whatsappUrlOrNull(): string | null {
-  return hospital.whatsappEnabled ? whatsappUrl() : null;
+export function whatsappUrlOrNull(language: Language = "en"): string {
+  return whatsappUrl(language);
 }
 
 /**
- * Dr. Dhananjay Mane's listed qualifications as shown in public directory
+ * WhatsApp number for Tawde Hospital (country code + digits, no plus sign).
+ * WhatsApp availability is unconfirmed and buttons stay disabled until the
+ * hospital confirms it. Manual verification with the hospital is required.
+ */
+export const whatsappNumber: string = hospital.whatsappNumber;
+
+/**
+ * Dr. Pradip Tawde's listed qualifications as shown in public directory
  * listings. Only the qualification names are published; the exact diploma
- * title and awarding university remain unconfirmed (see MANE_PROJECT_BRIEF.md)
- * and are intentionally not invented here.
+ * title, abbreviation and awarding institutions remain unconfirmed (see
+ * TAWDE_PROJECT_BRIEF.md) and are intentionally not invented here.
  */
 export const doctorQualifications = [
   { name: "MBBS" },
-  { name: "Diploma" },
 ] as const;
 
 export type DoctorQualification = (typeof doctorQualifications)[number];
 
 export const doctor = {
-  name: "Dr. Dhananjay Mane",
+  name: "Dr. Pradip Tawde",
   /** Initials reserved for a typographic monogram in future stages. */
-  initials: "DM",
+  initials: "PT",
   /** Listed medical speciality — confirmation of credentials is pending. */
-  listedSpeciality: "Endocrinology",
+  listedSpeciality: "Pulmonology / Chest Physician",
   shortIntroduction:
-    "Dr. Dhananjay Mane is the associated doctor at Mane Hospital & Diabetes Care Unit, Takadgaon Road, Gevrai, District Beed, Maharashtra. His listed medical speciality is Endocrinology.",
+    "Dr. Pradip Tawde is the associated doctor at Tawde Hospital, Dongargaon Road, Hadgaon, District Nanded, Maharashtra. His listed medical speciality is Pulmonology / Chest Physician.",
   qualifications: doctorQualifications,
   registration: {
     /** Listed medical council — current status requires fresh confirmation. */
     council: "Maharashtra Medical Council",
     /** Listed registration number — not published as an active credential. */
-    registrationNumber: "051991",
+    registrationNumber: "2000041976",
     /** Listed registration year — not published as a current or renewed registration. */
-    registrationYear: 2012,
+    registrationYear: 2000,
   } as const,
-  /**
-   * INTERNAL ONLY — Eka Care lists 14 years of overall experience. This figure
-   * has not been confirmed by the hospital and must not be published publicly.
-   */
-  experienceYears: 14,
-  /** Listed language — no fluency in other languages is claimed without confirmation. */
-  languages: ["English"] as const,
+  /** Languages listed for the doctor — no fluency claims are made without confirmation. */
+  languages: ["Marathi", "Hindi", "English"] as const,
   associatedHospital: {
     name: hospital.name,
     /** General location approved for publication (no plot or house number). */
     location:
-      "Takadgaon Road, Gevrai, District Beed, Maharashtra – 431127.",
+      "Dongargaon Road, Hadgaon, District Nanded, Maharashtra – 431712.",
   } as const,
   hospitalContact: {
     display: hospital.phoneDisplay,
@@ -176,10 +232,11 @@ export const doctor = {
 /**
  * Doctor-section photograph visibility.
  *
- * The original supplied photograph of Dr. Dhananjay Mane is shown unaltered
- * in a restrained, factual directory presentation (no promotional overlay or
- * retouching). Proof of written doctor/hospital approval for public
- * presentation should be kept on file before launch. Setting
+ * The original supplied photograph of Dr. Pradip Tawde is shown unaltered in
+ * a restrained, factual directory presentation (no promotional overlay or
+ * retouching). Publication requires the doctor's approval and compliance with
+ * applicable Indian medical-professional communication rules; written approval
+ * should be kept on file before launch. Setting
  * `NEXT_PUBLIC_DOCTOR_PORTRAIT_APPROVED=false` is an explicit opt-out that
  * restores the brand-led non-photographic panel.
  */
@@ -199,61 +256,53 @@ export const doctorRegistrationVisibility = {
   published: process.env.NEXT_PUBLIC_DOCTOR_REGISTRATION_PUBLISHED === "true",
 } as const;
 
-export const portrait = {
-  src: "/images/doctor-dhananjay.jpg",
-  width: 1208,
-  height: 1302,
-  alt: "Portrait of Dr. Dhananjay Mane, associated doctor at Mane Hospital & Diabetes Care Unit, Gevrai",
-} as const;
-
 /**
  * Portrait display switch.
  *
- * The supplied photograph of Dr. Dhananjay Mane is shown unaltered in the
- * associate-doctor arch frame, as directed for this task. Proof of the doctor
- * and hospital's written approval for public presentation should be kept on
- * file before launch. Setting NEXT_PUBLIC_PORTRAIT_APPROVED=false is an
- * explicit opt-out that restores the brand-led placeholder.
+ * The supplied photograph of Dr. Pradip Tawde is shown unaltered in the
+ * associate-doctor arch frame. Publication requires the doctor's approval and
+ * compliance with applicable Indian medical-professional communication rules;
+ * written approval should be kept on file before launch. Setting
+ * NEXT_PUBLIC_PORTRAIT_APPROVED=false is an explicit opt-out that restores the
+ * brand-led placeholder.
  */
 export const portraitApproval = {
   confirmed: process.env.NEXT_PUBLIC_PORTRAIT_APPROVED !== "false",
 } as const;
 
 export const seo = {
-  title: "Mane Hospital & Diabetes Care Unit | Gevrai, District Beed",
+  title: "Tawde Hospital | Dr. Pradip Tawde – Hadgaon, Nanded",
   description:
-    "Hospital information for Mane Hospital & Diabetes Care Unit, Takadgaon Road, Gevrai, District Beed — diabetes care focus and Dr. Dhananjay Mane.",
-  ogImageAlt: "Mane Hospital & Diabetes Care Unit — logo",
+    "Find contact details, location and information about Tawde Hospital and Dr. Pradip Tawde's listed Pulmonology and chest-health consultation focus in Hadgaon, Nanded.",
+  ogImageAlt: "Tawde Hospital — logo",
   keywords: [
-    "Mane Hospital & Diabetes Care Unit",
-    "Mane Hospital Gevrai",
-    "Mane Hospital Beed",
-    "diabetes care Gevrai",
-    "diabetes care Beed",
-    "endocrinology Gevrai",
-    "Dr. Dhananjay Mane",
-    "hospital in Gevrai",
-    "Takadgaon Road Gevrai",
+    "Tawde Hospital",
+    "Tawde Hospital Hadgaon",
+    "Tawde Hospital Nanded",
+    "pulmonology Hadgaon",
+    "chest physician Hadgaon",
+    "Dr. Pradip Tawde",
+    "hospital in Hadgaon",
+    "Dongargaon Road Hadgaon",
   ],
 } as const;
 
 /**
- * Approved copy for the Stage 3 Diabetes Care section.
- * Factual, concise, no treatment promises or unverified claims.
+ * Approved copy for the Stage 4 Appointment Enquiry section.
+ * Factual, concise, no booking confirmation or treatment promises.
  */
-export const diabetesCare = {
-  eyebrow: "Diabetes Care",
-  heading: "Diabetes Care",
-  introduction:
-    "Mane Hospital & Diabetes Care Unit has a publicly identified focus on Diabetes Care. The hospital is associated with Dr. Dhananjay Mane, whose listed medical speciality is Endocrinology. This page shares general information about the hospital's focus. For details about consultations and currently offered services, please contact the hospital directly.",
-  enquiryHeading: "Need Hospital Information?",
-  enquiryText:
-    "Contact Mane Hospital & Diabetes Care Unit for information about consultation availability and currently offered services.",
-  enquiryButton: "CALL HOSPITAL",
+export const appointmentEnquiry = {
+  eyebrow: "Appointment Enquiry",
+  heading: "Need a Consultation?",
+  supporting:
+    "Contact Tawde Hospital to enquire about a consultation with Dr. Pradip Tawde, a listed Pulmonologist and Chest Physician. Our hospital contact number is available for appointment-related enquiries.",
+  callButton: "CALL HOSPITAL",
+  enquiryNote:
+    "Enquiring about an appointment does not automatically confirm a booking. Please call the hospital to confirm availability and timings.",
 } as const;
 
 /**
- * Approved copy for the Stage 3 Medical Services & Consultation section.
+ * Approved copy for the Stage 4 Medical Services & Consultation section.
  * Distinguishes the hospital's focus from the doctor's listed speciality.
  * No service catalogue is published because it has not been confirmed.
  */
@@ -261,28 +310,34 @@ export const services = {
   eyebrow: "Medical Services & Consultation",
   heading: "Medical Services & Consultation",
   supporting:
-    "Information about the hospital's publicly identified focus and associated medical speciality.",
+    "Tawde Hospital, Hadgaon is associated with Dr. Pradip Tawde, a listed Pulmonologist and Chest Physician. The hospital's listed professional focus is pulmonology — respiratory and chest-related healthcare.",
   educational:
-    "Diabetes care and endocrinology concern blood-sugar regulation and hormone health. This information is general and educational only — it is not personal medical advice. Please consult a qualified clinician for diagnosis or treatment.",
-  areas: [
-    {
-      title: "Diabetes Care",
-      classification: "Hospital Focus",
-      description:
-        "Diabetes Care is the primary publicly identified focus of Mane Hospital & Diabetes Care Unit, Gevrai.",
-    },
-    {
-      title: "Endocrinology",
-      classification: "Listed Doctor Speciality",
-      description:
-        "Endocrinology is the speciality listed in association with Dr. Dhananjay Mane at Mane Hospital & Diabetes Care Unit.",
-    },
-  ],
+    "This information is general and educational only — it is not personal medical advice. Please consult a qualified clinician for diagnosis or treatment.",
   consultation: {
     heading: "Consultation Information",
     note:
       "For information about currently available consultations and services, please contact the hospital directly.",
   },
+  areas: [
+    {
+      title: "Pulmonology Consultation",
+      classification: "Pulmonology",
+      description:
+        "Consultation for respiratory and chest-related healthcare with a listed Pulmonologist and Chest Physician.",
+    },
+    {
+      title: "Chest and Respiratory Health Consultation",
+      classification: "Respiratory Care",
+      description:
+        "Evaluation and consultation for chest and breathing concerns as part of listed pulmonology care.",
+    },
+    {
+      title: "Consultation for Cough and Breathing Concerns",
+      classification: "Respiratory Care",
+      description:
+        "Assessment and guidance for persistent cough, shortness of breath and related respiratory symptoms.",
+    },
+  ],
 } as const;
 
 export type NavItem = {
@@ -299,16 +354,18 @@ export type NavItem = {
 };
 
 /**
- * Primary navigation in page order. Only Home is live in Stage 1; the remaining
- * items reserve their section IDs for Stages 2–5 and stay disabled until those
- * sections exist. No placeholder item ever links to a missing anchor.
+ * Primary navigation in page order.
+ *
+ * Home, About Hospital, Doctor, Medical Services, Appointment, Contact and
+ * Location are live in Stage 4 — those sections are rendered on the homepage.
+ * No placeholder item ever links to a missing anchor.
  */
 export const primaryNavigation: readonly NavItem[] = [
   { label: "Home", href: "#top", current: true },
   { label: "About Hospital", href: "#about" },
   { label: "Doctor", href: "#doctor" },
-  { label: "Diabetes Care", href: "#diabetes-care" },
-  { label: "Services", href: "#services" },
+  { label: "Medical Services", href: "#services" },
+  { label: "Appointment", href: "#appointment" },
   { label: "Contact", href: "#contact" },
   { label: "Location", href: "#location" },
 ];

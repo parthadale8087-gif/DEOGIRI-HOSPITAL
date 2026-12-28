@@ -1,14 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { portrait, portraitApproval } from "@/lib/site";
+import { assets, portraitApproval } from "@/lib/site";
 import { useLanguage } from "@/lib/language";
 
 /**
- * Hero doctor visual for Dr. Dhananjay Mane.
+ * Hero doctor visual for Dr. Pradip Tawde.
  *
  * The original supplied photograph is shown unaltered inside the arched
  * portrait frame with responsive `object-cover` cropping focused on the face.
+ * The focal point is configured centrally in `assets.doctorPortrait`.
  * Setting `NEXT_PUBLIC_PORTRAIT_APPROVED=false` explicitly is an opt-out that
  * restores the brand-led placeholder for the same frame.
  */
@@ -21,13 +22,14 @@ export function DoctorPortrait() {
     <div className="relative rounded-t-full rounded-b-[2.25rem] bg-white/85 p-1.5 shadow-portrait ring-1 ring-white/80 backdrop-blur-sm sm:p-2">
       <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[1.85rem] bg-tint">
         <Image
-          src={portrait.src}
-          alt={portrait.alt}
+          src={assets.doctorPortrait.src}
+          alt={assets.doctorPortrait.alt}
           fill
           preload
           fetchPriority="high"
           sizes="(min-width: 1536px) 436px, (min-width: 1280px) 408px, (min-width: 1024px) 340px, (min-width: 768px) 372px, (min-width: 640px) 340px, (min-width: 380px) 292px, 268px"
-          className="object-cover object-[50%_18%]"
+          className="object-cover"
+          style={{ objectPosition: assets.doctorPortrait.objectPosition }}
         />
       </div>
     </div>
@@ -36,7 +38,7 @@ export function DoctorPortrait() {
 
 /**
  * Brand-led stand-in kept as an explicit opt-out when
- * `NEXT_PUBLIC_PORTRAIT_APPROVED=false`. Built only from Mane design tokens
+ * `NEXT_PUBLIC_PORTRAIT_APPROVED=false`. Built only from Tawde design tokens
  * and the supplied emblem.
  */
 function BrandPortraitPanel() {
@@ -44,7 +46,7 @@ function BrandPortraitPanel() {
 
   return (
     <div className="relative rounded-t-full rounded-b-[2.25rem] bg-white/85 p-1.5 shadow-portrait ring-1 ring-white/80 backdrop-blur-sm sm:p-2">
-      <div className="relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden rounded-t-full rounded-b-[1.85rem] bg-[linear-gradient(165deg,#0b1f3f_0%,#0b2a66_36%,#0b4ea2_100%)] px-5 pb-24 pt-8 text-center sm:px-7 sm:pb-16 sm:pt-12 lg:pb-20">
+      <div className="relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden rounded-t-full rounded-b-[1.85rem] bg-[linear-gradient(165deg,#102b43_0%,#0867a9_36%,#0867a9_100%)] px-5 pb-24 pt-8 text-center sm:px-7 sm:pb-16 sm:pt-12 lg:pb-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -73,12 +75,12 @@ function BrandPortraitPanel() {
 
         <div className="relative mt-4 flex size-[100px] items-center justify-center rounded-full bg-white shadow-[0_26px_54px_-18px_rgba(0,0,0,0.6)] ring-[6px] ring-white/15 xs:size-[112px] sm:mt-6 sm:size-[132px] xl:size-[148px]">
           <Image
-            src="/images/mane-logo-emblem.png"
-            alt=""
-            width={360}
-            height={406}
+            src={assets.hospitalEmblem.src}
+            alt={assets.hospitalEmblem.alt}
+            width={assets.hospitalEmblem.width}
+            height={assets.hospitalEmblem.height}
             sizes="(min-width: 1280px) 96px, (min-width: 640px) 88px, 72px"
-            className="h-[76%] w-auto select-none"
+            className="h-[76%] w-auto select-none object-contain"
           />
         </div>
 

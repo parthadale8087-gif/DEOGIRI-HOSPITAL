@@ -9,10 +9,9 @@ import { useLanguage } from "@/lib/language";
 /**
  * Diabetes Care section (#diabetes-care).
  *
- * Editorial presentation of the hospital's publicly identified focus on
- * Diabetes Care and its association with Dr. Dhananjay Mane (listed
- * speciality: Endocrinology). Built only from Mane design tokens, lucide icons
- * and CSS/SVG decoration. No treatment promises or unverified claims.
+ * Editorial presentation of general health information. Built only from
+ * Tawde design tokens, lucide icons and CSS/SVG decoration. No treatment
+ * promises or unverified claims.
  */
 export function DiabetesCareSection() {
   const { t } = useLanguage();
@@ -94,7 +93,7 @@ function DiabetesBackdrop() {
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
       <div className="absolute -top-40 left-[10%] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(28,126,214,0.07)_0%,rgba(28,126,214,0)_58%)] lg:left-[8%] lg:size-[44rem]" />
-      <div className="absolute -bottom-32 right-[12%] size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(200,16,46,0.05)_0%,rgba(200,16,46,0)_54%)] lg:right-[10%] lg:size-[38rem]" />
+      <div className="absolute -bottom-32 right-[12%] size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(26,130,189,0.05)_0%,rgba(26,130,189,0)_54%)] lg:right-[10%] lg:size-[38rem]" />
     </div>
   );
 }
