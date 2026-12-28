@@ -18,7 +18,7 @@ export function Header({
 }: {
   activeSection: string | null;
 }) {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState<boolean | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -31,9 +31,11 @@ export function Header({
     <header
       id="top"
       className={`sticky top-0 z-50 border-b bg-white/92 backdrop-blur-md transition-[box-shadow,border-color] duration-300 ${
-        scrolled
+        scrolled === true
           ? "border-line shadow-header"
-          : "border-line/70"
+          : scrolled === false
+          ? "border-line/70"
+          : "border-line"
       }`}
     >
       <div className="site-container flex h-[68px] items-center nav:h-[92px] xs:h-[72px] sm:h-[80px] xl:h-[96px]">

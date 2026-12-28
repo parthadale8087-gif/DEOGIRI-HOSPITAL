@@ -14,6 +14,17 @@ export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
 ).replace(/\/+$/, "");
 
+// Warn if NEXT_PUBLIC_SITE_URL is not set in production
+if (process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_SITE_URL) {
+  console.warn(
+    "[Tawde Hospital] WARNING: NEXT_PUBLIC_SITE_URL is not set. " +
+      "Canonical URLs, Open Graph images, and structured data will point to " +
+      "http://localhost:3000, which will not work on mobile devices or " +
+      "when shared externally. Set NEXT_PUBLIC_SITE_URL to your production " +
+      "domain (e.g., https://tawdehospital.in)."
+  );
+}
+
 /**
  * Centralised image asset register for the Tawde Hospital transformation.
  *
