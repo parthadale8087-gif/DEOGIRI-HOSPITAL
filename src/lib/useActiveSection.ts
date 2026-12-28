@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
  *
  * @remarks
  * Uses a threshold of 0.3 (30% visible) and a rootMargin that accounts for a
- * sticky header ("-10% 0% -70% 0"). The observer is cleaned up on unmount and
+ * sticky header ("-10% 0% -70% 0%"). The observer is cleaned up on unmount and
  * the hook is safe to use during server-side rendering.
  */
 function useActiveSection(sectionIds: string[]): string | null {
@@ -23,7 +23,7 @@ function useActiveSection(sectionIds: string[]): string | null {
 
     const observerOptions: IntersectionObserverInit = {
       root: null,
-      rootMargin: "-10% 0% -70% 0",
+      rootMargin: "-10% 0% -70% 0%",
       threshold: 0.3,
     };
 
