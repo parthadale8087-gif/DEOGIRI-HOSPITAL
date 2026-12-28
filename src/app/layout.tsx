@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
 import { assets, hospital, seo, siteUrl } from "@/lib/site";
 import { Fraunces, Manrope } from "next/font/google";
 import { LanguageProvider } from "@/lib/language";
@@ -101,7 +102,7 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN" className={`${fraunces.variable} ${manrope.variable}`}>
       <body className="flex min-h-screen flex-col bg-white font-sans text-ink antialiased">
