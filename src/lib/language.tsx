@@ -79,11 +79,24 @@ function persistLanguage(language: Language): void {
  * translation) with <LanguageProvider>.
  */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(() =>
-    readStoredLanguage(),
-  );
+  // Initialise with the default language on both server and client so the
+  // first render matches during hydration. The stored preference is read
+  // after mount in the effect below — localStorage is never accessed during
+  // server rendering.
+  const [language, setLanguageState] = useState<Language>(DEFAULT_LANGUAGE);
 
-  // Persist the language and update <html lang> after hydration.
+  // Read the persisted language preference after client mounting. Only update
+  // state if it differs from the default, avoiding a re-render loop.
+  useEffect(() => {
+    const stored = readStoredLanguage();
+    if (stored !== language) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLanguageState(stored);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Persist the language and update <html lang> whenever it changes.
   useEffect(() => {
     persistLanguage(language);
   }, [language]);

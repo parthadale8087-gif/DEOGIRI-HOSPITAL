@@ -11,12 +11,10 @@ import { useLanguage, HTML_LANG } from "@/lib/language";
 export function HtmlShell({ children }: { children: React.ReactNode }) {
   const { language } = useLanguage();
 
-  // Update <html> lang attribute on language switch (client-side only)
-  // The initial lang is set server-side in layout.tsx
+  // Update <html> lang attribute on language switch (client-side only).
+  // The initial lang is set server-side in layout.tsx.
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      document.documentElement.lang = HTML_LANG[language];
-    }
+    document.documentElement.lang = HTML_LANG[language];
   }, [language]);
 
   return <>{children}</>;

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { assets, hospital, seo, siteUrl } from "@/lib/site";
 import { Fraunces, Manrope } from "next/font/google";
 import { LanguageProvider } from "@/lib/language";
+import { HtmlShell } from "./HtmlShell";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -104,7 +105,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={`${fraunces.variable} ${manrope.variable}`}>
       <body className="flex min-h-screen flex-col bg-white font-sans text-ink antialiased">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <HtmlShell>{children}</HtmlShell>
+        </LanguageProvider>
       </body>
     </html>
   );
