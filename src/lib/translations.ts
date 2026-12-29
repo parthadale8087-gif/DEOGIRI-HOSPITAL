@@ -41,6 +41,9 @@ export const translations: Record<Language, Record<string, string>> = {
     navAboutHospital: "About Hospital",
     navDoctor: "Doctor",
     navMedicalServices: "Medical Services",
+    navAppointment: "Appointment",
+    navContact: "Contact",
+    navLocation: "Location",
     navComingSoon: "Coming soon",
     navSoon: "Soon",
 
@@ -136,6 +139,96 @@ export const translations: Record<Language, Record<string, string>> = {
     serviceLaparoscopicSurgeryDescription:
       "Provisionally listed category pending hospital confirmation. No specific laparoscopic procedures, equipment or capabilities are claimed unless directly approved by the hospital.",
 
+    // ---------- Appointment Enquiry ----------
+    appointmentEyebrow: "Appointment Enquiry",
+    appointmentHeading: "Request an Appointment",
+    appointmentSupporting:
+      "Share your preferred consultation date and time. Our team will review your enquiry and respond through the hospital's confirmed contact channel.",
+    appointmentDemoBadge: "DEMO PREVIEW",
+    appointmentSideHeading: "Planning your visit",
+    appointmentSideIntro:
+      "Choose a date and time that works for you. We'll confirm your appointment through our official channel.",
+    appointmentSidePoint1: "Preferred consultation date and time",
+    appointmentSidePoint2: "No advance payment required",
+    appointmentSidePoint3: "Confirmed through official channel",
+    appointmentSideFooter: "Deogiri Hospital · Georai (Gevrai), Beed",
+    appointmentPreviewBadge: "Preview mode",
+    appointmentFormHeading: "Request an Appointment",
+    appointmentFormIntro:
+      "Fill in your details below. All fields are required. This is a preview — no enquiry is submitted until the hospital enables its official channel.",
+    appointmentNameLabel: "Patient Name",
+    appointmentNameHint:
+      "Enter the patient's full name as it appears on ID.",
+    appointmentNamePlaceholder: "e.g. Ramesh Kulkarni",
+    appointmentMobileLabel: "Mobile Number",
+    appointmentMobileHint:
+      "10-digit Indian mobile number. +91 prefix is optional.",
+    appointmentDateLabel: "Preferred Date",
+    appointmentDateHint: "Choose a date today or later.",
+    appointmentTimeLabel: "Preferred Time",
+    appointmentTimeHint: "Select a consultation time slot.",
+    appointmentRequiredNote: "All fields are required.",
+    appointmentSubmitButton: "Send Enquiry",
+    appointmentCheckingButton: "Sending…",
+    appointmentDemoLabel: "Demo notice",
+    appointmentDemoMessage:
+      "This is a website preview. Appointment enquiries are not currently being submitted. The hospital's official contact channel will be enabled after confirmation.",
+    appointmentSubmittedMessage: "Thank you. Your enquiry has been recorded.",
+    appointmentErrorNameRequired: "Please enter the patient's name.",
+    appointmentErrorNameInvalid: "Please enter a valid name.",
+    appointmentErrorMobileRequired: "Please enter a mobile number.",
+    appointmentErrorMobileInvalid:
+      "Please enter a valid 10-digit Indian mobile number.",
+    appointmentErrorDateRequired: "Please select a preferred date.",
+    appointmentErrorDateInvalid: "Please enter a valid date.",
+    appointmentErrorDatePast:
+      "Please choose today's date or a later date.",
+    appointmentErrorTimeRequired: "Please select a preferred time.",
+    appointmentErrorTimeInvalid: "Please enter a valid time.",
+
+    // ---------- Contact ----------
+    contactEyebrow: "Contact Information",
+    contactHeading: "Get in Touch",
+    contactSupportingDemo:
+      "Reach Deogiri Hospital using the directory-listed details below. Contact numbers are awaiting hospital confirmation and are not yet active for calls or WhatsApp.",
+    contactSupportingApproved:
+      "Reach Deogiri Hospital using the verified contact details below.",
+    contactIdentityBadge: "Hospital Identity",
+    contactAddressLabel: "Address",
+    addressPendingLabel: "Awaiting hospital confirmation",
+    contactNumbersEyebrow: "Directory Listed Numbers",
+    contactNumbersHeading: "Contact Numbers",
+    contactDirectoryListedLabel: "Directory listed",
+    contactApprovedNumberLabel: "Approved number",
+    contactPendingLabel: "Pending confirmation",
+    contactDemoLabel: "Demo notice",
+    contactDemoNotice:
+      "Directory-listed contact details require hospital confirmation before they are used for calls or WhatsApp.",
+    contactApprovedEmpty: "No approved contact numbers are available yet.",
+    contactAppointmentHeading: "Need an appointment?",
+    contactAppointmentNote: "Request an appointment through our enquiry form.",
+    contactAppointmentCta: "Request Appointment",
+
+    // ---------- Location ----------
+    locationEyebrow: "Hospital Location",
+    locationHeading: "Find Our Hospital",
+    locationSupporting:
+      "Visit Deogiri Hospital at the address below. The exact map pin and entrance are awaiting hospital confirmation.",
+    locationInfoEyebrow: "Hospital Information",
+    locationAddressLabel: "Address",
+    locationAddressNote:
+      "Address is publicly listed and awaiting hospital confirmation.",
+    locationMapEyebrow: "Map Preview",
+    locationMapHeading: "Find Our Hospital on Google Maps",
+    locationMapPendingBadge: "Location pending",
+    locationMapPending: "Exact Google Maps location pending hospital confirmation.",
+    locationMapPendingDetail:
+      "The hospital's precise map pin and entrance have not yet been verified. Get Directions is disabled until the location is confirmed.",
+    locationMapTitle: "Deogiri Hospital location",
+    locationDirectionsDisabledNote:
+      "Get Directions will be enabled once the exact map location is confirmed by the hospital.",
+    getDirections: "Get Directions",
+
     // ---------- Mobile menu ----------
     mobileHospitalInfoHeading: "Hospital Information",
 
@@ -158,6 +251,9 @@ export const translations: Record<Language, Record<string, string>> = {
     navAboutHospital: "हॉस्पिटलचे परिचय",
     navDoctor: "डॉक्टर",
     navMedicalServices: "वैद्यकीय सेवा",
+    navAppointment: "अपॉइंटमेंट",
+    navContact: "संपर्क",
+    navLocation: "स्थान",
     navComingSoon: "लवकरच येणार",
     navSoon: "लवकरच",
 
@@ -252,6 +348,94 @@ export const translations: Record<Language, Record<string, string>> = {
     serviceLaparoscopicSurgeryTitle: "जनरल व लॅपरोस्कोपिक सर्जरी",
     serviceLaparoscopicSurgeryDescription:
       "हॉस्पिटलच्या पुष्टीच्या प्रतीक्षेत असलेली तात्पुरती नोंदणीकृत श्रेणी. हॉस्पिटलने थेट मंजुरी दिल्याशिवाय कोणत्याही विशिष्ट लॅपरोस्कोपिक प्रक्रिया, उपकरणे किंवा क्षमतांचा दावा केलेला नाही.",
+
+    // ---------- Appointment Enquiry ----------
+    appointmentEyebrow: "अपॉइंटमेंट विचारपूस",
+    appointmentHeading: "अपॉइंटमेंट मागवा",
+    appointmentSupporting:
+      "आपली पसंतीची सल्लामसलतची तारीख व वेळ शेअर करा. आमची टीम तुमच्या विचारपूसची तपासणी करेल व हॉस्पिटलच्या पडताळलेल्या संपर्क माध्यमाद्वारे उत्तर देईल.",
+    appointmentDemoBadge: "डेमो पूर्वावलोकन",
+    appointmentSideHeading: "तुमची भेट नियोजित करा",
+    appointmentSideIntro:
+      "तुमच्यासाठी योग्य असलेली तारीख व वेळ निवडा. आम्ही आमच्या अधिकृत माध्यमाद्वारे तुमचे अपॉइंटमेंट पुष्टीकृत करू.",
+    appointmentSidePoint1: "पसंतीची सल्लामसलतची तारीख व वेळ",
+    appointmentSidePoint2: "कोणत्याही अग्रिम पेमेंटची आवश्यकता नाही",
+    appointmentSidePoint3: "अधिकृत माध्यमाद्वारे पुष्टीकृत",
+    appointmentSideFooter: "देवगिरी हॉस्पिटल · गेवराई (Georai), बीड",
+    appointmentPreviewBadge: "पूर्वावलोकन मोड",
+    appointmentFormHeading: "अपॉइंटमेंट मागवा",
+    appointmentFormIntro:
+      "खालील तपशील भरा. सर्व फील्ड्स आवश्यक आहेत. हा पूर्वावलोकन आहे — हॉस्पिटलचे अधिकृत माध्यम सक्षम करण्यापर्यंत कोणतीही विचारपूस सादर केली जात नाही.",
+    appointmentNameLabel: "रुग्णाचे नाव",
+    appointmentNameHint: "रुग्णाचे पूर्ण नाव जसे ओळखपत्रावर आहे तसेच प्रविष्ट करा.",
+    appointmentNamePlaceholder: "उदा. रमेश कुलकर्णी",
+    appointmentMobileLabel: "मोबाईल क्रमांक",
+    appointmentMobileHint:
+      "१० अंकी भारतीय मोबाईल क्रमांक. +91 प्रीऑप्शनल आहे.",
+    appointmentDateLabel: "पसंतीची तारीख",
+    appointmentDateHint: "आजची किंवा त्यानंतरची तारीख निवडा.",
+    appointmentTimeLabel: "पसंतीची वेळ",
+    appointmentTimeHint: "सल्लामसलत वेळेस्लॉट निवडा.",
+    appointmentRequiredNote: "सर्व फील्ड्स आवश्यक आहेत.",
+    appointmentSubmitButton: "विचारपूस पाठवा",
+    appointmentCheckingButton: "पाठवत आहे…",
+    appointmentDemoLabel: "डेमो सूचना",
+    appointmentDemoMessage:
+      "ही वेबसाइट पूर्वावलोकन आहे. सध्या अपॉइंटमेंट विचारपूस सादर केल्या जात नाहीत. हॉस्पिटलचे अधिकृत संपर्क माध्यम पुष्टीनंतर सक्षम केले जाईल.",
+    appointmentSubmittedMessage: "धन्यवाद. तुमची विचारपूस नोंदवली गेली आहे.",
+    appointmentErrorNameRequired: "कृपया रुग्णाचे नाव प्रविष्ट करा.",
+    appointmentErrorNameInvalid: "कृपया वैध नाव प्रविष्ट करा.",
+    appointmentErrorMobileRequired: "कृपया मोबाईल क्रमांक प्रविष्ट करा.",
+    appointmentErrorMobileInvalid:
+      "कृपया वैध १० अंकी भारतीय मोबाईल क्रमांक प्रविष्ट करा.",
+    appointmentErrorDateRequired: "कृपया पसंतीची तारीख निवडा.",
+    appointmentErrorDateInvalid: "कृपया वैध तारीख प्रविष्ट करा.",
+    appointmentErrorDatePast: "कृपया आजची किंवा त्यानंतरची तारीख निवडा.",
+    appointmentErrorTimeRequired: "कृपया पसंतीची वेळ निवडा.",
+    appointmentErrorTimeInvalid: "कृपया वैध वेळ प्रविष्ट करा.",
+
+    // ---------- Contact ----------
+    contactEyebrow: "संपर्क माहिती",
+    contactHeading: "संपर्क साधा",
+    contactSupportingDemo:
+      "खालील सार्वजनिक नोंदीच्या तपशीलाद्वारे देवगिरी हॉस्पिटलशी संपर्क साधा. संपर्क क्रमांक हॉस्पिटलच्या पुष्टीच्या प्रतीक्षेत आहेत व सध्या कॉल किंवा व्हाट्सअपसाठी सक्रिय नाहीत.",
+    contactSupportingApproved:
+      "खालील पडताळलेले संपर्क तपशील वापरून देवगिरी हॉस्पिटलशी संपर्क साधा.",
+    contactIdentityBadge: "हॉस्पिटल ओळख",
+    contactAddressLabel: "पत्ता",
+    addressPendingLabel: "हॉस्पिटलच्या पुष्टीच्या प्रतीक्षेत",
+    contactNumbersEyebrow: "सार्वजनिक नोंदीची क्रमांक",
+    contactNumbersHeading: "संपर्क क्रमांक",
+    contactDirectoryListedLabel: "सार्वजनिक नोंद",
+    contactApprovedNumberLabel: "मंजूर क्रमांक",
+    contactPendingLabel: "पुष्टीच्या प्रतीक्षेत",
+    contactDemoLabel: "डेमो सूचना",
+    contactDemoNotice:
+      "सार्वजनिक नोंदीच्या संपर्क तपशीलांचा कॉल किंवा व्हाट्सअपसाठी उपयोग होण्यापूर्वी हॉस्पिटलची पुष्टी आवश्यक आहे.",
+    contactApprovedEmpty: "सध्या कोणताही मंजूर संपर्क क्रमांक उपलब्ध नाही.",
+    contactAppointmentHeading: "अपॉइंटमेंट हवे आहे का?",
+    contactAppointmentNote: "विचारपूस फॉर्मद्वारे अपॉइंटमेंट मागवा.",
+    contactAppointmentCta: "अपॉइंटमेंट मागवा",
+
+    // ---------- Location ----------
+    locationEyebrow: "हॉस्पिटल स्थान",
+    locationHeading: "आमचे हॉस्पिटल शोधा",
+    locationSupporting:
+      "खालील पत्त्यावर देवगिरी हॉस्पिटलला भेट द्या. खऱ्या मॅप पिन व प्रवेशद्वाराची पुष्टी हॉस्पिटलच्या प्रतीक्षेत आहे.",
+    locationInfoEyebrow: "हॉस्पिटल माहिती",
+    locationAddressLabel: "पत्ता",
+    locationAddressNote:
+      "पत्ता सार्वजनिक नोंदीत आहे व हॉस्पिटलच्या पुष्टीच्या प्रतीक्षेत आहे.",
+    locationMapEyebrow: "मॅप पूर्वावलोकन",
+    locationMapHeading: "गूगल मॅप्सवर आमचे हॉस्पिटल शोधा",
+    locationMapPendingBadge: "स्थान प्रतीक्षेत",
+    locationMapPending: "खऱ्या गूगल मॅप्स स्थानाची पुष्टी हॉस्पिटलच्या प्रतीक्षेत आहे.",
+    locationMapPendingDetail:
+      "हॉस्पिटलचे अचूक मॅप पिन व प्रवेशद्वार अद्याप पडताळलेले नाहीत. स्थान पुष्टीकृत होईपर्यंत दिशा मिळवा (Get Directions) निष्क्रिय आहे.",
+    locationMapTitle: "देवगिरी हॉस्पिटल स्थान",
+    locationDirectionsDisabledNote:
+      "दिशा मिळवा (Get Directions) हॉस्पिटलद्वारे खऱ्या मॅप स्थानाची पुष्टी केल्यावर सक्षम केले जाईल.",
+    getDirections: "दिशा मिळवा",
 
     // ---------- Mobile menu ----------
     mobileHospitalInfoHeading: "हॉस्पिटलची माहिती",

@@ -2,7 +2,7 @@
 
 Bilingual (English / Marathi) website for **Deogiri Hospital, General & Surgical Trauma**, Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra – 431127.
 
-> **Current status:** Prompt 3 of 6 — Deogiri brand, homepage, About Hospital, Doctor Profile and Medical Services are implemented on branch `deogiri-hospital`. The site remains in demo/noindex mode unless a dedicated domain and indexation switch are explicitly configured. The supplied logo is a proposed identity pending hospital approval, and the listed phone numbers remain inactive pending verification.
+> **Current status:** Prompt 4 of 6 — Deogiri brand, homepage, About Hospital, Doctor Profile, Medical Services, Appointment Enquiry, Contact Information and Hospital Location are implemented on branch `deogiri-hospital`. The site remains in demo/noindex mode unless a dedicated domain and indexation switch are explicitly configured. The supplied logo is a proposed identity pending hospital approval, and the listed phone numbers remain inactive pending verification.
 
 Project facts, research restrictions and pending approvals are tracked in [`DEOGIRI_PROJECT_BRIEF.md`](./DEOGIRI_PROJECT_BRIEF.md) and [`DEOGIRI_OWNER_APPROVAL_CHECKLIST.md`](./DEOGIRI_OWNER_APPROVAL_CHECKLIST.md). These are internal documents and are never rendered on the public website.
 
@@ -16,10 +16,13 @@ Project facts, research restrictions and pending approvals are tracked in [`DEOG
 - About Hospital section with factual hospital identity, publicly listed general & surgical healthcare association, Georai address and location card — no doctor photograph, duplicated hero image, statistics or invented claims.
 - Doctor Profile section (`#doctor`) — premium text-focused profile for Dr. Chetan S. Pawar using the Deogiri emblem, neutral draft introduction, location and hospital association marked as awaiting direct confirmation. No doctor photograph appears here; qualifications, registration, specialist title and experience remain unpublished pending approval.
 - Medical Services section (`#services`) — four provisional directory-listed categories (General Healthcare, General Surgery, Trauma Care, General & Laparoscopic Surgery) with clear "Pending hospital confirmation" labels and a discreet demo-preview notice. All records are centrally configured as `needsConfirmation`; production shows only explicitly approved and published records.
-- Navy footer with proposed logo, identity, quick links and address.
+- Appointment Enquiry section (`#appointment`) — preview form with Patient Name, Mobile Number, Preferred Date and Preferred Time (all required), Indian mobile validation, valid-date checking with past dates disabled, and clear validation errors. Submission is disabled in DEMO mode; a valid submit shows a clear preview notice. No patient data is transmitted, stored or logged.
+- Contact Information section (`#contact`) — hospital identity, complete publicly listed address (shown once), both directory-listed numbers marked `needsConfirmation` (non-interactive, no `tel:`/WhatsApp links), discreet DEMO verification notice, and an appointment shortcut.
+- Hospital Location section (`#location`) — "Find Our Hospital", hospital name, full address, location icon, structured info card and map preview. Exact map pin/entrance unverified — no invented coordinates or marker; Get Directions disabled. States "Exact Google Maps location pending hospital confirmation."
+- Navy footer with proposed logo, identity, quick links (including Appointment, Contact, Location) and address.
 - No active phone, appointment or WhatsApp action while listed contact ownership/affiliation is unverified.
 
-Unfinished legacy sections (Appointment, Contact, Location, FAQ, Patient Information, Diabetes Care) remain in the repository as reusable components but are not rendered or linked on the active page.
+Unfinished legacy sections (FAQ, Patient Information, Diabetes Care) remain in the repository as reusable components but are not rendered or linked on the active page.
 
 ---
 

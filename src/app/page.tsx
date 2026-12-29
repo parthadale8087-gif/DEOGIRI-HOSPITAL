@@ -6,27 +6,43 @@ import { InformationStrip } from "@/components/home/InformationStrip";
 import { AboutHospitalSection } from "@/components/about/AboutHospitalSection";
 import { DoctorProfileSection } from "@/components/doctor/DoctorProfileSection";
 import { MedicalServicesSection } from "@/components/services/MedicalServicesSection";
+import { AppointmentEnquirySection } from "@/components/appointment/AppointmentEnquirySection";
+import { ContactSection } from "@/components/contact/ContactSection";
+import { LocationSection } from "@/components/location/LocationSection";
 import { Footer } from "@/components/layout/Footer";
 import LocalBusinessSchema from "@/components/seo/LocalBusinessSchema";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { useLanguage } from "@/lib/language";
 
-const SECTION_IDS: string[] = ["top", "about", "doctor", "services"];
+const SECTION_IDS: string[] = [
+  "top",
+  "about",
+  "doctor",
+  "services",
+  "appointment",
+  "contact",
+  "location",
+];
 
 /**
- * Deogiri Hospital homepage composition (Prompt 3).
+ * Deogiri Hospital homepage composition (Prompt 4).
  *
  * Active sections: Hero (with authentic doctor photo), floating factual
  * InformationStrip, About Hospital, Doctor Profile (text-only, no photo),
- * Medical Services (with demo verification notices) and Footer. Unfinished
- * legacy sections (Appointment, Contact, Location, FAQ, Patient Information,
- * Diabetes Care) remain as reusable components in the repository but are not
- * rendered or linked on this page.
+ * Medical Services (with demo verification notices), Appointment Enquiry
+ * (#appointment), Contact Information (#contact) and Hospital Location
+ * (#location). Footer renders quick links from primaryNavigation.
+ *
+ * Unfinished legacy sections (FAQ, Patient Information, Diabetes Care) remain
+ * as reusable components in the repository but are not rendered or linked on
+ * this page.
  *
  * skip link → LocalBusinessSchema (JSON-LD) → Header (sticky)
  *   → main → Hero (#top content) → InformationStrip
  *   → About Hospital (#about) → Doctor Profile (#doctor)
- *   → Medical Services (#services) → Footer.
+ *   → Medical Services (#services) → Appointment Enquiry (#appointment)
+ *   → Contact Information (#contact) → Hospital Location (#location)
+ *   → Footer.
  */
 export default function HomePage() {
   const { t } = useLanguage();
@@ -54,6 +70,9 @@ export default function HomePage() {
         <AboutHospitalSection />
         <DoctorProfileSection />
         <MedicalServicesSection />
+        <AppointmentEnquirySection />
+        <ContactSection />
+        <LocationSection />
       </main>
 
       <Footer />

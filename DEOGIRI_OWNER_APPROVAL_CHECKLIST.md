@@ -130,6 +130,23 @@
 | 55 | Doctor Profile neutral text and association badge | Text-focused profile; hospital association marked "Awaiting direct confirmation" | Approve profile wording and confirm whether the association may be published without the pending marker |
 | 56 | Doctor Profile information area | Displays only name, hospital association and location | Confirm any additional approved public fields; keep all unverified credentials unpublished |
 
+---
+
+## 11. Prompt 4 confirmations — Appointment Enquiry, Contact Information and Hospital Location
+
+| # | Item | Current information on file | Status / action needed |
+| --- | --- | --- | --- |
+| 57 | Phone 1 ownership | +91 90755 34981 (publicly listed, marked `needsConfirmation`) | Confirm number belongs to hospital, who answers, and whether it may be published |
+| 58 | Phone 2 ownership | +91 90676 86975 (publicly listed, marked `needsConfirmation`) | Confirm number belongs to hospital and whether it may be published |
+| 59 | Official primary number | Not decided — neither number marked `isPrimary: true` | Confirm which number is primary for calls and appointment enquiries |
+| 60 | WhatsApp support | Not confirmed — `supportsWhatsapp: null` for both numbers | Confirm whether either number is on WhatsApp before enabling WhatsApp buttons |
+| 61 | Preferred appointment method | Not confirmed — submission channel `disabled` in DEMO mode | Confirm how appointment enquiries should be received (WhatsApp, backend, phone, in-person) |
+| 62 | Collection / privacy wording | Not approved — no patient data collected in DEMO mode | Approve what data may be collected, privacy wording and retention policy before enabling submission |
+| 63 | Complete address | Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra – 431127, India | Confirm exact address, landmark and spelling |
+| 64 | Exact Maps location / entrance | Not verified — no coordinates or Place ID; map preview shows pending notice | Confirm exact Google Maps pin and hospital entrance before rendering a map or enabling Get Directions |
+| 65 | Operating hours | Not confirmed — not published on the site | Confirm OPD days/hours and whether they may be published |
+| 66 | Consultation hours by doctor | Not confirmed — not published on the site | Confirm whether consultation hours differ by doctor and whether per-doctor schedules may be published |
+
 ## Publication safeguards (internal only)
 
 The following remain **unpublished / inactive** until hospital confirmation:

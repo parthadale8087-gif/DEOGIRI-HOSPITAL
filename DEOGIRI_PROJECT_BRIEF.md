@@ -1,6 +1,6 @@
 # Deogiri Hospital — Project Master Brief
 
-**Project status:** Prompt 3 of 6 complete — Deogiri identity, homepage, About Hospital, Doctor Profile and Medical Services implemented (demo verification notices active).
+**Project status:** Prompt 4 of 6 complete — Deogiri identity, homepage, About Hospital, Doctor Profile, Medical Services, Appointment Enquiry, Contact Information and Hospital Location implemented (demo/noindex verification notices active).
 **Repository:** existing Tawde Hospital / Mane Hospital Next.js project, continued in place (no new application created).
 **Working branch:** `deogiri-hospital` (created from `origin/main`; `main` remains unchanged).
 **Project directory:** `/Users/parthshivprasadadale/Documents/deogiri-hospital-website`
@@ -335,5 +335,67 @@ Completed in Prompt 3:
 
 Still deferred to later prompts:
 
-- Appointment, Contact, Location, FAQ, Patient Information and Diabetes Care
-  sections. Phone/WhatsApp and map actions remain inactive pending verification.
+- FAQ, Patient Information and Diabetes Care sections. Phone/WhatsApp and map
+  actions remain inactive pending verification.
+
+---
+
+## 11. Prompt 4 scope and verification record
+
+Completed in Prompt 4:
+
+- **Appointment Enquiry section (`#appointment`)** — complete preview form with
+  Patient Name, Mobile Number, Preferred Date and Preferred Time fields (all
+  required), accessible labels, placeholders, mobile controls (tel input mode,
+  date/time pickers), visible focus states, keyboard support, Indian mobile
+  validation (10 digits with optional +91 prefix), valid-date checking with
+  past dates disabled, and clear validation errors. Submission remains disabled
+  in DEMO mode via `appointmentConfig.appointmentEnabled: false`. A valid demo
+  submit shows the exact preview notice:
+  "This is a website preview. Appointment enquiries are not currently being
+  submitted. The hospital's official contact channel will be enabled after
+  confirmation." No patient data is transmitted, stored or logged. All copy is
+  translated into English and Marathi.
+- **Contact Information section (`#contact`)** — shows
+  "Deogiri Hospital, General & Surgical Trauma" and the complete publicly
+  listed address once (no duplication across cards). Both directory-listed
+  numbers (+91 90755 34981, +91 90676 86975) are centrally managed in
+  `src/lib/site.ts` with `verificationStatus: "needsConfirmation"` and remain
+  non-interactive (no `tel:`/WhatsApp links). A discreet DEMO verification
+  notice states that directory-listed contact details require hospital
+  confirmation. No email, WhatsApp, social media, emergency line or branches
+  are invented. Includes an appointment shortcut linking to #appointment.
+- **Hospital Location section (`#location`)** — shows "Find Our Hospital",
+  hospital name, full address, location icon, structured info card and a map
+  preview container. The exact map pin/entrance is unverified, so no invented
+  coordinates, Place ID or fake marker; Get Directions stays disabled. The map
+  preview states "Exact Google Maps location pending hospital confirmation."
+  Component is prepared to accept verified Google Maps place URL/confirmed
+  coordinates with responsive embed, external directions and accessible map
+  title once `googleMaps.verificationStatus` is changed to `"approved"`. No
+  map library or API key is used.
+- **Central configuration (`src/lib/site.ts`)** — hospital identity, address,
+  listed numbers + verification status, appointment submission status/channel,
+  map pin verification status, confirmed directions URL and demo/publication
+  mode all centralised with TypeScript types and explicit verification flags.
+- **Navigation and footer** — `Appointment`, `Contact`, `Location` added to
+  `primaryNavigation` (desktop header, mobile drawer, footer quick links) with
+  correct anchors, sticky-header scroll offsets (`scroll-padding-top`) and
+  active-section tracking. No duplicates; Home, About Hospital, Doctor and
+  Medical Services preserved.
+- **Translations (`src/lib/translations.ts`)** — natural EN/MR translations
+  added for all appointment form labels, validation messages, demo notices,
+  contact headings/verification notices, location headings/map notices, nav
+  and footer links. Both directions verified without rewriting the language
+  system.
+- **Files modified:** `src/app/page.tsx`, `src/lib/site.ts`,
+  `src/lib/translations.ts`, `src/components/appointment/AppointmentEnquirySection.tsx`,
+  `src/components/contact/ContactSection.tsx`,
+  `src/components/location/LocationSection.tsx`, `src/lib/appointment.ts` (new).
+- **Checks passed:** `npx tsc --noEmit`, `npm run lint`, `npm run build`.
+- **Not pushed, not deployed, `main` untouched.**
+
+Still deferred to later prompts:
+
+- FAQ, Patient Information and Diabetes Care sections. Phone/WhatsApp and map
+  actions remain inactive pending hospital verification.

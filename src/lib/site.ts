@@ -46,6 +46,14 @@ export const indexationEnabled =
 export const demoMode = !indexationEnabled;
 
 /**
+ * Publication and verification states shared by central Deogiri config.
+ * Unconfirmed information remains in the private project brief and owner
+ * approval checklist until directly approved.
+ */
+export type VerificationStatus = "needsConfirmation" | "approved";
+export type PublicationStatus = "pending" | "published";
+
+/**
  * Centralised image asset register for the Deogiri Hospital website.
  *
  * The supplied Deogiri Hospital logo is a proposed identity (pending hospital
@@ -89,39 +97,67 @@ export const assets = {
 } as const;
 
 /**
- * Publicly listed contact numbers recorded for future verification.
+ * Publicly listed contact numbers recorded for verification.
  *
  * Both numbers were found in public directory listings. Their ownership,
- * affiliation with Deogiri Hospital and suitability for public calls or
- * WhatsApp have NOT been verified, so both remain inactive on the public site.
+ * affiliation with Deogiri Hospital, primary-number status and suitability for
+ * public calls or WhatsApp have NOT been verified. Both are explicitly marked
+ * `needsConfirmation` and remain inactive as call/WhatsApp actions.
  */
 export type ListedContactNumber = {
+  id: string;
   display: string;
   telHref: string;
   whatsappNumber: string;
+  verificationStatus: VerificationStatus;
   ownershipVerified: boolean;
   affiliationVerified: boolean;
+  /** `null` means WhatsApp support has not been confirmed. */
+  supportsWhatsapp: boolean | null;
+  isPrimary: boolean;
   publicActionEnabled: boolean;
 };
 
 export const listedContactNumbers: readonly ListedContactNumber[] = [
   {
+    id: "listed-number-1",
     display: "+91 90755 34981",
     telHref: "tel:+919075534981",
     whatsappNumber: "919075534981",
+    verificationStatus: "needsConfirmation",
     ownershipVerified: false,
     affiliationVerified: false,
+    supportsWhatsapp: null,
+    isPrimary: false,
     publicActionEnabled: false,
   },
   {
+    id: "listed-number-2",
     display: "+91 90676 86975",
     telHref: "tel:+919067686975",
     whatsappNumber: "919067686975",
+    verificationStatus: "needsConfirmation",
     ownershipVerified: false,
     affiliationVerified: false,
+    supportsWhatsapp: null,
+    isPrimary: false,
     publicActionEnabled: false,
   },
 ] as const;
+
+/**
+ * Returns only contact numbers explicitly approved and enabled for public
+ * actions. Used in approved production mode.
+ */
+export function getApprovedContactNumbers(): readonly ListedContactNumber[] {
+  return listedContactNumbers.filter(
+    (number) =>
+      number.verificationStatus === "approved" &&
+      number.ownershipVerified &&
+      number.affiliationVerified &&
+      number.publicActionEnabled,
+  );
+}
 
 export const hospital = {
   name: "Deogiri Hospital",
@@ -137,6 +173,16 @@ export const hospital = {
   locationLine: "SARASWATI COLONY NO. 1 · BEED–JALNA ROAD · GEORAI · BEED",
   /** Short locality used on cards and chips. */
   locationShort: "Georai (Gevrai), District Beed",
+  /** Complete publicly listed address with country, awaiting confirmation. */
+  fullAddress:
+    "Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra – 431127, India.",
+  /** Address lines used by the Contact and Location cards. */
+  addressCardLines: [
+    "Saraswati Colony No. 1",
+    "Near Shiv Sena Office, Beed–Jalna Road",
+    "Georai (Gevrai), District Beed",
+    "Maharashtra – 431127, India",
+  ],
   /** Publicly listed postal address. */
   addressLines: [
     "Saraswati Colony No. 1, Near Shiv Sena Office,",
@@ -177,12 +223,40 @@ export const hospital = {
 /**
  * Configurable Google Maps destination for the hospital.
  *
- * No map pin or Place ID has been verified for Deogiri Hospital, so maps are
- * not rendered on the active Prompt 2 homepage. The existing hidden location
- * section retains reusable address-based URLs only; replace with a verified
- * listing before publication.
+ * The exact hospital map pin and entrance have not been verified, so
+ * `verificationStatus` stays `needsConfirmation` and no map, directions link
+ * or marker is rendered publicly. Once the hospital confirms its exact
+ * location, supply an approved place/embed/directions URL or confirmed
+ * coordinates here and change `verificationStatus` to `"approved"`.
+ *
+ * No Google Maps API key is required or exposed. Values supplied through
+ * optional environment variables remain gated by `verificationStatus`.
  */
-const GOOGLE_MAPS_PLACE_ID = process.env.NEXT_PUBLIC_GOOGLE_MAPS_PLACE_ID ?? null;
+export type GoogleMapsCoordinates = {
+  lat: number;
+  lng: number;
+};
+
+function parseGoogleMapsCoordinates(
+  rawValue: string | undefined,
+): GoogleMapsCoordinates | null {
+  if (!rawValue) return null;
+  const parts = rawValue.split(",").map((part) => part.trim());
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return null;
+
+  const lat = Number(parts[0]);
+  const lng = Number(parts[1]);
+  if (
+    !Number.isFinite(lat) ||
+    !Number.isFinite(lng) ||
+    Math.abs(lat) > 90 ||
+    Math.abs(lng) > 180
+  ) {
+    return null;
+  }
+
+  return { lat, lng };
+}
 
 const encodeMapsQuery = (value: string) =>
   encodeURIComponent(value).replace(/%20/g, "+");
@@ -190,17 +264,106 @@ const encodeMapsQuery = (value: string) =>
 const googleMapsAddressQuery =
   "Deogiri Hospital, Saraswati Colony No. 1, Near Shiv Sena Office, Beed-Jalna Road, Georai (Gevrai), Beed, Maharashtra 431127";
 
+const configuredGoogleMapsPlaceId =
+  process.env.NEXT_PUBLIC_GOOGLE_MAPS_PLACE_ID?.trim() || null;
+const configuredGoogleMapsPlaceUrl =
+  process.env.NEXT_PUBLIC_GOOGLE_MAPS_PLACE_URL?.trim() ||
+  `https://www.google.com/maps/search/?api=1&query=${encodeMapsQuery(
+    googleMapsAddressQuery,
+  )}`;
+const configuredGoogleMapsDirectionsUrl =
+  process.env.NEXT_PUBLIC_GOOGLE_MAPS_DIRECTIONS_URL?.trim() ||
+  `https://www.google.com/maps/dir/?api=1&destination=${encodeMapsQuery(
+    googleMapsAddressQuery,
+  )}`;
+const configuredGoogleMapsEmbedUrl =
+  process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL?.trim() || null;
+const configuredGoogleMapsCoordinates = parseGoogleMapsCoordinates(
+  process.env.NEXT_PUBLIC_GOOGLE_MAPS_COORDINATES,
+);
+
 export const googleMaps = {
-  verified: false,
-  placeId: GOOGLE_MAPS_PLACE_ID,
-  /** Opens an address search (no pin until verified). */
-  placeUrl:
-    process.env.NEXT_PUBLIC_GOOGLE_MAPS_PLACE_URL ??
-    `https://www.google.com/maps/search/?api=1&query=${encodeMapsQuery(googleMapsAddressQuery)}`,
-  /** Opens directions to the publicly listed address. */
-  directionsUrl:
-    process.env.NEXT_PUBLIC_GOOGLE_MAPS_DIRECTIONS_URL ??
-    `https://www.google.com/maps/dir/?api=1&destination=${encodeMapsQuery(googleMapsAddressQuery)}`,
+  verificationStatus: "needsConfirmation" as VerificationStatus,
+  placeId: configuredGoogleMapsPlaceId,
+  placeUrl: configuredGoogleMapsPlaceUrl,
+  directionsUrl: configuredGoogleMapsDirectionsUrl,
+  embedUrl: configuredGoogleMapsEmbedUrl,
+  coordinates: configuredGoogleMapsCoordinates,
+} as const;
+
+function getApprovedGoogleMapsConfig() {
+  return googleMaps.verificationStatus === "approved" ? googleMaps : null;
+}
+
+/** Returns an approved external place URL, or null while unconfirmed. */
+export function getApprovedGoogleMapsPlaceUrl(): string | null {
+  const config = getApprovedGoogleMapsConfig();
+  if (!config) return null;
+  if (config.placeUrl) return config.placeUrl;
+  if (config.placeId) {
+    return `https://www.google.com/maps/search/?api=1&query=place_id:${encodeURIComponent(config.placeId)}`;
+  }
+  if (config.coordinates) {
+    return `https://www.google.com/maps/search/?api=1&query=${config.coordinates.lat},${config.coordinates.lng}`;
+  }
+  return null;
+}
+
+/** Returns approved external directions, or null while unconfirmed. */
+export function getApprovedGoogleMapsDirectionsUrl(): string | null {
+  const config = getApprovedGoogleMapsConfig();
+  if (!config) return null;
+  if (config.directionsUrl) return config.directionsUrl;
+  if (config.coordinates) {
+    return `https://www.google.com/maps/dir/?api=1&destination=${config.coordinates.lat},${config.coordinates.lng}`;
+  }
+  if (config.placeId) {
+    return `https://www.google.com/maps/dir/?api=1&destination=place_id:${encodeURIComponent(config.placeId)}`;
+  }
+  return null;
+}
+
+/** Returns an approved responsive embed URL, or null while unconfirmed. */
+export function getApprovedGoogleMapsEmbedUrl(): string | null {
+  const config = getApprovedGoogleMapsConfig();
+  if (!config) return null;
+  if (config.embedUrl) return config.embedUrl;
+  if (config.coordinates) {
+    return `https://www.google.com/maps?q=${config.coordinates.lat},${config.coordinates.lng}&z=16&output=embed`;
+  }
+  if (config.placeId) {
+    return `https://www.google.com/maps?q=place_id:${encodeURIComponent(config.placeId)}&output=embed`;
+  }
+  return null;
+}
+
+/**
+ * Appointment enquiry submission configuration.
+ *
+ * No submission channel or destination is authorised yet, so the form remains
+ * in safe preview mode: validation can run, but no patient data is sent,
+ * stored or logged. Future integrations (verified WhatsApp click-to-chat, an
+ * approved backend endpoint or another authorised service) must be wired
+ * through this central setting only after hospital approval.
+ */
+export type AppointmentSubmissionChannel =
+  | "disabled"
+  | "verifiedWhatsApp"
+  | "approvedBackendEndpoint"
+  | "authorisedService";
+
+export type AppointmentSubmissionConfig = {
+  appointmentEnabled: boolean;
+  submissionChannel: AppointmentSubmissionChannel;
+  destination: string | null;
+  dataCollectionApproved: boolean;
+};
+
+export const appointmentConfig: AppointmentSubmissionConfig = {
+  appointmentEnabled: false,
+  submissionChannel: "disabled",
+  destination: null,
+  dataCollectionApproved: false,
 } as const;
 
 /** Safe external-link attributes for external destinations. */
@@ -234,14 +397,6 @@ export function whatsappUrlOrNull(language: Language = "en"): string {
 
 /** Unverified listed WhatsApp number retained centrally; never activated here. */
 export const whatsappNumber: string = hospital.whatsappNumber;
-
-/**
- * Publication and verification states used by the Doctor Profile and Medical
- * Services sections. Unconfirmed information remains in the private project
- * brief and owner approval checklist until directly approved.
- */
-export type VerificationStatus = "needsConfirmation" | "approved";
-export type PublicationStatus = "pending" | "published";
 
 /**
  * Doctor qualification type retained for the hidden legacy profile cards.
@@ -443,14 +598,17 @@ export type NavItem = {
 /**
  * Primary navigation in page order.
  *
- * Links only to sections that are implemented and factually safe on the active
- * page: Home, About Hospital, Doctor and Medical Services. Unfinished legacy
- * sections remain in the repository as reusable components but are not
- * rendered and are not linked in the navigation.
+ * Links only to implemented and factually safe sections on the active page:
+ * Home, About Hospital, Doctor, Medical Services, Appointment, Contact and
+ * Location. Unfinished legacy sections remain in the repository as reusable
+ * components but are not rendered and are not linked in the navigation.
  */
 export const primaryNavigation: readonly NavItem[] = [
   { label: "Home", href: "#top", current: true },
   { label: "About Hospital", href: "#about" },
   { label: "Doctor", href: "#doctor" },
   { label: "Medical Services", href: "#services" },
+  { label: "Appointment", href: "#appointment" },
+  { label: "Contact", href: "#contact" },
+  { label: "Location", href: "#location" },
 ];
