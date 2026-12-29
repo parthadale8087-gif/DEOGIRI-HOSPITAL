@@ -12,7 +12,6 @@ import { MapPin, Menu, X } from "lucide-react";
 import { assets, hospital } from "@/lib/site";
 import { Logo } from "./Logo";
 import { Navigation } from "./Navigation";
-import { GetDirectionsButton } from "./GetDirectionsButton";
 import { BookAppointmentButton } from "./BookAppointmentButton";
 import { useLanguage } from "@/lib/language";
 
@@ -156,7 +155,6 @@ function MobileMenuDialog({ onClose, activeSection }: { onClose: () => void; act
 
           <div className="mt-6 space-y-3">
             <BookAppointmentButton className="w-full" />
-            <GetDirectionsButton className="w-full" />
           </div>
 
           <div className="mt-6 rounded-[24px] bg-mist p-5 ring-1 ring-line">

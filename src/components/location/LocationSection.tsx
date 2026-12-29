@@ -8,10 +8,10 @@ import {
   Navigation,
 } from "lucide-react";
 import {
-  getApprovedGoogleMapsDirectionsUrl,
   getApprovedGoogleMapsEmbedUrl,
   googleMaps,
   hospital,
+  hospitalDirectionsUrl,
 } from "@/lib/site";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { pillButtonBase, primaryPill } from "@/lib/styles";
@@ -35,7 +35,6 @@ export function LocationSection() {
   const { t } = useLanguage();
 
   const mapApproved = googleMaps.verificationStatus === "approved";
-  const approvedDirectionsUrl = getApprovedGoogleMapsDirectionsUrl();
   const approvedEmbedUrl = getApprovedGoogleMapsEmbedUrl();
 
   return (
@@ -175,54 +174,33 @@ export function LocationSection() {
             </div>
 
             <div className="mt-5 border-t border-line pt-5">
-              {mapApproved && approvedDirectionsUrl ? (
-                <a
-                  href={approvedDirectionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${t("getDirections")} — ${hospital.name} (Google Maps)`}
-                  className={`${pillButtonBase} ${primaryPill} min-h-[50px] w-full shrink-0 gap-2.5 px-6 text-[11.5px] sm:w-auto sm:px-7`}
-                >
-                  <Navigation
-                    aria-hidden="true"
-                    className="size-[17px] shrink-0"
-                    strokeWidth={2}
-                  />
-                  <span className="whitespace-nowrap">
-                    {t("getDirections")}
-                  </span>
-                </a>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    disabled
-                    aria-disabled="true"
-                    aria-describedby="location-directions-pending"
-                    className="inline-flex min-h-[50px] w-full cursor-not-allowed items-center justify-center gap-2.5 rounded-full border border-line bg-mist px-6 text-center font-sans text-[11.5px] font-bold uppercase leading-none tracking-[0.09em] text-navy/45 sm:w-auto"
-                  >
-                    <Navigation
-                      aria-hidden="true"
-                      className="size-[17px] shrink-0"
-                      strokeWidth={2}
-                    />
-                    <span className="whitespace-nowrap">
-                      {t("getDirections")}
-                    </span>
-                  </button>
-                  <p
-                    id="location-directions-pending"
-                    className="mt-3 flex items-start gap-2 text-[12.5px] leading-relaxed text-muted"
-                  >
-                    <Info
-                      aria-hidden="true"
-                      className="mt-0.5 size-3.5 shrink-0 text-accent-strong"
-                      strokeWidth={1.9}
-                    />
-                    <span>{t("locationDirectionsDisabledNote")}</span>
-                  </p>
-                </>
-              )}
+              <a
+                href={hospitalDirectionsUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${t("getDirections")} — ${hospital.name} (Google Maps)`}
+                className={`${pillButtonBase} ${primaryPill} min-h-[50px] w-full shrink-0 gap-2.5 px-6 text-[11.5px] sm:w-auto sm:px-7`}
+              >
+                <Navigation
+                  aria-hidden="true"
+                  className="size-[17px] shrink-0"
+                  strokeWidth={2}
+                />
+                <span className="whitespace-nowrap">
+                  {t("getDirections")}
+                </span>
+              </a>
+              <p
+                id="location-directions-note"
+                className="mt-3 flex items-start gap-2 text-[12.5px] leading-relaxed text-muted"
+              >
+                <Info
+                  aria-hidden="true"
+                  className="mt-0.5 size-3.5 shrink-0 text-accent-strong"
+                  strokeWidth={1.9}
+                />
+                <span>{t("locationDirectionsNote")}</span>
+              </p>
             </div>
           </div>
         </div>

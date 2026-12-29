@@ -231,6 +231,8 @@ export const translations: Record<Language, Record<string, string>> = {
     locationMapTitle: "Deogiri Hospital location",
     locationDirectionsDisabledNote:
       "Get Directions will be enabled once the exact map location is confirmed by the hospital.",
+    locationDirectionsNote:
+      "Directions use the publicly listed hospital address. Please confirm the exact entrance with the hospital.",
     getDirections: "Get Directions",
 
     // ---------- FAQ ----------
@@ -501,6 +503,8 @@ export const translations: Record<Language, Record<string, string>> = {
     locationMapTitle: "देवगिरी हॉस्पिटल स्थान",
     locationDirectionsDisabledNote:
       "दिशा मिळवा (Get Directions) हॉस्पिटलद्वारे खऱ्या मॅप स्थानाची पुष्टी केल्यावर सक्षम केले जाईल.",
+    locationDirectionsNote:
+      "दिशासाठी सार्वजनिक सूचीमधील हॉस्पिटलचा पत्ता वापरला जातो. कृपया हॉस्पिटलशी अचूक प्रवेशद्वाराची पुष्टी करा.",
     getDirections: "दिशा मिळवा",
 
     // ---------- FAQ ----------

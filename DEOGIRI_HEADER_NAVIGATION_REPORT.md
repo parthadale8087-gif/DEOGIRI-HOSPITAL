@@ -23,9 +23,11 @@ the existing Deogiri Hospital navy/teal visual identity and all completed work:
      header.
    - Active-section indication preserved.
 
-3. **Right — Action buttons + language selector**
-   - Order: **Get Directions → Book Appointment → EN / मराठी**.
-   - Both buttons are functional (not decorative).
+3. **Right — Action button + language selector**
+   - Order: **Book Appointment → EN / मराठी**.
+   - Book Appointment is the primary action on the right.
+   - Get Directions is **NOT** in the header — it lives inside the Location
+     section (see "Get Directions URL behaviour" and "Location section" below).
 
 ## Final navigation items (desktop header)
 
@@ -39,18 +41,26 @@ the existing Deogiri Hospital navy/teal visual identity and all completed work:
 
 FAQ is **excluded** from the desktop header navigation.
 
-## FAQ navigation change
+## Header after correction
 
-The standalone FAQ item was removed from the primary header navigation. The FAQ
-section and its content were **not** deleted. FAQ remains reachable through the
-website footer quick-links (rendered from `primaryNavigation`). No duplicate FAQ
-section was created.
+**Desktop arrangement:** Deogiri Logo | Navigation | Book Appointment | EN / मराठी
+
+The Get Directions button has been completely removed from the top-right header.
+No empty button container or blank space remains. The header is balanced with no
+stretched or oversized element.
+
+## Location section — Get Directions
+
+A functional **Get Directions** button is placed inside the Location section
+(#location), directly below the Google Maps preview area in the map preview card.
+It is easy to find and tap, fits properly on mobile (full-width card), and uses
+the existing Deogiri navy/teal button styling with a navigation icon.
 
 ## Get Directions URL behaviour
 
 - Button label: **Get Directions** (English) / दिशा मिळवा (Marathi).
-- Icon: location pin.
-- Style: outlined/subtle secondary pill (navy border/text on white).
+- Icon: navigation arrow.
+- Style: primary teal pill with white text, consistent with existing buttons.
 - Function: opens Google Maps directions in a new tab (`target="_blank"`,
   `rel="noopener noreferrer"`).
 - Destination built from central configuration (`src/lib/site.ts`):
@@ -61,41 +71,20 @@ section was created.
   Maharashtra – 431127, India`
 - URL: `https://www.google.com/maps/dir/?api=1&destination=ENCODED_ADDRESS`
   (address `encodeURIComponent`-encoded).
-- No invented coordinates, Place ID, or unverified map data.
+- No invented coordinates, Place ID, or unverified map data. The button is **not**
+  disabled — it works even though the exact map pin/entrance is unconfirmed.
 
 Verified in rendered HTML: the directions URL contains the correct encoded
 Deogiri address.
 
-## Book Appointment behaviour
+## Honest note (Location section)
 
-- Button label: **Book Appointment** (English) / अपॉइंटमेंट बुक करा (Marathi).
-- Icon: calendar.
-- Style: primary teal pill with white text (primary CTA).
-- Function: scrolls to the existing Appointment Enquiry section via
-  `href="#appointment"` (respects `scroll-padding-top` offset).
-- Does **not** open an empty WhatsApp message.
-- Does **not** create a duplicate appointment form — connects to the existing
-  WhatsApp enquiry workflow implemented in the prior stage.
-- Appointment enquiries are not represented as automatically confirmed bookings.
+A small note appears below the Get Directions button:
 
-## Mobile behaviour
+"Directions use the publicly listed hospital address. Please confirm the exact
+entrance with the hospital." (Marathi translation also provided.)
 
-- Hamburger menu on small viewports; desktop nav takes over at the `nav`
-  breakpoint (1200px).
-- Deogiri logo remains visible and appropriately sized.
-- Both CTA buttons (Book Appointment, Get Directions) are included in the mobile
-  drawer as full-width buttons, so both key actions remain accessible on mobile.
-- Mobile menu closes after a navigation selection; Escape and outside-click
-  close behaviour preserved.
-- Keyboard accessible with ARIA labels and focus management.
-- No horizontal overflow; header height (`h-[68px]`) retained across viewports.
-
-## Translations
-
-Added/updated English and Marathi entries:
-- `headerBookAppointment`: "Book Appointment" / "अपॉइंटमेंट बुक करा"
-- `getDirections` (reused): "Get Directions" / "दिशा मिळवा" (already existed)
-- All nav labels already had EN + MR translations; preserved.
+It does not claim the exact map pin or entrance has been verified.
 
 ## Testing results
 
@@ -107,19 +96,16 @@ Added/updated English and Marathi entries:
 ### Runtime verification (dev server, http://localhost:3000)
 Verified via rendered HTML:
 
-1. ✅ Logo links to homepage (`#top`)
-2. ✅ All seven primary navigation links reach correct sections
-3. ✅ FAQ does **not** appear in primary header navigation
-4. ✅ FAQ content remains available through footer quick links
-5. ✅ Get Directions opens Google Maps with correct Deogiri address (encoded)
-6. ✅ Book Appointment scrolls to `#appointment` section
-7. ✅ No duplicate appointment forms created
-8. ✅ English and Marathi header labels present (translation keys added)
-9. ✅ Sticky header with `scroll-padding-top` so headings are not covered
-10. ✅ Mobile hamburger menu present; both CTA buttons in drawer
-11. ✅ No horizontal overflow; header height retained
-12. ✅ No browser console errors (build clean, no runtime errors observed)
-13. ✅ Logo asset present (`deogiri-hospital-logo.png`)
+1. ✅ Get Directions no longer appears in the header
+2. ✅ Book Appointment remains visible in the header
+3. ✅ Header has no oversized blank space or horizontal overflow
+4. ✅ Get Directions appears inside the Location section below the map preview
+5. ✅ Clicking it opens Google Maps with the correct Deogiri address (encoded)
+6. ✅ Mobile layout remains usable (Book Appointment in drawer; header balanced)
+7. ✅ English and Marathi versions work (translation keys added)
+8. ✅ No broken links or browser console errors
+9. ✅ Logo links to homepage; all seven nav links reach correct sections
+10. ✅ FAQ excluded from header; remains in footer
 
 Note: Full cross-viewport device testing (320/375/390/414/768/1024/1366 px)
 was not performed with a browser automation tool; structural and behavioural
@@ -129,14 +115,10 @@ physical-device testing.
 ## Exact files changed
 
 Modified:
-- `src/components/layout/Header.tsx`
-- `src/components/layout/ResponsiveMobileMenu.tsx`
-- `src/lib/site.ts`
-- `src/lib/translations.ts`
-
-Created:
-- `src/components/layout/GetDirectionsButton.tsx`
-- `src/components/layout/BookAppointmentButton.tsx`
+- `src/components/layout/Header.tsx` — removed Get Directions; kept Book Appointment + language selector
+- `src/components/layout/ResponsiveMobileMenu.tsx` — removed Get Directions from mobile drawer
+- `src/components/location/LocationSection.tsx` — added functional Get Directions button below map preview + honest note; reads address from central config
+- `src/lib/translations.ts` — added `locationDirectionsNote` (EN + MR)
 
 ## Commit hash
 
@@ -145,4 +127,4 @@ Implementation commit: `275a60c`.
 
 ## Remaining issues
 
-None known. All acceptance criteria for Prompt 1 are addressed.
+None known. All acceptance criteria for this correction are addressed.
