@@ -167,7 +167,7 @@ Created:
 - `src/components/layout/AppointmentEnquiryButton.tsx`
 
 ## Commit hash
-To be recorded after local commit (branch `deogiri-hospital`).
+`b353870` (branch `deogiri-hospital`, committed locally; not pushed or deployed).
 
 ## Remaining blockers
 None known. Browser/viewport interaction testing was limited to rendered-HTML inspection due to no browser automation tool available in this environment.
