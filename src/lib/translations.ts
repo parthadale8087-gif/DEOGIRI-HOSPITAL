@@ -46,6 +46,7 @@ export const translations: Record<Language, Record<string, string>> = {
     navLocation: "Location",
     navComingSoon: "Coming soon",
     navSoon: "Soon",
+    navFAQ: "FAQ",
 
     // ---------- Header / language ----------
     headerOpenMenu: "Open menu",
@@ -135,15 +136,13 @@ export const translations: Record<Language, Record<string, string>> = {
     appointmentHeading: "Request an Appointment",
     appointmentSupporting:
       "Share your preferred consultation date and time. Our team will review your enquiry and respond through the hospital's confirmed contact channel.",
-    appointmentDemoBadge: "DEMO PREVIEW",
     appointmentSideHeading: "Planning your visit",
     appointmentSideIntro:
-      "Choose a date and time that works for you. We'll confirm your appointment through our official channel.",
+      "Choose a date and time that works for you. Our team will review your enquiry through our official channel.",
     appointmentSidePoint1: "Preferred consultation date and time",
-    appointmentSidePoint2: "No advance payment required",
-    appointmentSidePoint3: "Confirmed through official channel",
+    appointmentSidePoint2: "Simple and straightforward",
+    appointmentSidePoint3: "Handled through official channel",
     appointmentSideFooter: "Deogiri Hospital · Georai (Gevrai), Beed",
-    appointmentPreviewBadge: "Preview mode",
     appointmentFormHeading: "Request an Appointment",
     appointmentFormIntro:
       "Fill in your details below. All fields are required. Click Send Enquiry on WhatsApp to open your enquiry in WhatsApp, then review and send it.",
@@ -220,6 +219,9 @@ export const translations: Record<Language, Record<string, string>> = {
     locationVerifiedNote:
       "Map preview shows Deogiri Hospital's verified Google Maps listing (Place ID). Confirm the exact entrance with the hospital.",
     getDirections: "Get Directions",
+    contactInfoLabel: "Contact information",
+    contactInfoNotice:
+      "The number below is active for calls and WhatsApp. The other directory-listed number awaits hospital confirmation before it is used for calls or WhatsApp.",
 
     // ---------- FAQ ----------
     faqEyebrow: "Frequently Asked Questions",
@@ -237,7 +239,7 @@ export const translations: Record<Language, Record<string, string>> = {
       "The proposed website currently presents directory-listed categories such as general healthcare, general surgery and trauma care. These are provisional and the actual services must be confirmed with hospital management. No unverified services or procedures are promised.",
     faqQ4: "How can I request an appointment?",
     faqA4:
-      "The website includes an appointment enquiry interface where you can share your preferred date and time. However, the submission channel is not yet activated, so appointments cannot be submitted or confirmed online at this time.",
+      "The website includes an appointment enquiry interface where you can share your preferred date and time. Use the enquiry form to prepare your WhatsApp message, then review and send it through WhatsApp.",
     faqQ5: "What are the hospital timings?",
     faqA5:
       "Official operating and consultation timings are awaiting confirmation from hospital management. Conflicting directory listings are not published. Please contact the hospital directly for current timings.",
@@ -246,12 +248,12 @@ export const translations: Record<Language, Record<string, string>> = {
       "Official consultation fees have not yet been confirmed by Deogiri Hospital. Any fee figures seen in third-party directories are not approved for publication here.",
     faqQ7: "How can I contact the hospital?",
     faqA7:
-      "Public directory listings contain contact numbers for Deogiri Hospital, but these numbers require hospital confirmation before they are activated for calls or WhatsApp. Please check back once the hospital has verified its official contact details.",
+      "You can call Deogiri Hospital at +91 90676 86975 or send a WhatsApp message to the same number. Public directory listings also contain an additional contact number that awaits hospital confirmation.",
     faqQ8: "How can I find the hospital?",
     faqA8:
-      "Deogiri Hospital is listed at Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra – 431127, India. The exact Google Maps pin and hospital entrance are awaiting hospital confirmation and are not shown on this website until verified.",
+      "Deogiri Hospital is listed at Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra – 431127, India. The hospital is shown on Google Maps. Use Get Directions from the Location section for directions.",
     faqCallToAction:
-      "For confirmed appointment, contact and location details, please check back once the hospital has verified its official information.",
+      "For confirmed appointment, contact and location details, please use the contact information on this website.",
 
     // ---------- Visitor Guidance ----------
     visitorEyebrow: "Before Your Visit",
@@ -306,6 +308,7 @@ export const translations: Record<Language, Record<string, string>> = {
     navLocation: "स्थान",
     navComingSoon: "लवकरच येणार",
     navSoon: "लवकरच",
+    navFAQ: "FAQ",
 
     // ---------- Header / language ----------
     headerOpenMenu: "मेनू उघडा",
@@ -400,12 +403,11 @@ export const translations: Record<Language, Record<string, string>> = {
     appointmentDemoBadge: "डेमो पूर्वावलोकन",
     appointmentSideHeading: "तुमची भेट नियोजित करा",
     appointmentSideIntro:
-      "तुमच्यासाठी योग्य असलेली तारीख व वेळ निवडा. आम्ही आमच्या अधिकृत माध्यमाद्वारे तुमचे अपॉइंटमेंट पुष्टीकृत करू.",
+      "तुमच्यासाठी योग्य असलेली तारीख व वेळ निवडा. आमची टीम तुमच्या विचारपूसची तपासणी करेल व हॉस्पिटलच्या पडताळलेल्या संपर्क माध्यमाद्वारे उत्तर देईल.",
     appointmentSidePoint1: "पसंतीची सल्लामसलतची तारीख व वेळ",
-    appointmentSidePoint2: "कोणत्याही अग्रिम पेमेंटची आवश्यकता नाही",
-    appointmentSidePoint3: "अधिकृत माध्यमाद्वारे पुष्टीकृत",
+    appointmentSidePoint2: "सोपी व सरळ प्रक्रिया",
+    appointmentSidePoint3: "अधिकृत माध्यमाद्वारे हातवर घेतले जाईल",
     appointmentSideFooter: "देवगिरी हॉस्पिटल · गेवराई (Georai), बीड",
-    appointmentPreviewBadge: "पूर्वावलोकन मोड",
     appointmentFormHeading: "अपॉइंटमेंट मागवा",
     appointmentFormIntro:
       "खालील तपशील भरा. सर्व फील्ड्स आवश्यक आहेत. 'व्हॉट्सऍपवर विचारपूस पाठवा' दाबा, तुमची विचारपूस व्हॉट्सऍपमध्ये उघडेल. कृपया तपासून पाठवा.",
@@ -486,6 +488,9 @@ export const translations: Record<Language, Record<string, string>> = {
     locationVerifiedNote:
       "मॅप पूर्वावलोकन देवगिरी हॉस्पिटलच्या पडताळलेल्या गूगल मॅप्स यादी (Place ID) दर्शवते. अचूक प्रवेशद्वाराची पुष्टी हॉस्पिटलशी करा.",
     getDirections: "दिशा मिळवा",
+    contactInfoLabel: "संपर्क माहिती",
+    contactInfoNotice:
+      "खालील क्रमांक कॉल व व्हॉट्सअपसाठी सक्रिय आहे. इतर सार्वजनिक नोंदीचा क्रमांक हॉस्पिटलच्या पुष्टीच्या प्रतीक्षेत आहे, त्यानंतरच तो कॉल किंवा व्हॉट्सअपसाठी वापरला जाईल.",
 
     // ---------- FAQ ----------
     faqEyebrow: "अवारंकार्य व एकवार विचारले जाणारे प्रश्न",
@@ -503,7 +508,7 @@ export const translations: Record<Language, Record<string, string>> = {
       "प्रस्तावित वेबसाइटवर सध्या सार्वजनिक नोंदीच्या श्रेणी दर्शवल्या आहेत जसे की सामान्य आरोग्यसेवा, जनरल सर्जरी व ट्रॉमा केअर. ही तात्पुरती श्रेणी असून वास्तविक सेवा हॉस्पिटल व्यवस्थापनाकडून पुष्टीकृत केली पाहिजे. कोणतीही असत्यापित सेवा किंवा प्रक्रियेचा वादा केला जात नाही.",
     faqQ4: "मला अपॉइंटमेंट कसा मागता येईल?",
     faqA4:
-      "वेबसाइटवर अपॉइंटमेंट विचारपूस इंटरफेस उपलब्ध आहे जिथे आपली पसंतीची तारीख व वेळ शेअर केली जाऊ शकते. परंतु सादरीकरण चॅनल सध्या सक्षम केलेले नाही, त्यामुळे ऑनलाइन अपॉइंटमेंट सादर किंवा पुष्टीकृत केला जाऊ शकत नाही.",
+      "वेबसाइटवर अपॉइंटमेंट विचारपूस इंटरफेस उपलब्ध आहे जिथे आपली पसंतीची तारीख व वेळ शेअर केली जाऊ शकते. विचारपूस फॉर्म वापरून तुमचा व्हॉट्सऍप संदेश तयार करा, त्यानंतर व्हॉट्सऍपवर संवाद मंजूर करून पाठवा.",
     faqQ5: "हॉस्पिटलचे वेळ काय आहे?",
     faqA5:
       "हॉस्पिटलचे अधिकृत संचालन व सल्लामसलत वेळ हॉस्पिटल व्यवस्थापनाकडून पुष्टीच्या प्रतीक्षेत आहे. विरोधित सार्वजनिक नोदीची वेळ प्रकाशित केली जात नाही. सध्याच्या वेळेसाठी कृपया हॉस्पिटलशी थेट संपर्क साधा.",
@@ -512,12 +517,12 @@ export const translations: Record<Language, Record<string, string>> = {
       "देवगिरी हॉस्पिटलकडून अधिकृत सल्लामसलत फी अद्याप पुष्टीकृत केलेली नाही. तिसऱ्या पक्षाच्या निर्देशिकेत दिसलेली कोणतीही फी येथे प्रकाशित करण्यास मंजूर नाही.",
     faqQ7: "मी हॉस्पिटलशी कसा संपर्क साधू शकतो?",
     faqA7:
-      "सार्वजनिक नोदीच्या नोंदींमध्ये देवगिरी हॉस्पिटलचे संपर्क क्रमांक आहेत, परंतु या क्रमांकांना कॉल किंवा व्हाट्सअपसाठी सक्षम करण्यापूर्वी हॉस्पिटलची पुष्टी आवश्यक आहे. हॉस्पिटलकडून त्यांचे अधिकृत संपर्क तपशील पुष्टीकृत झाल्यावर कृपया पुन्हा तपासा.",
+      "तुम्हाला देवगिरी हॉस्पिटलला +91 90676 86975 वर कॉल करता येईल किंवा याच क्रमांकावर व्हॉट्सऍप संदेश पाठवू शकता. सार्वजनिक नोदीच्या नोंदींमध्ये एक अतिरिक्त संपर्क क्रमांक देखील आहे जो हॉस्पिटलच्या पुष्टीच्या प्रतीक्षेत आहे.",
     faqQ8: "मी हॉस्पिटल कसे शोधू शकतो?",
     faqA8:
-      "देवगिरी हॉस्पिटल सरस्वती कॉलनी नं. १, शिवसेना कार्यालयाजवळ, बीड–जालना रस्ता, गेवराई (Gevrai), बीड, महाराष्ट्र – 431127, भारत या पत्त्यावर सूचीबद्ध आहे. खऱ्या गूगल मॅप पिन व हॉस्पिटल प्रवेशद्वाराची पुष्टी हॉस्पिटलकडून प्रतीक्षेत आहे व पुष्टीपर्यंत वेबसाइटवर दर्शविले जात नाही.",
+      "देवगिरी हॉस्पिटल सरस्वती कॉलनी नं. १, शिवसेना कार्यालयाजवळ, बीड–जालना रस्ता, गेवराई (Gevrai), बीड, महाराष्ट्र – 431127, भारत या पत्त्यावर सूचीबद्ध आहे. हॉस्पिटल गूगल मॅप्सवर दर्शविले आहे. रास्त्यासाठी लोकेशन सेक्शनमधील 'दिशा मिळवा' वापरा.",
     faqCallToAction:
-      "पुष्टीकृत अपॉइंटमेंट, संपर्क व स्थान तपशीलासाठी, हॉस्पिटलकडून अधिकृत माहिती पुष्टीकृत होईपर्यंत कृपया पुन्हा तपासा.",
+      "पुष्टीकृत अपॉइंटमेंट, संपर्क व स्थान तपशीलासाठी, वेबसाइटवर दिलेल्या संपर्क तपशीलाचा वापर करा.",
 
     // ---------- Visitor Guidance ----------
     visitorEyebrow: "आपली भेटपूर्वी",

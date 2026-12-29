@@ -14,6 +14,17 @@
   --breakpoint-xs: 23.75rem;
   --breakpoint-nav: 75rem;
 
+  /* Section padding — consistent vertical rhythm across sections. */
+  --section-padding: 76px;
+  --section-padding-sm: 60px;
+  --section-padding-lg: 96px;
+  --section-gap: 16px;
+
+  /* Section heading scale — consistent heading hierarchy. */
+  --section-heading: clamp(1.75rem, 5.5vw, 2.65rem);
+  --section-eyebrow: text-[10px] font-bold uppercase leading-[1.5] tracking-[0.16em];
+  --section-description: text-[15.5px] leading-[1.72] text-ink sm:text-[16.5px];
+
   /* Brand palette — Deogiri Hospital */
   --color-primary: #12345a;
   --color-primary-strong: #0e2a48;

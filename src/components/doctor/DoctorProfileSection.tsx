@@ -42,15 +42,15 @@ export function DoctorProfileSection() {
 
           <div className="mt-5 grid grid-cols-1 gap-5 lg:mt-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-stretch lg:gap-6 xl:gap-7">
             {/* Neutral introduction */}
-            <div className="flex h-full flex-col rounded-[28px] border border-line bg-white p-6 shadow-panel ring-1 ring-navy/[0.04] sm:p-8">
+            <div className="flex h-full flex-col rounded-[28px] border border-line bg-white p-5 shadow-panel ring-1 ring-navy/[0.04] sm:p-7">
               <h3 className="font-display text-[clamp(1.5rem,4.5vw,1.85rem)] font-semibold leading-[1.1] tracking-[-0.015em] text-navy">
                 {t("doctorOverviewHeading")}
               </h3>
 
-              <p className="mt-3.5 text-[15.5px] leading-[1.75] text-ink sm:text-[16.5px]">
+              <p className="mt-3 text-[15px] leading-[1.75] text-ink sm:mt-4 sm:text-[16px]">
                 {t("doctorIntro1")}
               </p>
-              <p className="mt-3 text-[14px] leading-[1.72] text-muted sm:text-[14.5px]">
+              <p className="mt-2 text-[14px] leading-[1.72] text-muted sm:mt-3 sm:text-[14.5px]">
                 {t("doctorIntro2")}
               </p>
             </div>
@@ -72,9 +72,9 @@ function DoctorIdentityBanner() {
   const { t } = useLanguage();
 
   return (
-    <article className="relative overflow-hidden rounded-[28px] bg-navy p-6 text-white shadow-panel sm:p-8 lg:px-10 lg:py-9">
+    <article className="relative overflow-hidden rounded-[28px] bg-navy p-5 text-white shadow-panel sm:p-7 lg:px-8 lg:py-7">
       <div className="flex items-center justify-between gap-4">
-        <span className="flex size-[58px] shrink-0 items-center justify-center rounded-full bg-white p-2.5 shadow-[0_18px_36px_-18px_rgba(0,0,0,0.55)] ring-1 ring-white/20 sm:size-[64px]">
+        <span className="flex size-[52px] shrink-0 items-center justify-center rounded-full bg-white p-2 shadow-[0_18px_36px_-18px_rgba(0,0,0,0.55)] ring-1 ring-white/20 sm:size-[58px]">
           <Image
             src={assets.hospitalEmblem.src}
             alt={assets.hospitalEmblem.alt}
@@ -90,17 +90,17 @@ function DoctorIdentityBanner() {
         </span>
       </div>
 
-      <div className="mt-8 sm:mt-10 lg:flex lg:items-end lg:justify-between lg:gap-8">
+      <div className="mt-7 sm:mt-8 lg:flex lg:items-end lg:justify-between lg:gap-8">
         <div>
           <span
             aria-hidden="true"
             className="block h-[2px] w-10 rounded-full bg-accent"
           />
-          <p className="mt-4 font-display text-[clamp(2rem,6vw,2.8rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-white">
+          <p className="mt-3 font-display text-[clamp(1.75rem,5vw,2.5rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-white">
             {doctor.name}
           </p>
         </div>
-        <p className="mt-3 max-w-[22rem] text-[13.5px] leading-[1.65] text-white/70 sm:text-[14px] lg:mt-0 lg:pb-1.5 lg:text-right">
+        <p className="mt-2 max-w-[22rem] text-[13px] leading-[1.65] text-white/70 sm:mt-0 sm:text-[13.5px] lg:mt-0 lg:pb-1.5 lg:text-right">
           {t("doctorIdentitySubline")}
         </p>
       </div>

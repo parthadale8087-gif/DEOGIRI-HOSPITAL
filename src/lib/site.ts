@@ -270,7 +270,7 @@ export function googleMapsDirectionsUrl(
 }
 
 /** Keyless Google Maps embed preview centred on the verified Place ID. */
-export const googleMapsEmbedUrl = `https://maps.google.com/maps?q=place_id:${googleMapsPlaceId}&output=embed`;
+export const googleMapsEmbedUrl = `https://maps.google.com/maps?q=place_id:${googleMapsPlaceId}&output=embed&z=15`;
 
 /**
  * Google Maps destination for the hospital.

@@ -128,7 +128,7 @@ export function ContactSection() {
                 {displayedNumbers.map((number) => (
                   <li
                     key={number.id}
-                    className="rounded-[18px] border border-line bg-mist/65 px-4 py-4"
+                    className={`rounded-[18px] border border-line ${number.publicActionEnabled ? "bg-white shadow-sm" : "bg-mist/65"} px-4 py-4`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
@@ -138,12 +138,23 @@ export function ContactSection() {
                             : t("contactDirectoryListedLabel")}
                         </p>
                         {number.publicActionEnabled ? (
-                          <a
-                            href={number.telHref}
-                            className="mt-1.5 inline-flex min-h-11 items-center font-display text-[19px] font-semibold leading-none tracking-[-0.01em] text-navy underline-offset-4 transition-colors duration-200 hover:text-primary hover:underline sm:text-[21px]"
-                          >
-                            {number.display}
-                          </a>
+                          <>
+                            <a
+                              href={number.telHref}
+                              className="mt-1 inline-flex items-center font-display text-[19px] font-semibold leading-none tracking-[-0.01em] text-navy underline-offset-4 transition-colors duration-200 hover:text-primary hover:underline sm:text-[21px]"
+                            >
+                              {number.display}
+                            </a>
+                            <a
+                              href={`https://wa.me/${number.whatsappNumber}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`WhatsApp — ${number.display}`}
+                              className="mt-1 inline-flex items-center font-display text-[19px] font-semibold leading-none tracking-[-0.01em] text-accent underline-offset-4 transition-colors duration-200 hover:text-accent-strong sm:text-[21px]"
+                            >
+                              {number.display}
+                            </a>
+                          </>
                         ) : (
                           <p className="mt-1.5 font-display text-[19px] font-semibold leading-none tracking-[-0.01em] text-navy sm:text-[21px]">
                             {number.display}
@@ -169,24 +180,19 @@ export function ContactSection() {
               </p>
             )}
 
-            {demoMode && listedContactNumbers.length > 0 ? (
-              <div
-                role="note"
-                className="mt-4 flex items-start gap-2.5 rounded-[18px] border border-accent/20 bg-tint/55 px-4 py-3.5"
-              >
-                <Info
-                  aria-hidden="true"
-                  className="mt-0.5 size-4 shrink-0 text-accent-strong"
-                  strokeWidth={1.9}
-                />
-                <p className="text-[12.5px] leading-relaxed text-ink sm:text-[13px]">
-                  <span className="font-bold text-navy">
-                    {t("contactDemoLabel")}:{" "}
-                  </span>
-                  {t("contactDemoNotice")}
-                </p>
-              </div>
-            ) : null}
+            <div className="mt-4 flex items-start gap-2.5 rounded-[18px] border border-accent/20 bg-tint/55 px-4 py-3.5">
+              <Info
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-accent-strong"
+                strokeWidth={1.9}
+              />
+              <p className="text-[12.5px] leading-relaxed text-ink sm:text-[13px]">
+                <span className="font-bold text-navy">
+                  {t("contactInfoLabel")}:{" "}
+                </span>
+                {t("contactInfoNotice")}
+              </p>
+            </div>
 
             <div className="mt-auto border-t border-line pt-6 [margin-top:1.5rem]">
               <div className="flex items-start gap-3">

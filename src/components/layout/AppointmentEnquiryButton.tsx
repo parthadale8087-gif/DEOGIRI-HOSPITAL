@@ -40,7 +40,7 @@ export function AppointmentEnquiryButton({
         className="size-[15px] shrink-0 sm:size-[16px]"
         strokeWidth={2}
       />
-      <span className="whitespace-nowrap">{t("headerAppointmentEnquiry")}</span>
+      <span className="whitespace-normal">{t("headerAppointmentEnquiry")}</span>
     </a>
   );
 }

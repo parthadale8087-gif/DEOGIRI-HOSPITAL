@@ -73,7 +73,7 @@ export function BeforeYourVisitSection() {
             return (
               <article
                 key={item.labelKey}
-                className="rounded-[22px] border border-line bg-mist p-5 sm:p-6 shadow-panel ring-1 ring-navy/[0.02]"
+                className="flex h-full flex-col rounded-[24px] border border-line bg-white p-5 shadow-panel ring-1 ring-navy/[0.04] sm:p-6 transition-colors duration-200 motion-safe:hover:border-accent/35 hover:shadow-panel"
               >
                 <div className="flex items-center gap-3 mb-3 sm:mb-4">
                   <span

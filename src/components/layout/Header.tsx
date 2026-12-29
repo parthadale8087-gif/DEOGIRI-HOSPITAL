@@ -44,7 +44,7 @@ export function Header({
           : "border-line"
       }`}
     >
-      <div className="site-container flex h-[68px] items-center nav:h-[88px] xs:h-[72px] sm:h-[80px] xl:h-[92px]">
+      <div className="site-container flex h-[70px] items-center nav:h-[92px] xs:h-[76px] sm:h-[82px] xl:h-[96px] max-w-full overflow-hidden">
         {/* Left — hospital logo linking to the homepage */}
         <a
           href="#top"
@@ -53,7 +53,7 @@ export function Header({
         >
           <Logo
             alt=""
-            className="h-[32px] sm:h-[58px] nav:h-[76px] xl:h-[82px]"
+            className="h-[28px] sm:h-[58px] nav:h-[76px] xl:h-[82px]"
           />
         </a>
 
@@ -66,10 +66,10 @@ export function Header({
         />
 
         {/* Right — Appointment Enquiry button then language selector */}
-        <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-3 nav:gap-5">
+        <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1 sm:gap-3 nav:gap-6 max-w-full overflow-hidden">
           <AppointmentEnquiryButton
             size="sm"
-            className="px-1 text-[8px] sm:text-[10.5px] min-h-[40px] leading-none"
+            className="min-h-[38px] px-1 text-[7px] sm:text-[10.5px] font-semibold leading-none whitespace-normal"
           />
           <LanguageSwitcher />
           <ResponsiveMobileMenu activeSection={activeSection} />

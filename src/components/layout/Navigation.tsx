@@ -15,7 +15,7 @@ type NavigationProps = {
 };
 
 const desktopItemBase =
-  "relative inline-flex items-center whitespace-nowrap py-2 font-sans text-[11px] font-bold uppercase leading-none tracking-[0.11em] transition-colors duration-200 after:absolute after:bottom-0 after:left-1/2 after:h-[2px] after:-translate-x-1/2 after:rounded-full after:bg-accent after:transition-[width] after:duration-300 after:content-[''] xl:text-[11.5px] xl:tracking-[0.115em]";
+  "relative inline-flex items-center whitespace-nowrap py-2 font-sans text-[11.5px] font-bold uppercase leading-none tracking-[0.11em] transition-colors duration-200 after:absolute after:bottom-0 after:left-1/2 after:h-[2px] after:-translate-x-1/2 after:rounded-full after:bg-accent after:transition-[width] after:duration-300 after:content-[''] xl:text-[11.5px] xl:tracking-[0.115em]";
 
 /**
  * Maps the observer's section ID ("about", "doctor", …) to a nav item's href.

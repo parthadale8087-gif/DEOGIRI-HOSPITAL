@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ChevronRight, Info, MapPin } from "lucide-react";
-import { hospital, primaryNavigation, demoMode } from "@/lib/site";
+import { ChevronRight, MapPin } from "lucide-react";
+import { hospital, primaryNavigation } from "@/lib/site";
 import { Logo } from "./Logo";
 import { useLanguage } from "@/lib/language";
 
@@ -29,7 +29,7 @@ export function Footer() {
   );
 
   const headingClass =
-    "flex items-center gap-2.5 text-[10.5px] font-bold uppercase leading-none tracking-[0.16em] text-white/60";
+    "flex items-center gap-2.5 text-[10px] font-bold uppercase leading-none tracking-[0.16em] text-white/60";
 
   return (
     <footer
@@ -54,7 +54,7 @@ export function Footer() {
               aria-label={`${hospital.name} — ${t("navHome")}`}
               className="inline-flex rounded-[18px] bg-white px-4 py-2.5 shadow-[0_16px_36px_-18px_rgba(0,0,0,0.5)] ring-1 ring-white/20"
             >
-              <Logo alt="" className="h-[54px] sm:h-[58px]" />
+              <Logo alt="" className="h-[52px] sm:h-[58px]" />
             </a>
 
             <p className="mt-4 font-display text-[20px] font-semibold leading-[1.15] tracking-[-0.01em] text-white sm:text-[22px]">
@@ -120,16 +120,6 @@ export function Footer() {
                 ))}
               </address>
             </div>
-            {demoMode && (
-              <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-white/50">
-                <Info
-                  aria-hidden="true"
-                  className="mt-0.5 size-3.5 shrink-0 text-accent"
-                  strokeWidth={1.8}
-                />
-                <span>{t("locationAddressNote")}</span>
-              </p>
-            )}
           </div>
         </div>
 

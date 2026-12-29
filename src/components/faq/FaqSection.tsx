@@ -134,7 +134,7 @@ function FaqItem({
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={`faq-item-${index}`}
-        className="flex w-full items-center justify-between px-6 py-4 sm:px-7 sm:py-5 text-left transition-colors duration-200 hover:bg-mist/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        className="flex w-full items-center justify-between px-6 py-4 sm:px-7 sm:py-5 text-left transition-colors duration-200 hover:bg-mist/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
         <h3
           id={`faq-item-${index}`}
