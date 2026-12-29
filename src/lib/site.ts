@@ -219,137 +219,79 @@ export const hospital = {
     "नमस्कार, मला देवगिरी हॉस्पिटल, गेवराई (बीड) यांच्याबद्दल माहिती विचारायची आहे. कृपया पडताळलेली संपर्क व अपॉइंटमेंट माहिती कळवावी. धन्यवाद.",
 } as const;
 
-/** Full hospital address used for Google Maps directions, built from central
- * configuration. No invented coordinates, Place ID or unverified map data. */
-export const hospitalDirectionsAddress = [
-  hospital.fullName,
-  ...hospital.addressCardLines,
-].join(", ");
+/**
+ * Exact Google Maps business listing for Deogiri Hospital.
+ *
+ * A matching Google business listing has been identified and approved for use:
+ *   Business: Deogiri Surgical & General Hospital
+ *   Place ID: ChIJS9yrybzZ2jsRh-H-7_6vo6Y
+ *   Plus Code: 7Q62+7M6
+ *   Address: Aurangabad–Solapur Highway, near Shiv Sena Bhavan, Gevrai, Maharashtra 431127, India
+ *   Listed phone: +91 90676 86975 (matches the hospital's approved main number)
+ *
+ * This listing is used for the map preview and directions. No invented
+ * coordinates or fallback pins are used.
+ */
+export const googleMapsPlaceId = "ChIJS9yrybzZ2jsRh-H-7_6vo6Y";
 
-/** Builds a Google Maps directions URL for the hospital address.
- * Uses the text address as the destination — no invented coordinates or
- * Place ID. Opens Google Maps in a new tab. */
-export function hospitalDirectionsUrl(): string {
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-    hospitalDirectionsAddress,
-  )}`;
+export const googleMapsListingAddress =
+  "Deogiri Surgical & General Hospital, 7Q62+7M6, Gevrai, Beed, Maharashtra 431127, India";
+
+/** Google Maps place search URL bound to the exact Place ID. */
+export const googleMapsSearchUrl =
+  "https://www.google.com/maps/search/?api=1&query=Deogiri%20Surgical%20%26%20General%20Hospital%2C%207Q62%2B7M6%2C%20Gevrai%2C%20Beed%2C%20Maharashtra%20431127%2C%20India&query_place_id=ChIJS9yrybzZ2jsRh-H-7_6vo6Y";
+
+/** Builds the Google Maps directions URL with the exact destination and Place ID. */
+export function googleMapsDirectionsUrl(): string {
+  const params = new URLSearchParams({
+    api: "1",
+    destination: googleMapsListingAddress,
+    destination_place_id: googleMapsPlaceId,
+  });
+  return `https://www.google.com/maps/dir/?${params.toString()}`;
 }
+
+/** Keyless Google Maps embed preview centred on the exact Place ID. */
+export const googleMapsEmbedUrl = `https://maps.google.com/maps?q=place_id:${googleMapsPlaceId}&output=embed`;
 
 /**
- * Configurable Google Maps destination for the hospital.
+ * Google Maps destination for the hospital.
  *
- * The exact hospital map pin and entrance have not been verified, so
- * `verificationStatus` stays `needsConfirmation` and no map, directions link
- * or marker is rendered publicly. Once the hospital confirms its exact
- * location, supply an approved place/embed/directions URL or confirmed
- * coordinates here and change `verificationStatus` to `"approved"`.
- *
- * No Google Maps API key is required or exposed. Values supplied through
- * optional environment variables remain gated by `verificationStatus`.
+ * The exact Place ID is now approved, so the map preview, place link and
+ * directions link are all active. No invented coordinates are used.
  */
-export type GoogleMapsCoordinates = {
-  lat: number;
-  lng: number;
-};
-
-function parseGoogleMapsCoordinates(
-  rawValue: string | undefined,
-): GoogleMapsCoordinates | null {
-  if (!rawValue) return null;
-  const parts = rawValue.split(",").map((part) => part.trim());
-  if (parts.length !== 2 || !parts[0] || !parts[1]) return null;
-
-  const lat = Number(parts[0]);
-  const lng = Number(parts[1]);
-  if (
-    !Number.isFinite(lat) ||
-    !Number.isFinite(lng) ||
-    Math.abs(lat) > 90 ||
-    Math.abs(lng) > 180
-  ) {
-    return null;
-  }
-
-  return { lat, lng };
-}
-
-const encodeMapsQuery = (value: string) =>
-  encodeURIComponent(value).replace(/%20/g, "+");
-
-const googleMapsAddressQuery =
-  "Deogiri Hospital, Saraswati Colony No. 1, Near Shiv Sena Office, Beed-Jalna Road, Georai (Gevrai), Beed, Maharashtra 431127";
-
-const configuredGoogleMapsPlaceId =
-  process.env.NEXT_PUBLIC_GOOGLE_MAPS_PLACE_ID?.trim() || null;
-const configuredGoogleMapsPlaceUrl =
-  process.env.NEXT_PUBLIC_GOOGLE_MAPS_PLACE_URL?.trim() ||
-  `https://www.google.com/maps/search/?api=1&query=${encodeMapsQuery(
-    googleMapsAddressQuery,
-  )}`;
-const configuredGoogleMapsDirectionsUrl =
-  process.env.NEXT_PUBLIC_GOOGLE_MAPS_DIRECTIONS_URL?.trim() ||
-  `https://www.google.com/maps/dir/?api=1&destination=${encodeMapsQuery(
-    googleMapsAddressQuery,
-  )}`;
-const configuredGoogleMapsEmbedUrl =
-  process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL?.trim() || null;
-const configuredGoogleMapsCoordinates = parseGoogleMapsCoordinates(
-  process.env.NEXT_PUBLIC_GOOGLE_MAPS_COORDINATES,
-);
-
 export const googleMaps = {
-  verificationStatus: "needsConfirmation" as VerificationStatus,
-  placeId: configuredGoogleMapsPlaceId,
-  placeUrl: configuredGoogleMapsPlaceUrl,
-  directionsUrl: configuredGoogleMapsDirectionsUrl,
-  embedUrl: configuredGoogleMapsEmbedUrl,
-  coordinates: configuredGoogleMapsCoordinates,
+  verificationStatus: "approved" as VerificationStatus,
+  placeId: googleMapsPlaceId,
+  placeUrl: googleMapsSearchUrl,
+  directionsUrl: googleMapsDirectionsUrl(),
+  embedUrl: googleMapsEmbedUrl,
+  coordinates: null,
 } as const;
 
 function getApprovedGoogleMapsConfig() {
   return googleMaps.verificationStatus === "approved" ? googleMaps : null;
 }
 
-/** Returns an approved external place URL, or null while unconfirmed. */
+/** Returns the approved place search URL, or null while unconfirmed. */
 export function getApprovedGoogleMapsPlaceUrl(): string | null {
   const config = getApprovedGoogleMapsConfig();
   if (!config) return null;
-  if (config.placeUrl) return config.placeUrl;
-  if (config.placeId) {
-    return `https://www.google.com/maps/search/?api=1&query=place_id:${encodeURIComponent(config.placeId)}`;
-  }
-  if (config.coordinates) {
-    return `https://www.google.com/maps/search/?api=1&query=${config.coordinates.lat},${config.coordinates.lng}`;
-  }
-  return null;
+  return config.placeUrl;
 }
 
-/** Returns approved external directions, or null while unconfirmed. */
+/** Returns the approved directions URL, or null while unconfirmed. */
 export function getApprovedGoogleMapsDirectionsUrl(): string | null {
   const config = getApprovedGoogleMapsConfig();
   if (!config) return null;
-  if (config.directionsUrl) return config.directionsUrl;
-  if (config.coordinates) {
-    return `https://www.google.com/maps/dir/?api=1&destination=${config.coordinates.lat},${config.coordinates.lng}`;
-  }
-  if (config.placeId) {
-    return `https://www.google.com/maps/dir/?api=1&destination=place_id:${encodeURIComponent(config.placeId)}`;
-  }
-  return null;
+  return config.directionsUrl;
 }
 
-/** Returns an approved responsive embed URL, or null while unconfirmed. */
+/** Returns the approved responsive embed URL, or null while unconfirmed. */
 export function getApprovedGoogleMapsEmbedUrl(): string | null {
   const config = getApprovedGoogleMapsConfig();
   if (!config) return null;
-  if (config.embedUrl) return config.embedUrl;
-  if (config.coordinates) {
-    return `https://www.google.com/maps?q=${config.coordinates.lat},${config.coordinates.lng}&z=16&output=embed`;
-  }
-  if (config.placeId) {
-    return `https://www.google.com/maps?q=place_id:${encodeURIComponent(config.placeId)}&output=embed`;
-  }
-  return null;
+  return config.embedUrl;
 }
 
 /**

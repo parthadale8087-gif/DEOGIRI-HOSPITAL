@@ -2,7 +2,7 @@
 
 import { Phone, ArrowRight } from "lucide-react";
 import { hospital } from "@/lib/site";
-import { pillButtonBase, secondaryPill } from "@/lib/styles";
+import { pillButtonBase } from "@/lib/styles";
 import { useLanguage } from "@/lib/language";
 
 type HeroButtonsProps = {
@@ -29,7 +29,7 @@ export function HeroButtons({ className = "" }: HeroButtonsProps) {
         <a
           href={hospital.phoneHref}
           aria-label={t("heroCallHospital")}
-          className={`${pillButtonBase} bg-navy text-white shadow-cta-blue hover:bg-primary-strong hover:text-white group flex-1 min-h-[56px] items-center justify-center gap-2.5 px-6 text-[11.5px] tracking-[0.09em] sm:text-[12px]`}
+          className={`${pillButtonBase} bg-navy text-white shadow-cta-blue hover:bg-primary-strong hover:text-white group h-[58px] w-full sm:w-[195px] items-center justify-center gap-2.5 px-6 text-[12px] font-semibold tracking-[0.09em] uppercase`}
         >
           <Phone
             aria-hidden="true"
@@ -41,7 +41,7 @@ export function HeroButtons({ className = "" }: HeroButtonsProps) {
         <a
           href="#about"
           aria-label={t("heroAboutHospital")}
-          className={`${pillButtonBase} ${secondaryPill} group flex-1 min-h-[56px] items-center justify-center gap-2.5 px-6 text-[11.5px] tracking-[0.09em] sm:text-[12px]`}
+          className={`${pillButtonBase} border border-navy/20 bg-white text-navy hover:bg-mist group h-[58px] w-full sm:w-[209px] items-center justify-center gap-2.5 px-6 text-[12px] font-semibold tracking-[0.09em] uppercase`}
         >
           <span className="whitespace-nowrap">{t("heroAboutHospital")}</span>
           <ArrowRight

@@ -8,10 +8,10 @@ import {
   Navigation,
 } from "lucide-react";
 import {
-  getApprovedGoogleMapsEmbedUrl,
   googleMaps,
+  googleMapsDirectionsUrl,
+  googleMapsListingAddress,
   hospital,
-  hospitalDirectionsUrl,
 } from "@/lib/site";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { pillButtonBase, primaryPill } from "@/lib/styles";
@@ -21,21 +21,18 @@ import { useLanguage } from "@/lib/language";
  * Location section (#location).
  *
  * Presents the hospital name, publicly listed address and location information
- * in a structured card beside a map preview. The exact map pin and entrance
- * are not yet confirmed, so while `googleMaps.verificationStatus` is
- * `needsConfirmation` the preview shows a clear pending message with no fake
- * marker and Get Directions stays disabled.
+ * in a structured card beside a live Google Maps preview centred on the
+ * exact approved Place ID. A functional Get Directions button opens Google
+ * Maps directions to the exact listing.
  *
- * When a verified map URL or confirmed coordinates are supplied centrally and
- * `verificationStatus` is changed to `"approved"`, the section can render a
- * responsive Google Maps embed with an accessible title and a safe external
- * directions link. No map library or API key is used.
+ * No invented coordinates or fallback pins are used. The exact map pin and
+ * entrance are sourced from the verified Google business listing.
  */
 export function LocationSection() {
   const { t } = useLanguage();
 
   const mapApproved = googleMaps.verificationStatus === "approved";
-  const approvedEmbedUrl = getApprovedGoogleMapsEmbedUrl();
+  const embedUrl = googleMaps.embedUrl;
 
   return (
     <section
@@ -92,7 +89,7 @@ export function LocationSection() {
                 {t("locationAddressLabel")}
               </p>
               <address className="mt-3 max-w-[24rem] text-[15px] not-italic leading-[1.78] text-ink sm:text-[15.5px]">
-                {hospital.addressCardLines.map((line) => (
+                {googleMapsListingAddressLines().map((line) => (
                   <span key={line} className="block">
                     {line}
                   </span>
@@ -103,7 +100,7 @@ export function LocationSection() {
                   aria-hidden="true"
                   className="size-1.5 shrink-0 rounded-full bg-accent"
                 />
-                {t("addressPendingLabel")}
+                {t("locationVerifiedLabel")}
               </p>
             </div>
 
@@ -144,11 +141,11 @@ export function LocationSection() {
             </div>
 
             <div className="mt-5 flex-1">
-              {mapApproved && approvedEmbedUrl ? (
+              {mapApproved && embedUrl ? (
                 <div className="overflow-hidden rounded-[22px] border border-line bg-mist">
                   <iframe
-                    src={approvedEmbedUrl}
-                    title={`${t("locationMapTitle")} — ${hospital.fullName}`}
+                    src={embedUrl}
+                    title={`${t("locationMapTitle")} — ${hospital.name}`}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     allowFullScreen
@@ -175,7 +172,7 @@ export function LocationSection() {
 
             <div className="mt-5 border-t border-line pt-5">
               <a
-                href={hospitalDirectionsUrl()}
+                href={googleMapsDirectionsUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${t("getDirections")} — ${hospital.name} (Google Maps)`}
@@ -207,4 +204,9 @@ export function LocationSection() {
       </div>
     </section>
   );
+}
+
+/** Returns the Google Maps listing address as display lines for the location card. */
+function googleMapsListingAddressLines(): string[] {
+  return googleMapsListingAddress.split(",").map((part) => part.trim());
 }

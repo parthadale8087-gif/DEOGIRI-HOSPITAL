@@ -51,7 +51,7 @@ export const translations: Record<Language, Record<string, string>> = {
     headerOpenMenu: "Open menu",
     headerCloseMenu: "Close menu",
     languageSwitcherLabel: "Switch language",
-    headerAppointmentEnquiry: "Appointment Enquiry",
+    headerAppointmentEnquiry: "APPOINTMENT ENQUIRY",
 
     // ---------- Skip link ----------
     skipLink: "Skip to main content",
@@ -64,8 +64,8 @@ export const translations: Record<Language, Record<string, string>> = {
     heroDescription:
       "Deogiri Hospital is located in Georai (Gevrai), Beed district, Maharashtra. It is publicly listed with the designation General & Surgical Trauma.",
     heroLocationPill: "GEORAI (GEVRAI) · BEED · MAHARASHTRA",
-    heroCallHospital: "Call Hospital",
-    heroAboutHospital: "About Hospital",
+    heroCallHospital: "CALL HOSPITAL",
+    heroAboutHospital: "ABOUT HOSPITAL",
     heroPublicContactLabel: "Public Hospital Contact",
 
     // ---------- Doctor summary card (hero) ----------
@@ -184,7 +184,7 @@ export const translations: Record<Language, Record<string, string>> = {
     appointmentErrorNameInvalid: "Please enter a valid name.",
     appointmentErrorMobileRequired: "Please enter a mobile number.",
     appointmentErrorMobileInvalid:
-      "Please enter a valid 10-digit Indian mobile number.",
+      "Please enter a valid 10-digit mobile number.",
     appointmentErrorDateRequired: "Please select a preferred date.",
     appointmentErrorDateInvalid: "Please enter a valid date.",
     appointmentErrorDatePast:
@@ -219,20 +219,14 @@ export const translations: Record<Language, Record<string, string>> = {
     locationEyebrow: "Hospital Location",
     locationHeading: "Find Our Hospital",
     locationSupporting:
-      "Visit Deogiri Hospital at the address below. The exact map pin and entrance are awaiting hospital confirmation.",
+      "Visit Deogiri Hospital at the address below. Find us on Google Maps.",
     locationInfoEyebrow: "Hospital Information",
     locationAddressLabel: "Address",
-    locationAddressNote:
-      "Address is publicly listed and awaiting hospital confirmation.",
+    locationAddressNote: "Address is publicly listed.",
     locationMapEyebrow: "Map Preview",
     locationMapHeading: "Find Our Hospital on Google Maps",
-    locationMapPendingBadge: "Location pending",
-    locationMapPending: "Exact Google Maps location pending hospital confirmation.",
-    locationMapPendingDetail:
-      "The hospital's precise map pin and entrance have not yet been verified. Get Directions is disabled until the location is confirmed.",
     locationMapTitle: "Deogiri Hospital location",
-    locationDirectionsDisabledNote:
-      "Get Directions will be enabled once the exact map location is confirmed by the hospital.",
+    locationVerifiedLabel: "Verified on Google Maps",
     locationDirectionsNote:
       "Directions use the publicly listed hospital address. Please confirm the exact entrance with the hospital.",
     getDirections: "Get Directions",
@@ -493,11 +487,10 @@ export const translations: Record<Language, Record<string, string>> = {
     locationEyebrow: "हॉस्पिटल स्थान",
     locationHeading: "आमचे हॉस्पिटल शोधा",
     locationSupporting:
-      "खालील पत्त्यावर देवगिरी हॉस्पिटलला भेट द्या. खऱ्या मॅप पिन व प्रवेशद्वाराची पुष्टी हॉस्पिटलच्या प्रतीक्षेत आहे.",
+      "खालील पत्त्यावर देवगिरी हॉस्पिटलला भेट दया. गूगल मॅप्सवर आमचे हॉस्पिटल शोधा.",
     locationInfoEyebrow: "हॉस्पिटल माहिती",
     locationAddressLabel: "पत्ता",
-    locationAddressNote:
-      "पत्ता सार्वजनिक नोंदीत आहे व हॉस्पिटलच्या पुष्टीच्या प्रतीक्षेत आहे.",
+    locationAddressNote: "पत्ता सार्वजनिक नोंदीत आहे.",
     locationMapEyebrow: "मॅप पूर्वावलोकन",
     locationMapHeading: "गूगल मॅप्सवर आमचे हॉस्पिटल शोधा",
     locationMapPendingBadge: "स्थान प्रतीक्षेत",
@@ -505,6 +498,7 @@ export const translations: Record<Language, Record<string, string>> = {
     locationMapPendingDetail:
       "हॉस्पिटलचे अचूक मॅप पिन व प्रवेशद्वार अद्याप पडताळलेले नाहीत. स्थान पुष्टीकृत होईपर्यंत दिशा मिळवा (Get Directions) निष्क्रिय आहे.",
     locationMapTitle: "देवगिरी हॉस्पिटल स्थान",
+    locationVerifiedLabel: "गूगल मॅप्सवर पडताळलेले",
     locationDirectionsDisabledNote:
       "दिशा मिळवा (Get Directions) हॉस्पिटलद्वारे खऱ्या मॅप स्थानाची पुष्टी केल्यावर सक्षम केले जाईल.",
     locationDirectionsNote:
