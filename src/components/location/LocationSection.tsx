@@ -98,15 +98,8 @@ export function LocationSection() {
                   </span>
                 ))}
               </address>
-              <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-tint/60 px-2.5 py-1.5 text-[8.5px] font-bold uppercase leading-[1.4] tracking-[0.1em] text-accent-strong sm:text-[9px]">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 shrink-0 rounded-full bg-accent"
-                />
-                {t("locationVerifiedLabel")}
-              </p>
               <p className="mt-2.5 text-[11px] leading-relaxed text-muted">
-                {t("locationVerifiedNote")}
+                {t("locationAddressNote")}
               </p>
             </div>
 

@@ -222,23 +222,28 @@ export const hospital = {
 /**
  * Canonical hospital address used for the map preview and directions query.
  *
- * The Deogiri Hospital Google Maps Place ID has been verified as the correct
- * listing for Deogiri Hospital — General & Surgical Trauma, and is used for
- * the map preview, search link and directions link. No coordinates or fallback
- * pins are invented, and no other hospital's pin is used.
+ * Deogiri Hospital — General & Surgical Trauma.
+ * Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road,
+ * Georai (Gevrai), Beed, Maharashtra 431127, India.
+ *
+ * The Google Maps Place ID and Plus Code below are candidate identifiers
+ * only. They have NOT been independently verified against a live Google Maps
+ * listing, so they are intentionally NOT used to build map links. All map
+ * links are address-based so they cannot resolve to Sub District Hospital,
+ * Georai or any other listing.
  */
 export const hospitalMapAddress =
   "Deogiri Hospital, General & Surgical Trauma, Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra 431127, India";
 
-/** Verified Google Maps Place ID for Deogiri Hospital — General & Surgical Trauma. */
+/** Candidate Google Maps Place ID (unverified — not used in map links). */
 export const googleMapsPlaceId = "ChIJS9yrybzZ2jsRh-H-7_6vo6Y";
 
-/** Google Maps Plus Code for Deogiri Hospital. */
+/** Candidate Google Maps Plus Code (unverified — not used in map links). */
 export const googleMapsPlusCode = "7Q62+7M6";
 
 /**
- * Builds the Google Maps place search URL using the canonical address text
- * bound to the verified Place ID via `query_place_id`.
+ * Builds an address-based Google Maps place search URL. No Place ID is bound,
+ * so the result is an address search rather than a verified entrance pin.
  */
 export function googleMapsSearchUrl(
   address: string = hospitalMapAddress,
@@ -247,15 +252,14 @@ export function googleMapsSearchUrl(
   url.search = new URLSearchParams({
     api: "1",
     query: address,
-    query_place_id: googleMapsPlaceId,
   }).toString();
   return url.toString();
 }
 
 /**
- * Builds the Google Maps directions URL using the canonical address text
- * bound to the verified Place ID via `destination_place_id`. No invented
- * origin — Google Maps uses the visitor's current location.
+ * Builds an address-based Google Maps directions URL. No Place ID is bound
+ * and no invented origin is used — Google Maps uses the visitor's current
+ * location as the origin.
  */
 export function googleMapsDirectionsUrl(
   address: string = hospitalMapAddress,
@@ -264,23 +268,23 @@ export function googleMapsDirectionsUrl(
   url.search = new URLSearchParams({
     api: "1",
     destination: address,
-    destination_place_id: googleMapsPlaceId,
   }).toString();
   return url.toString();
 }
 
-/** Keyless Google Maps embed preview centred on the verified Place ID. */
-export const googleMapsEmbedUrl = `https://maps.google.com/maps?q=place_id:${googleMapsPlaceId}&output=embed&z=15`;
+/** Address-based Google Maps embed preview (no Place ID, no API key). */
+export const googleMapsEmbedUrl = `https://www.google.com/maps/search/?output=embed&q=${encodeURIComponent(
+  hospitalMapAddress,
+)}`;
 
 /**
  * Google Maps destination for the hospital.
  *
- * The map preview uses the verified Place ID so it resolves to Deogiri
- * Hospital — General & Surgical Trauma, not Sub District Hospital or any
- * other listing.
+ * Map links are address-based. The Place ID is NOT independently verified, so
+ * the map preview is explicitly not labelled as a verified entrance pin.
  */
 export const googleMaps = {
-  verificationStatus: "approved" as VerificationStatus,
+  verificationStatus: "needsConfirmation" as VerificationStatus,
   placeId: googleMapsPlaceId,
   placeUrl: googleMapsSearchUrl(),
   directionsUrl: googleMapsDirectionsUrl(),

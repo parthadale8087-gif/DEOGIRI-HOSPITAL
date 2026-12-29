@@ -25,8 +25,11 @@ const DESKTOP_QUERY = "(min-width: 1200px)";
  */
 export function ResponsiveMobileMenu({
   activeSection,
+  exclude,
 }: {
   activeSection: string | null;
+  /** Labels excluded from the mobile navigation (e.g. FAQ, which lives in the footer). */
+  exclude?: readonly string[];
 }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
@@ -49,13 +52,24 @@ export function ResponsiveMobileMenu({
       {/* Portalled to <body>: the header's backdrop-filter would otherwise become
           the containing block for this fixed overlay and collapse it to header height. */}
       {open
-        ? createPortal(<MobileMenuDialog onClose={close} activeSection={activeSection} />, document.body)
+        ? createPortal(
+          <MobileMenuDialog onClose={close} activeSection={activeSection} exclude={exclude} />,
+          document.body,
+        )
         : null}
     </>
   );
 }
 
-function MobileMenuDialog({ onClose, activeSection }: { onClose: () => void; activeSection: string | null }) {
+function MobileMenuDialog({
+  onClose,
+  activeSection,
+  exclude,
+}: {
+  onClose: () => void;
+  activeSection: string | null;
+  exclude?: readonly string[];
+}) {
   const { t } = useLanguage();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -151,7 +165,12 @@ function MobileMenuDialog({ onClose, activeSection }: { onClose: () => void; act
         </div>
 
         <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-4">
-          <Navigation variant="mobile" onNavigate={onClose} activeSection={activeSection} />
+          <Navigation
+            variant="mobile"
+            onNavigate={onClose}
+            activeSection={activeSection}
+            exclude={exclude}
+          />
 
           <div className="mt-6 space-y-3">
             <AppointmentEnquiryButton className="w-full" />

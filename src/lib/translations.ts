@@ -183,7 +183,7 @@ export const translations: Record<Language, Record<string, string>> = {
     contactEyebrow: "Contact Information",
     contactHeading: "Get in Touch",
     contactSupportingDemo:
-      "Reach Deogiri Hospital using the directory-listed details below. Contact numbers are awaiting hospital confirmation and are not yet active for calls or WhatsApp.",
+      "Reach Deogiri Hospital using the directory-listed details below. The approved number is active for calls and WhatsApp; other directory-listed numbers await hospital confirmation.",
     contactSupportingApproved:
       "Reach Deogiri Hospital using the verified contact details below.",
     contactIdentityBadge: "Hospital Identity",
@@ -213,11 +213,16 @@ export const translations: Record<Language, Record<string, string>> = {
     locationMapEyebrow: "Map Preview",
     locationMapHeading: "Find Our Hospital on Google Maps",
     locationMapTitle: "Deogiri Hospital location",
+    locationMapPendingBadge: "Address-based map",
+    locationMapPending:
+      "Map preview shows Deogiri Hospital's address on Google Maps.",
+    locationMapPendingDetail:
+      "The map is centred on the publicly listed address. An exact entrance pin has not been independently verified, so this is an address-based map rather than a verified Place ID pin.",
     locationVerifiedLabel: "Verified on Google Maps",
     locationDirectionsNote:
-      "Directions use Deogiri Hospital's verified Google Maps listing. Please confirm the exact entrance with the hospital.",
+      "Directions use Deogiri Hospital's publicly listed address on Google Maps. Please confirm the exact entrance with the hospital.",
     locationVerifiedNote:
-      "Map preview shows Deogiri Hospital's verified Google Maps listing (Place ID). Confirm the exact entrance with the hospital.",
+      "Map preview shows Deogiri Hospital's address on Google Maps. Confirm the exact entrance with the hospital.",
     getDirections: "Get Directions",
     contactInfoLabel: "Contact information",
     contactInfoNotice:
@@ -446,7 +451,7 @@ export const translations: Record<Language, Record<string, string>> = {
     contactEyebrow: "संपर्क माहिती",
     contactHeading: "संपर्क साधा",
     contactSupportingDemo:
-      "खालील सार्वजनिक नोंदीच्या तपशीलाद्वारे देवगिरी हॉस्पिटलशी संपर्क साधा. संपर्क क्रमांक हॉस्पिटलच्या पुष्टीच्या प्रतीक्षेत आहेत व सध्या कॉल किंवा व्हाट्सअपसाठी सक्रिय नाहीत.",
+      "खालील सार्वजनिक नोंदीच्या तपशीलाद्वारे देवगिरी हॉस्पिटलशी संपर्क साधा. मंजूर क्रमांक कॉल व व्हाट्सअपसाठी सक्रिय आहे; इतर सार्वजनिक नोंदीचे क्रमांक हॉस्पिटलच्या पुष्टीच्या प्रतीक्षेत आहेत.",
     contactSupportingApproved:
       "खालील पडताळलेले संपर्क तपशील वापरून देवगिरी हॉस्पिटलशी संपर्क साधा.",
     contactIdentityBadge: "हॉस्पिटल ओळख",
@@ -478,15 +483,15 @@ export const translations: Record<Language, Record<string, string>> = {
     locationMapPendingBadge: "स्थान प्रतीक्षेत",
     locationMapPending: "खऱ्या गूगल मॅप्स स्थानाची पुष्टी हॉस्पिटलच्या प्रतीक्षेत आहे.",
     locationMapPendingDetail:
-      "हॉस्पिटलचे अचूक मॅप पिन व प्रवेशद्वार अद्याप पडताळलेले नाहीत. स्थान पुष्टीकृत होईपर्यंत दिशा मिळवा (Get Directions) निष्क्रिय आहे.",
+      "हॉस्पिटलचे अचूक मॅप पिन व प्रवेशद्वार अद्याप पडताळलेले नाहीत. हा मॅप पत्त्यावर आधारित असून खऱ्या प्रवेशद्वाराची पुष्टी हॉस्पिटलशी करा.",
     locationMapTitle: "देवगिरी हॉस्पिटल स्थान",
     locationVerifiedLabel: "गूगल मॅप्सवर पडताळलेले",
     locationDirectionsDisabledNote:
       "दिशा मिळवा (Get Directions) हॉस्पिटलद्वारे खऱ्या मॅप स्थानाची पुष्टी केल्यावर सक्षम केले जाईल.",
     locationDirectionsNote:
-      "दिशांसाठी देवगिरी हॉस्पिटलच्या पडताळलेल्या गूगल मॅप्स यादीवर आधारित माहिती वापरली जाते. कृपया हॉस्पिटलशी अचूक प्रवेशद्वाराची पुष्टी करा.",
+      "दिशांसाठी देवगिरी हॉस्पिटलच्या पत्त्यावर आधारित गूगल मॅप्स माहिती वापरली जाते. कृपया हॉस्पिटलशी अचूक प्रवेशद्वाराची पुष्टी करा.",
     locationVerifiedNote:
-      "मॅप पूर्वावलोकन देवगिरी हॉस्पिटलच्या पडताळलेल्या गूगल मॅप्स यादी (Place ID) दर्शवते. अचूक प्रवेशद्वाराची पुष्टी हॉस्पिटलशी करा.",
+      "मॅप पूर्वावलोकन देवगिरी हॉस्पिटलच्या पत्त्यावर आधारित आहे. अचूक प्रवेशद्वाराची पुष्टी हॉस्पिटलशी करा.",
     getDirections: "दिशा मिळवा",
     contactInfoLabel: "संपर्क माहिती",
     contactInfoNotice:

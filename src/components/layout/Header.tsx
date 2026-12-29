@@ -72,7 +72,10 @@ export function Header({
             className="min-h-[38px] px-1 text-[7px] sm:text-[10.5px] font-semibold leading-none whitespace-normal"
           />
           <LanguageSwitcher />
-          <ResponsiveMobileMenu activeSection={activeSection} />
+          <ResponsiveMobileMenu
+            activeSection={activeSection}
+            exclude={["FAQ"]}
+          />
         </div>
       </div>
     </header>
