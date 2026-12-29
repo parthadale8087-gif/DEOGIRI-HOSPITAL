@@ -1,11 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin, Navigation, PhoneCall } from "lucide-react";
-import {
-  getApprovedGoogleMapsDirectionsUrl,
-  googleMaps,
-} from "@/lib/site";
+import { PhoneCall } from "lucide-react";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { useLanguage } from "@/lib/language";
 
@@ -39,8 +35,6 @@ export function FaqSection() {
   ];
 
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const mapApproved = googleMaps.verificationStatus === "approved";
-  const approvedDirectionsUrl = getApprovedGoogleMapsDirectionsUrl();
 
   return (
     <section
@@ -106,31 +100,6 @@ export function FaqSection() {
                   </p>
                 </div>
               </div>
-
-              {mapApproved && approvedDirectionsUrl ? (
-                <a
-                  href={approvedDirectionsUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                  className="inline-flex items-center gap-2 text-[13px] font-semibold leading-none tracking-[-0.01em] text-primary transition-colors duration-200 hover:text-primary-strong sm:text-[13.5px]"
-                >
-                  <Navigation
-                    aria-hidden="true"
-                    className="size-4 shrink-0"
-                    strokeWidth={2}
-                  />
-                  <span className="whitespace-nowrap">{t("getDirections")}</span>
-                </a>
-              ) : (
-                <div className="mt-2 flex items-start gap-2 text-[13px] leading-relaxed text-muted">
-                  <MapPin
-                    aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-muted"
-                    strokeWidth={1.9}
-                  />
-                  <span>{t("locationDirectionsDisabledNote")}</span>
-                </div>
-              )}
             </div>
           </div>
         </div>

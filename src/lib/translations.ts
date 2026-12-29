@@ -229,6 +229,9 @@ export const translations: Record<Language, Record<string, string>> = {
     locationVerifiedLabel: "Verified on Google Maps",
     locationDirectionsNote:
       "Directions use the publicly listed hospital address. Please confirm the exact entrance with the hospital.",
+    locationMapAddressLabel: "Map preview — listed address",
+    locationAddressBasedNote:
+      "This map preview is based on the publicly listed hospital address and is not a verified exact entrance pin.",
     getDirections: "Get Directions",
 
     // ---------- FAQ ----------
@@ -503,6 +506,9 @@ export const translations: Record<Language, Record<string, string>> = {
       "दिशा मिळवा (Get Directions) हॉस्पिटलद्वारे खऱ्या मॅप स्थानाची पुष्टी केल्यावर सक्षम केले जाईल.",
     locationDirectionsNote:
       "दिशासाठी सार्वजनिक सूचीमधील हॉस्पिटलचा पत्ता वापरला जातो. कृपया हॉस्पिटलशी अचूक प्रवेशद्वाराची पुष्टी करा.",
+    locationMapAddressLabel: "पत्त्यावर आधारित मॅप पूर्वावलोकन",
+    locationAddressBasedNote:
+      "हे मॅप पूर्वावलोकन सार्वजनिकपणे सूचीबद्ध हॉस्पिटल पत्त्यावर आधारित आहे आणि तो पडताळलेला अचूक प्रवेशद्वार पिन नाही.",
     getDirections: "दिशा मिळवा",
 
     // ---------- FAQ ----------

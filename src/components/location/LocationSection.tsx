@@ -10,8 +10,8 @@ import {
 import {
   googleMaps,
   googleMapsDirectionsUrl,
-  googleMapsListingAddress,
   hospital,
+  hospitalMapAddress,
 } from "@/lib/site";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { pillButtonBase, primaryPill } from "@/lib/styles";
@@ -21,18 +21,22 @@ import { useLanguage } from "@/lib/language";
  * Location section (#location).
  *
  * Presents the hospital name, publicly listed address and location information
- * in a structured card beside a live Google Maps preview centred on the
- * exact approved Place ID. A functional Get Directions button opens Google
- * Maps directions to the exact listing.
- *
- * No invented coordinates or fallback pins are used. The exact map pin and
- * entrance are sourced from the verified Google business listing.
+ * in a structured card beside an address-based Google Maps preview. The map
+ * is centred on the canonical publicly listed address — it is NOT a verified
+ * exact entrance pin, so no invented coordinates or Place ID are used. A
+ * functional Get Directions button opens Google Maps directions to the listed
+ * address.
  */
 export function LocationSection() {
   const { t } = useLanguage();
 
   const mapApproved = googleMaps.verificationStatus === "approved";
   const embedUrl = googleMaps.embedUrl;
+
+  /** Canonical publicly listed address as display lines for the location card. */
+  const addressLines = hospitalMapAddress.split(",").map((part) =>
+    part.trim(),
+  );
 
   return (
     <section
@@ -89,7 +93,7 @@ export function LocationSection() {
                 {t("locationAddressLabel")}
               </p>
               <address className="mt-3 max-w-[24rem] text-[15px] not-italic leading-[1.78] text-ink sm:text-[15.5px]">
-                {googleMapsListingAddressLines().map((line) => (
+                {addressLines.map((line) => (
                   <span key={line} className="block">
                     {line}
                   </span>
@@ -100,7 +104,10 @@ export function LocationSection() {
                   aria-hidden="true"
                   className="size-1.5 shrink-0 rounded-full bg-accent"
                 />
-                {t("locationVerifiedLabel")}
+                {t("locationMapAddressLabel")}
+              </p>
+              <p className="mt-2.5 text-[11px] leading-relaxed text-muted">
+                {t("locationAddressBasedNote")}
               </p>
             </div>
 
@@ -204,9 +211,4 @@ export function LocationSection() {
       </div>
     </section>
   );
-}
-
-/** Returns the Google Maps listing address as display lines for the location card. */
-function googleMapsListingAddressLines(): string[] {
-  return googleMapsListingAddress.split(",").map((part) => part.trim());
 }

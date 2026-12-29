@@ -220,50 +220,43 @@ export const hospital = {
 } as const;
 
 /**
- * Exact Google Maps business listing for Deogiri Hospital.
+ * Canonical hospital address used for the map preview and directions.
  *
- * A matching Google business listing has been identified and approved for use:
- *   Business: Deogiri Surgical & General Hospital
- *   Place ID: ChIJS9yrybzZ2jsRh-H-7_6vo6Y
- *   Plus Code: 7Q62+7M6
- *   Address: Aurangabad–Solapur Highway, near Shiv Sena Bhavan, Gevrai, Maharashtra 431127, India
- *   Listed phone: +91 90676 86975 (matches the hospital's approved main number)
- *
- * This listing is used for the map preview and directions. No invented
- * coordinates or fallback pins are used.
+ * The exact Google Maps Place ID could not be independently verified as the
+ * correct Deogiri Hospital pin, so it is intentionally NOT used. Instead the
+ * publicly listed canonical address is used for the address-based map preview,
+ * search link and directions link. No coordinates or fallback pins are
+ * invented, and no other hospital's pin is used.
  */
-export const googleMapsPlaceId = "ChIJS9yrybzZ2jsRh-H-7_6vo6Y";
+export const hospitalMapAddress =
+  "Deogiri Hospital, General & Surgical Trauma, Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra 431127, India";
 
-export const googleMapsListingAddress =
-  "Deogiri Surgical & General Hospital, 7Q62+7M6, Gevrai, Beed, Maharashtra 431127, India";
-
-/** Google Maps place search URL bound to the exact Place ID. */
-export const googleMapsSearchUrl =
-  "https://www.google.com/maps/search/?api=1&query=Deogiri%20Surgical%20%26%20General%20Hospital%2C%207Q62%2B7M6%2C%20Gevrai%2C%20Beed%2C%20Maharashtra%20431127%2C%20India&query_place_id=ChIJS9yrybzZ2jsRh-H-7_6vo6Y";
-
-/** Builds the Google Maps directions URL with the exact destination and Place ID. */
-export function googleMapsDirectionsUrl(): string {
-  const params = new URLSearchParams({
-    api: "1",
-    destination: googleMapsListingAddress,
-    destination_place_id: googleMapsPlaceId,
-  });
-  return `https://www.google.com/maps/dir/?${params.toString()}`;
+/** Address-based Google Maps search link (no Place ID). */
+export function googleMapsSearchUrl(address: string = hospitalMapAddress): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 }
 
-/** Keyless Google Maps embed preview centred on the exact Place ID. */
-export const googleMapsEmbedUrl = `https://maps.google.com/maps?q=place_id:${googleMapsPlaceId}&output=embed`;
+/** Address-based Google Maps directions link (no Place ID, no invented origin). */
+export function googleMapsDirectionsUrl(address: string = hospitalMapAddress): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
+}
+
+/** Keyless Google Maps embed preview centred on the canonical address. */
+export const googleMapsEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
+  hospitalMapAddress,
+)}&output=embed`;
 
 /**
  * Google Maps destination for the hospital.
  *
- * The exact Place ID is now approved, so the map preview, place link and
- * directions link are all active. No invented coordinates are used.
+ * The map preview is address-based (not a verified exact entrance pin). The
+ * listing below the map is distinguished from a verified pin so visitors are
+ * not misled about precision.
  */
 export const googleMaps = {
   verificationStatus: "approved" as VerificationStatus,
-  placeId: googleMapsPlaceId,
-  placeUrl: googleMapsSearchUrl,
+  placeId: null,
+  placeUrl: googleMapsSearchUrl(),
   directionsUrl: googleMapsDirectionsUrl(),
   embedUrl: googleMapsEmbedUrl,
   coordinates: null,
