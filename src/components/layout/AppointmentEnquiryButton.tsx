@@ -33,7 +33,7 @@ export function AppointmentEnquiryButton({
     <a
       href="#appointment"
       aria-label={t("headerAppointmentEnquiry")}
-      className={`${pillButtonBase} ${primaryPill} ${sizeClasses[size]} w-full shrink-0 items-center justify-center gap-2 ${className ?? ""}`}
+      className={`${pillButtonBase} ${primaryPill} ${sizeClasses[size]} shrink-0 items-center justify-center gap-2 ${className ?? ""}`}
     >
       <CalendarDays
         aria-hidden="true"

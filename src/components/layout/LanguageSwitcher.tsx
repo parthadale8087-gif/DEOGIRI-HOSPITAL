@@ -36,7 +36,7 @@ export function LanguageSwitcher() {
           aria-pressed={language === lang.code}
           aria-label={lang.label}
           onClick={() => setLanguage(lang.code)}
-          className={`px-2.5 py-1.5 text-[10px] font-bold uppercase leading-none tracking-[0.1em] transition-colors duration-200 shrink-0 sm:px-3 sm:tracking-[0.12em] ${
+          className={`px-1 py-1.5 text-[8px] font-bold uppercase leading-none tracking-[0.1em] transition-colors duration-200 shrink-0 sm:px-2.5 sm:text-[10px] sm:tracking-[0.12em] ${
             language === lang.code
               ? "bg-accent text-primary-strong shadow-cta-blue"
               : "text-navy/60 border border-line/60 hover:text-primary hover:bg-cream hover:border-primary/40"

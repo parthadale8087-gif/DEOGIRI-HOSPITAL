@@ -53,7 +53,7 @@ export function Header({
         >
           <Logo
             alt=""
-            className="h-[54px] xs:h-[58px] sm:h-[64px] nav:h-[76px] xl:h-[82px]"
+            className="h-[32px] sm:h-[58px] nav:h-[76px] xl:h-[82px]"
           />
         </a>
 
@@ -66,8 +66,11 @@ export function Header({
         />
 
         {/* Right — Appointment Enquiry button then language selector */}
-        <div className="ml-auto flex shrink-0 items-center gap-4 nav:gap-5">
-          <AppointmentEnquiryButton size="sm" />
+        <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-3 nav:gap-5">
+          <AppointmentEnquiryButton
+            size="sm"
+            className="px-1 text-[8px] sm:text-[10.5px] min-h-[40px] leading-none"
+          />
           <LanguageSwitcher />
           <ResponsiveMobileMenu activeSection={activeSection} />
         </div>

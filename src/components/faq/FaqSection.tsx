@@ -48,13 +48,15 @@ export function FaqSection() {
       aria-labelledby="faq-heading"
       className="relative py-12 sm:py-16 lg:py-20 bg-mist"
     >
-      {/* Subtle Deogiri teal decorative glow. */}
+      {/* Subtle Deogiri teal decorative glow. Sized and positioned to touch the
+           viewport edges without overflowing horizontally (which would cause a
+           scrollbar). Vertical offsets (-top, -bottom) are intentional. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute -top-32 -right-24 size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(18,52,90,0.10)_0%,rgba(18,52,90,0)_58%)]" />
-        <div className="absolute -bottom-24 left-[-8%] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(19,168,158,0.07)_0%,rgba(19,168,158,0)_60%)]" />
+        <div className="absolute -top-32 right-0 size-[20rem] md:size-[32rem] lg:size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(18,52,90,0.10)_0%,rgba(18,52,90,0)_58%)]" />
+        <div className="absolute -bottom-24 left-0 size-[20rem] md:size-[28rem] lg:size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(19,168,158,0.07)_0%,rgba(19,168,158,0)_60%)]" />
       </div>
 
       <div className="site-container relative z-10">
@@ -126,9 +128,7 @@ export function FaqSection() {
                     className="mt-0.5 size-4 shrink-0 text-muted"
                     strokeWidth={1.9}
                   />
-                  <span className="whitespace-nowrap">
-                    {t("locationDirectionsDisabledNote")}
-                  </span>
+                  <span>{t("locationDirectionsDisabledNote")}</span>
                 </div>
               )}
             </div>

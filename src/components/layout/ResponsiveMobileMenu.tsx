@@ -41,7 +41,7 @@ export function ResponsiveMobileMenu({
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={t("headerOpenMenu")}
-        className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-white text-navy transition-colors duration-200 hover:border-primary/40 hover:bg-cream hover:text-primary nav:hidden"
+        className="inline-flex size-4 sm:size-10 shrink-0 items-center justify-center rounded-full border border-line bg-white text-navy transition-colors duration-200 hover:border-primary/40 hover:bg-cream hover:text-primary nav:hidden"
       >
         <Menu aria-hidden="true" className="size-5" strokeWidth={2} />
       </button>
