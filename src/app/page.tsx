@@ -4,48 +4,29 @@ import { Header } from "@/components/layout/Header";
 import { Hero } from "@/components/home/Hero";
 import { InformationStrip } from "@/components/home/InformationStrip";
 import { AboutHospitalSection } from "@/components/about/AboutHospitalSection";
-import { DoctorProfileSection } from "@/components/doctor/DoctorProfileSection";
-import { MedicalServicesSection } from "@/components/services/MedicalServicesSection";
-import { AppointmentEnquirySection } from "@/components/appointment/AppointmentEnquirySection";
-import { ContactSection } from "@/components/contact/ContactSection";
-import { LocationSection } from "@/components/location/LocationSection";
-import { FaqSection } from "@/components/faq/FaqSection";
-import { PatientInformationSection } from "@/components/patient-information/PatientInformationSection";
 import { Footer } from "@/components/layout/Footer";
 import LocalBusinessSchema from "@/components/seo/LocalBusinessSchema";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { useLanguage } from "@/lib/language";
 
+const SECTION_IDS: string[] = ["top", "about"];
+
 /**
- * Homepage composition (Stage 4).
+ * Deogiri Hospital homepage composition (Prompt 2).
  *
- * Rendered sections: Hero, InformationStrip, About Hospital, Doctor Profile,
- * Medical Services, Appointment Enquiry, Contact, Location, FAQ and Patient
- * Information.
+ * Active sections only: Hero (with authentic doctor photo), floating factual
+ * InformationStrip, About Hospital and Footer. Unfinished legacy sections
+ * (Doctor profile, Medical Services, Appointment, Contact, Location, FAQ,
+ * Patient Information) remain as reusable components in the repository but
+ * are not rendered or linked on this page.
  *
- * skip link → LocalBusinessSchema (JSON-LD) → Header (sticky) → main
- *   → Hero (#top content) → InformationStrip → About Hospital (#about)
- *   → Doctor (#doctor) → Medical Services (#services)
- *   → Appointment Enquiry (#appointment) → Contact (#contact)
- *   → Location (#location) → FAQ (#faq) → Patient Information (#patient-information)
- *   → Footer.
+ * skip link → LocalBusinessSchema (JSON-LD) → Header (sticky)
+ *   → main → Hero (#top content) → InformationStrip
+ *   → About Hospital (#about) → Footer.
  */
 export default function HomePage() {
   const { t } = useLanguage();
-
-  const sectionIds = [
-    "top",
-    "about",
-    "doctor",
-    "services",
-    "appointment",
-    "contact",
-    "location",
-    "faq",
-    "patient-information",
-  ];
-
-  const activeSection = useActiveSection(sectionIds);
+  const activeSection = useActiveSection(SECTION_IDS);
 
   return (
     <>
@@ -67,13 +48,6 @@ export default function HomePage() {
         </div>
 
         <AboutHospitalSection />
-        <DoctorProfileSection />
-        <MedicalServicesSection />
-        <AppointmentEnquirySection />
-        <ContactSection />
-        <LocationSection />
-        <FaqSection />
-        <PatientInformationSection />
       </main>
 
       <Footer />

@@ -1,12 +1,11 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Design tokens — Tawde Hospital
-   Brand palette: Surya-style soft healthcare blue and white.
-   Deep medical blue primary, deep navy headings, a brighter secondary blue,
-   very pale section backgrounds, clean white surfaces and subtle blue-grey
-   borders. The inherited Mane crimson is retired from all public UI.
-   Stages 3–5 must reuse these exact tokens — no independent redesigns.
+   Design tokens — Deogiri Hospital
+   Palette: navy #12345A, teal #13A89E, white #FFFFFF,
+   background #F4F8FB, body text #253449.
+   Navy carries identity, headings and navigation; teal carries actions,
+   icons and accents. No legacy colours remain in active UI.
    ========================================================================== */
 
 @theme {
@@ -15,37 +14,37 @@
   --breakpoint-xs: 23.75rem;
   --breakpoint-nav: 75rem;
 
-  /* Brand palette — Surya-style healthcare blue */
-  --color-primary: #0867a9;
-  --color-primary-strong: #07598b;
-  --color-primary-deep: #102b43;
-  --color-navy: #102b43;
-  --color-ink: #16324c;
-  --color-muted: #5b758c;
-  --color-accent: #1a82bd;
-  --color-accent-strong: #156ea3;
-  --color-sky: #1a82bd;
+  /* Brand palette — Deogiri Hospital */
+  --color-primary: #12345a;
+  --color-primary-strong: #0e2a48;
+  --color-primary-deep: #12345a;
+  --color-navy: #12345a;
+  --color-ink: #253449;
+  --color-muted: #5a6b7e;
+  --color-accent: #13a89e;
+  --color-accent-strong: #0d7f78;
+  --color-sky: #13a89e;
 
   /* Surfaces & lines */
   --color-cream: #ffffff;
-  --color-mist: #f2f7fc;
-  --color-tint: #eaf3fa;
-  --color-blush: #eaf3fa;
-  --color-line: #dce8f2;
-  --color-line-blue: #dce8f2;
+  --color-mist: #f4f8fb;
+  --color-tint: #e8f5f4;
+  --color-blush: #f4f8fb;
+  --color-line: #dde7ee;
+  --color-line-blue: #dde7ee;
 
   /* Elevation */
-  --shadow-header: 0 18px 44px -28px rgba(11, 31, 63, 0.38);
-  --shadow-cta-blue: 0 16px 30px -14px rgba(11, 78, 162, 0.5);
+  --shadow-header: 0 18px 44px -28px rgba(18, 52, 90, 0.22);
+  --shadow-cta-blue: 0 16px 30px -14px rgba(19, 168, 158, 0.34);
   --shadow-panel:
-    0 44px 92px -40px rgba(11, 31, 63, 0.32),
-    0 16px 34px -24px rgba(11, 31, 63, 0.14);
+    0 44px 92px -40px rgba(18, 52, 90, 0.2),
+    0 16px 34px -24px rgba(18, 52, 90, 0.1);
   --shadow-portrait:
-    0 48px 96px -38px rgba(11, 31, 63, 0.46),
-    0 24px 48px -28px rgba(11, 78, 162, 0.3);
+    0 48px 96px -38px rgba(18, 52, 90, 0.28),
+    0 24px 48px -28px rgba(19, 168, 158, 0.18);
   --shadow-float:
-    0 24px 48px -24px rgba(11, 31, 63, 0.35),
-    0 8px 18px -12px rgba(11, 31, 63, 0.18);
+    0 24px 48px -24px rgba(18, 52, 90, 0.22),
+    0 8px 18px -12px rgba(18, 52, 90, 0.12);
 
   /* Motion */
   --animate-fade-in: fade-in 220ms ease-out both;
@@ -121,7 +120,7 @@
   }
 
   body {
-    background-color: #ffffff;
+    background-color: #f4f8fb;
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -187,24 +186,8 @@
     }
   }
 
-  /* Soft healthcare-blue hero surface with pale blue washes. */
+  /* Clean pale hospital hero surface using the exact background token. */
   .hero-surface {
-    background:
-      radial-gradient(
-        44% 56% at 86% 34%,
-        rgba(26, 130, 189, 0.16) 0%,
-        rgba(26, 130, 189, 0) 72%
-      ),
-      radial-gradient(
-        36% 46% at 6% 4%,
-        rgba(8, 103, 169, 0.06) 0%,
-        rgba(8, 103, 169, 0) 74%
-      ),
-      radial-gradient(
-        62% 46% at 50% 106%,
-        rgba(255, 255, 255, 0.96) 0%,
-        rgba(255, 255, 255, 0) 72%
-      ),
-      linear-gradient(180deg, #ffffff 0%, #f2f7fc 50%, #ffffff 100%);
+    background-color: #f4f8fb;
   }
 }

@@ -9,7 +9,7 @@ import { useLanguage } from "@/lib/language";
 /**
  * Contact section (#contact).
  *
- * Presents Tawde Hospital's confirmed contact details using only approved
+ * Presents Deogiri Hospital's confirmed contact details using only approved
  * facts from src/lib/site.ts. No unverified claims, no email, no social
  * media, no WhatsApp claim, no invented branches or emergency numbers.
  */
@@ -22,13 +22,13 @@ export function ContactSection() {
       aria-labelledby="contact-heading"
       className="relative py-12 sm:py-16 lg:py-20 scroll-margin-[7rem]"
     >
-      {/* Subtle healthcare-blue decorative glows. */}
+      {/* Subtle Deogiri teal decorative glows. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute -top-32 -right-24 size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(8,103,169,0.10)_0%,rgba(8,103,169,0)_58%)]" />
-        <div className="absolute -bottom-24 left-[-8%] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(26,130,189,0.07)_0%,rgba(26,130,189,0)_60%)]" />
+        <div className="absolute -top-32 -right-24 size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(18,52,90,0.10)_0%,rgba(18,52,90,0)_58%)]" />
+        <div className="absolute -bottom-24 left-[-8%] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(19,168,158,0.07)_0%,rgba(19,168,158,0)_60%)]" />
       </div>
 
       <div className="site-container relative z-10">

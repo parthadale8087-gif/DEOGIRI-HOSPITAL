@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { MapPin, Navigation, Phone, PhoneCall } from "lucide-react";
-import { hospital } from "@/lib/site";
+import { googleMaps, hospital } from "@/lib/site";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { pillButtonBase, primaryPill } from "@/lib/styles";
 import { useLanguage } from "@/lib/language";
@@ -44,13 +44,13 @@ export function FaqSection() {
       aria-labelledby="faq-heading"
       className="relative py-12 sm:py-16 lg:py-20 bg-mist"
     >
-      {/* Subtle healthcare-blue decorative glow. */}
+      {/* Subtle Deogiri teal decorative glow. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute -top-32 -right-24 size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(8,103,169,0.10)_0%,rgba(8,103,169,0)_58%)]" />
-        <div className="absolute -bottom-24 left-[-8%] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(26,130,189,0.07)_0%,rgba(26,130,189,0)_60%)]" />
+        <div className="absolute -top-32 -right-24 size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(18,52,90,0.10)_0%,rgba(18,52,90,0)_58%)]" />
+        <div className="absolute -bottom-24 left-[-8%] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(19,168,158,0.07)_0%,rgba(19,168,158,0)_60%)]" />
       </div>
 
       <div className="site-container relative z-10">
@@ -228,6 +228,5 @@ function FaqItem({
 }
 
 function googleMapsDirectionsUrl(): string {
-  const { latitude, longitude } = hospital.coordinates;
-  return `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`;
+  return googleMaps.directionsUrl;
 }

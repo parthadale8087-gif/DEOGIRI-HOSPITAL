@@ -7,10 +7,13 @@
 export const pillButtonBase =
   "inline-flex items-center justify-center gap-2.5 rounded-full text-center font-sans font-bold uppercase leading-none transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out motion-safe:hover:-translate-y-0.5";
 
-/** Tawde primary action — deep healthcare blue, used for primary "Call Hospital" actions. */
+/**
+ * Deogiri primary action — teal #13A89E with deep navy text (AA contrast),
+ * transitioning to the deeper teal with white text on hover.
+ */
 export const primaryPill =
-  "bg-primary text-white shadow-cta-blue hover:bg-primary-strong";
+  "bg-accent text-primary-strong shadow-cta-blue hover:bg-accent-strong hover:text-white";
 
 /** Quiet secondary action on light surfaces. */
 export const secondaryPill =
-  "border border-navy/15 bg-white/85 text-navy hover:border-primary/45 hover:bg-white hover:text-primary";
+  "border border-navy/15 bg-white/85 text-navy hover:border-accent hover:bg-white hover:text-navy";

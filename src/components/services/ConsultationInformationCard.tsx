@@ -18,7 +18,7 @@ export function ConsultationInformationCard() {
   return (
     <section
       aria-label={t("consultationInformationLabel")}
-      className="mt-10 overflow-hidden rounded-[28px] border border-line bg-[linear-gradient(180deg,#ffffff_0%,#fdfcf9_100%)] p-7 shadow-panel ring-1 ring-navy/[0.06] sm:p-9 lg:mt-12 lg:p-10"
+      className="mt-10 overflow-hidden rounded-[28px] border border-line bg-[linear-gradient(180deg,#ffffff_0%,#f4f8fb_100%)] p-7 shadow-panel ring-1 ring-navy/[0.06] sm:p-9 lg:mt-12 lg:p-10"
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
         <div className="max-w-[36rem]">

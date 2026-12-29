@@ -10,7 +10,7 @@ import { useLanguage } from "@/lib/language";
  * Appointment Enquiry section (#appointment).
  *
  * A premium, factual appointment-enquiry panel. There is no backend enquiry
- * submission channel configured for Tawde Hospital, so no form that pretends
+ * submission channel configured for Deogiri Hospital, so no form that pretends
  * to submit is rendered. The primary action is WhatsApp with a pre-filled
  * message; visitors must press Send themselves. WhatsApp is offered regardless
  * of confirmation status — manual verification with the hospital is required.
@@ -26,13 +26,13 @@ export function AppointmentEnquirySection() {
       aria-labelledby="appointment-heading"
       className="relative py-12 sm:py-16 lg:py-20"
     >
-      {/* Subtle healthcare-blue decorative glow. */}
+      {/* Subtle Deogiri teal decorative glow. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute -top-32 -right-24 size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(8,103,169,0.10)_0%,rgba(8,103,169,0)_58%)]" />
-        <div className="absolute -bottom-24 left-[-8%] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(26,130,189,0.07)_0%,rgba(26,130,189,0)_60%)]" />
+        <div className="absolute -top-32 -right-24 size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(18,52,90,0.10)_0%,rgba(18,52,90,0)_58%)]" />
+        <div className="absolute -bottom-24 left-[-8%] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(19,168,158,0.07)_0%,rgba(19,168,158,0)_60%)]" />
       </div>
 
       <div className="site-container relative z-10">

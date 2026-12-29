@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { assets, hospital, seo, siteUrl } from "@/lib/site";
+import { assets, hospital, indexationEnabled, seo, siteUrl } from "@/lib/site";
 import { Fraunces, Manrope } from "next/font/google";
 import { LanguageProvider } from "@/lib/language";
 import { HtmlShell } from "./HtmlShell";
@@ -72,11 +72,11 @@ export const metadata: Metadata = {
     images: [{ url: assets.hospitalLogo.src, alt: assets.hospitalLogo.alt }],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: indexationEnabled,
+    follow: indexationEnabled,
   },
   formatDetection: {
-    telephone: true,
+    telephone: false,
     address: false,
     email: false,
   },
@@ -98,7 +98,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0b2a66",
+  themeColor: "#12345A",
   colorScheme: "light",
 };
 

@@ -82,7 +82,7 @@
 
 | # | Item | Current information on file | Status / action needed |
 | --- | --- | --- | --- |
-| 31 | Doctor photograph file | `public/images/doctor-chetan-pawar.jpg` (supplied) | Confirm this is an authentic photograph of Dr. Chetan S. Pawar |
+| 31 | Doctor photograph file | `public/images/doctor-chetan-pawar.png` (supplied) | Confirm this is an authentic photograph of Dr. Chetan S. Pawar |
 | 32 | Written permission to publish | Pending | Obtain written consent from Dr. Chetan S. Pawar for website use |
 | 33 | Placement restriction | Homepage hero only; not used in About or Doctor profile section | Confirm continued homepage-hero-only placement |
 | 34 | Medical advertising compliance | Applicable Indian medical-profession communication rules apply | Confirm published photo/context complies; keep approval on file |

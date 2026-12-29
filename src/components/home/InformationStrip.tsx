@@ -16,7 +16,7 @@ type InfoItem = {
   value: string;
 };
 
-/** The four approved Stage 2 facts — no statistics, fees, timings or claims. */
+/** Factual identity facts only — no statistics, fees, timings or claims. */
 const infoItems: readonly InfoItem[] = [
   {
     icon: Hospital,
@@ -24,14 +24,14 @@ const infoItems: readonly InfoItem[] = [
     value: hospital.name,
   },
   {
-    icon: User,
-    labelKey: "stripAssociatedDoctor",
-    value: doctor.name,
+    icon: Stethoscope,
+    labelKey: "stripPublicListing",
+    value: hospital.designation,
   },
   {
-    icon: Stethoscope,
-    labelKey: "stripListedMedicalSpeciality",
-    value: doctor.listedSpeciality,
+    icon: User,
+    labelKey: "stripDoctor",
+    value: doctor.name,
   },
   {
     icon: MapPin,
@@ -50,11 +50,11 @@ export function InformationStrip() {
 
   return (
     <section
-      aria-label={t("stripHospital")}
+      aria-label={t("hospitalInformation")}
       className="relative z-20 -mt-12 sm:-mt-14 lg:-mt-16"
     >
       <div className="site-container">
-        <dl className="grid grid-cols-1 overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#ffffff_0%,#fdfcf9_100%)] shadow-panel ring-1 ring-navy/[0.06] sm:grid-cols-2 sm:rounded-[30px] xl:grid-cols-4">
+        <dl className="grid grid-cols-1 overflow-hidden rounded-[26px] bg-white shadow-panel ring-1 ring-navy/[0.06] sm:grid-cols-2 sm:rounded-[30px] xl:grid-cols-4">
           {infoItems.map((item, index) => {
             const Icon = item.icon;
             const label = t(item.labelKey);
@@ -71,7 +71,7 @@ export function InformationStrip() {
               >
                 <span
                   aria-hidden="true"
-                  className="flex size-12 shrink-0 items-center justify-center rounded-full ring-1 xl:size-[50px] bg-tint text-primary ring-line-blue"
+                  className="flex size-12 shrink-0 items-center justify-center rounded-full bg-tint text-accent-strong ring-1 ring-accent/20 xl:size-[50px]"
                 >
                   <Icon className="size-[22px] xl:size-[23px]" strokeWidth={1.7} />
                 </span>

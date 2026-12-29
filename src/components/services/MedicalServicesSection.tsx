@@ -23,8 +23,8 @@ type ServiceArea = {
  * Communicates the hospital's listed professional focus — pulmonology and
  * respiratory/chest-related healthcare — through factual consultation areas.
  * No invented departments, facilities, procedures, equipment or treatment
- * claims are advertised. Built only from approved Tawde facts, lucide icons
- * and the healthcare-blue design tokens.
+ * claims are advertised. Built only from approved Deogiri facts, lucide icons
+ * and the Deogiri Hospital design tokens.
  */
 export function MedicalServicesSection() {
   const { t } = useLanguage();
@@ -115,15 +115,15 @@ export function MedicalServicesSection() {
   );
 }
 
-/** Soft healthcare-blue backdrop wash behind the section content. */
+/** Soft Deogiri teal backdrop wash behind the section content. */
 function ServicesBackdrop() {
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
-      <div className="absolute -top-40 left-[10%] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(26,130,189,0.07)_0%,rgba(26,130,189,0)_58%)] lg:left-[8%] lg:size-[44rem]" />
-      <div className="absolute -bottom-32 right-[12%] size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(8,103,169,0.05)_0%,rgba(8,103,169,0)_54%)] lg:right-[10%] lg:size-[38rem]" />
+      <div className="absolute -top-40 left-[10%] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(19,168,158,0.07)_0%,rgba(19,168,158,0)_58%)] lg:left-[8%] lg:size-[44rem]" />
+      <div className="absolute -bottom-32 right-[12%] size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(18,52,90,0.05)_0%,rgba(18,52,90,0)_54%)] lg:right-[10%] lg:size-[38rem]" />
     </div>
   );
 }

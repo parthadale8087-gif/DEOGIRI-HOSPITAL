@@ -20,7 +20,7 @@ type WhatsAppButtonProps = {
  * WhatsApp appointment enquiry button.
  *
  * Opens WhatsApp with a pre-filled appointment enquiry message addressed to
- * Tawde Hospital. Uses the hospital's WhatsApp number (country code + digits,
+ * Deogiri Hospital. Uses the hospital's WhatsApp number (country code + digits,
  * no plus sign). Does not automatically send the message — the visitor must
  * press Send themselves.
  */

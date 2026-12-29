@@ -9,7 +9,7 @@ import { useLanguage } from "@/lib/language";
  * Header appointment enquiry call to action.
  *
  * Opens WhatsApp with a pre-filled appointment enquiry message addressed to
- * Tawde Hospital. Uses the established primary blue pill style. The label is
+ * Deogiri Hospital. Uses the established primary blue pill style. The label is
  * "Appointment Enquiry" — never "Book Now", because no confirmed booking
  * system exists. WhatsApp is rendered regardless of confirmation status;
  * manual verification with the hospital is required.

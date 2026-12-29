@@ -31,7 +31,7 @@ export function DiabetesFocusPanel() {
   return (
     <aside
       aria-label={`${t("diabetesFocusLabel")} — ${hospital.name}`}
-      className="relative overflow-hidden rounded-[30px] bg-[linear-gradient(180deg,#ffffff_0%,#fdfcf9_100%)] p-7 shadow-panel ring-1 ring-navy/[0.06] sm:p-9 lg:p-10"
+      className="relative overflow-hidden rounded-[30px] bg-[linear-gradient(180deg,#ffffff_0%,#f4f8fb_100%)] p-7 shadow-panel ring-1 ring-navy/[0.06] sm:p-9 lg:p-10"
     >
       <FocusDecor />
 
@@ -83,7 +83,7 @@ function FocusDecor() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      <div className="absolute -right-20 -top-24 size-72 rounded-full bg-[radial-gradient(circle,rgba(28,126,214,0.11)_0%,rgba(28,126,214,0)_65%)]" />
+      <div className="absolute -right-20 -top-24 size-72 rounded-full bg-[radial-gradient(circle,rgba(19,168,158,0.11)_0%,rgba(19,168,158,0)_65%)]" />
       <svg
         viewBox="0 0 240 240"
         fill="none"
@@ -93,20 +93,20 @@ function FocusDecor() {
           cx="120"
           cy="120"
           r="112"
-          stroke="rgba(11,78,162,0.12)"
+          stroke="rgba(18,52,90,0.12)"
           strokeWidth="1.5"
         />
         <circle
           cx="120"
           cy="120"
           r="82"
-          stroke="rgba(26,130,189,0.13)"
+          stroke="rgba(19,168,158,0.13)"
           strokeWidth="1.5"
           strokeDasharray="4 8"
           strokeLinecap="round"
         />
       </svg>
-      <span className="absolute -bottom-20 -left-16 size-60 rounded-full bg-[radial-gradient(circle,rgba(26,130,189,0.07)_0%,rgba(26,130,189,0)_65%)]" />
+      <span className="absolute -bottom-20 -left-16 size-60 rounded-full bg-[radial-gradient(circle,rgba(19,168,158,0.07)_0%,rgba(19,168,158,0)_65%)]" />
     </div>
   );
 }

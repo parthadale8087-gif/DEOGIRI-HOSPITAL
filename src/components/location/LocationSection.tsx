@@ -7,37 +7,21 @@ import {
   Phone,
   PhoneCall,
 } from "lucide-react";
-import { hospital } from "@/lib/site";
+import { googleMaps, hospital } from "@/lib/site";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { pillButtonBase, primaryPill, secondaryPill } from "@/lib/styles";
 import { useLanguage } from "@/lib/language";
 
 /**
- * Location section (#location).
- *
- * Presents Tawde Hospital's location using only approved public facts from
- * src/lib/site.ts: the general address and the supplied map coordinates.
- * No invented plot/house number and no fabricated map marker are shown.
- *
- * Google Maps is reached through a genuine coordinates-based directions URL
- * (no API key, no invented Place ID) that opens in a new tab. No map is
- * embedded, avoiding an unauthorised API key and keeping the pin dependent on
- * hospital confirmation of positional accuracy.
+ * Location section (#location) — retained reusable component, hidden from the
+ * active Prompt 2 page. No verified map pin exists for Deogiri Hospital, so
+ * maps are not rendered publicly until coordinates/listing are approved.
  */
 export function LocationSection() {
   const { t } = useLanguage();
 
-  const { latitude, longitude } = hospital.coordinates;
-
-  /** Google Maps directions destination built from the supplied coordinates. */
-  const coordinatesDirectionsUrl =
-    `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${latitude},${longitude}`)}`;
-
-  /** Google Maps search for the hospital's general address. */
-  const coordinatesPlaceUrl =
-    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      `${hospital.name}, ${hospital.addressLines.join(" ")}`,
-    )}`;
+  const coordinatesDirectionsUrl = googleMaps.directionsUrl;
+  const coordinatesPlaceUrl = googleMaps.placeUrl;
 
   return (
     <section
@@ -194,15 +178,15 @@ export function LocationSection() {
   );
 }
 
-/** Subtle healthcare-blue decorative glows — no fake map. */
+/** Subtle Deogiri teal decorative glows — no fake map. */
 function LocationBackdrop() {
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
-      <div className="absolute -top-32 -right-24 size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(8,103,169,0.10)_0%,rgba(8,103,169,0)_58%)]" />
-      <div className="absolute -bottom-28 left-[-8%] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(26,130,189,0.07)_0%,rgba(26,130,189,0)_60%)]" />
+      <div className="absolute -top-32 -right-24 size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(18,52,90,0.10)_0%,rgba(18,52,90,0)_58%)]" />
+      <div className="absolute -bottom-28 left-[-8%] size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(19,168,158,0.07)_0%,rgba(19,168,158,0)_60%)]" />
     </div>
   );
 }
@@ -214,7 +198,7 @@ function LocationCardDecor() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      <div className="absolute -right-24 -top-28 size-80 rounded-full bg-[radial-gradient(circle,rgba(26,130,189,0.10)_0%,rgba(26,130,189,0)_65%)]" />
+      <div className="absolute -right-24 -top-28 size-80 rounded-full bg-[radial-gradient(circle,rgba(19,168,158,0.10)_0%,rgba(19,168,158,0)_65%)]" />
       <svg
         viewBox="0 0 240 240"
         fill="none"
@@ -224,14 +208,14 @@ function LocationCardDecor() {
           cx="120"
           cy="120"
           r="112"
-          stroke="rgba(11,78,162,0.12)"
+          stroke="rgba(18,52,90,0.12)"
           strokeWidth="1.5"
         />
         <circle
           cx="120"
           cy="120"
           r="82"
-          stroke="rgba(26,130,189,0.13)"
+          stroke="rgba(19,168,158,0.13)"
           strokeWidth="1.5"
           strokeDasharray="4 8"
           strokeLinecap="round"

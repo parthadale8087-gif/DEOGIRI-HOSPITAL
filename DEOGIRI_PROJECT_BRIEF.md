@@ -73,7 +73,7 @@ Only **one** doctor profile is authorised for this website at present:
 | --- | --- | --- | --- |
 | Design reference | `design-reference/deogiri-reference-homepage.webp` | 1536×1024; actual payload JPEG stored with `.webp` extension as supplied | Local design reference only. Never rendered on public pages. |
 | Proposed hospital logo | `public/images/deogiri-hospital-logo.png` | 1536×1024 PNG, RGB (white background) | Registered centrally in `src/lib/site.ts` → `assets.hospitalLogo`. Used by the shared header, mobile menu, footer logo, Open Graph/Twitter image and LocalBusiness JSON-LD. **Proposed logo — not an officially approved hospital identity.** |
-| Doctor photograph | `public/images/doctor-chetan-pawar.jpg` | 1156×1361; actual payload PNG stored with `.jpg` extension as supplied; bytes unaltered | Registered centrally as `assets.doctorPortrait`. Used **only** in the homepage hero (`src/components/home/DoctorPortrait.tsx`). Natural proportions preserved with `object-cover` and configurable `objectPosition: "50% 20%"`. No filters, retouching, face edits or generated imagery. |
+| Doctor photograph | `public/images/doctor-chetan-pawar.png` | 1156×1361; PNG payload renamed from `.jpg` to `.png` (bytes unaltered) | Registered centrally as `assets.doctorPortrait`. Used **only** in the homepage hero (`src/components/home/DoctorPortrait.tsx`). Natural proportions preserved with `object-cover` and configurable `objectPosition: "50% 20%"`. No filters, retouching, face edits or generated imagery. |
 
 **Filename note:** The logo was supplied as
 `public/images/deogiri hospital logo .png` (with spaces and a trailing space
@@ -94,7 +94,7 @@ before `.png`). It was renamed to the canonical
 
 - `assets.hospitalLogo` → `/images/deogiri-hospital-logo.png`
 - `assets.hospitalEmblem` → `/images/deogiri-hospital-emblem.png`
-- `assets.doctorPortrait` → `/images/doctor-chetan-pawar.jpg`
+- `assets.doctorPortrait` → `/images/doctor-chetan-pawar.png`
 - `assets.designReference` → `design-reference/deogiri-reference-homepage.webp`
 
 ### Old Tawde assets retained but inactive

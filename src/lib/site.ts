@@ -1,32 +1,52 @@
 /**
- * Single source of truth for Tawde Hospital's public, factual website
+ * Single source of truth for Deogiri Hospital's public, factual website
  * information.
  *
- * Only facts approved for publication belong here. Details still awaiting
- * hospital confirmation (exact plot number, doctor qualifications, timings,
- * fees, facilities, messaging-app availability, etc.) are tracked in
- * TAWDE_PROJECT_BRIEF.md and must not be added until confirmed.
+ * Only facts supplied for the Deogiri transformation and approved for this
+ * stage are published here. Details still awaiting hospital confirmation
+ * (doctor qualifications, registration, experience, services, facilities,
+ * timings, fees, phone ownership, map pin, etc.) remain unpublished and are
+ * tracked in DEOGIRI_PROJECT_BRIEF.md and DEOGIRI_OWNER_APPROVAL_CHECKLIST.md.
  */
 import type { Language } from "@/lib/translations";
 
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+
 /** Public site origin, used for canonical, Open Graph and sitemap URLs. */
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  configuredSiteUrl || "http://localhost:3000"
 ).replace(/\/+$/, "");
 
-// Warn if NEXT_PUBLIC_SITE_URL is not set in production
-if (process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_SITE_URL) {
+// Warn if NEXT_PUBLIC_SITE_URL is not set in production.
+if (process.env.NODE_ENV === "production" && !configuredSiteUrl) {
   console.warn(
-    "[Tawde Hospital] WARNING: NEXT_PUBLIC_SITE_URL is not set. " +
+    "[Deogiri Hospital] WARNING: NEXT_PUBLIC_SITE_URL is not set. " +
       "Canonical URLs, Open Graph images, and structured data will point to " +
-      "http://localhost:3000, which will not work on mobile devices or " +
-      "when shared externally. Set NEXT_PUBLIC_SITE_URL to your production " +
-      "domain (e.g., https://tawdehospital.in)."
+      "http://localhost:3000. Set NEXT_PUBLIC_SITE_URL to the dedicated " +
+      "production domain once it is configured and approved."
   );
 }
 
 /**
- * Centralised image asset register for the Deogiri Hospital transformation.
+ * Demo/noindex safeguard.
+ *
+ * The site stays in noindex demo mode until a dedicated Deogiri Hospital
+ * domain is configured AND NEXT_PUBLIC_SITE_INDEXABLE=true is explicitly set
+ * after launch approval. Localhost URLs never enable indexing. The domain
+ * deogirihospital.com belongs to a different hospital and must not be used.
+ */
+export const indexationEnabled =
+  process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true" &&
+  Boolean(configuredSiteUrl) &&
+  !/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(\/|$)/i.test(
+    siteUrl,
+  ) &&
+  !/(^|\.)deogirihospital\.com$/i.test(new URL(siteUrl).hostname);
+
+export const demoMode = !indexationEnabled;
+
+/**
+ * Centralised image asset register for the Deogiri Hospital website.
  *
  * The supplied Deogiri Hospital logo is a proposed identity (pending hospital
  * approval), not an officially approved brand artwork. The emblem is a direct
@@ -36,7 +56,7 @@ if (process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_SITE_URL) 
  * only and is never used in the About or Doctor profile sections. The design
  * reference is local-only and must never be rendered on public pages.
  *
- * Old Tawde Hospital assets remain in the repository for reference but are no
+ * Legacy assets remain in the repository for reference but are no
  * longer referenced by active Deogiri image slots.
  */
 export const assets = {
@@ -53,8 +73,8 @@ export const assets = {
     alt: "",
   },
   doctorPortrait: {
-    /** Supplied photograph, unaltered (actual payload PNG; .jpg kept as supplied). */
-    src: "/images/doctor-chetan-pawar.jpg",
+    /** Supplied photograph, unaltered (verified PNG payload; renamed to .png). */
+    src: "/images/doctor-chetan-pawar.png",
     width: 1156,
     height: 1361,
     alt: "Portrait of Dr. Chetan S. Pawar",
@@ -68,100 +88,122 @@ export const assets = {
   },
 } as const;
 
+/**
+ * Publicly listed contact numbers recorded for future verification.
+ *
+ * Both numbers were found in public directory listings. Their ownership,
+ * affiliation with Deogiri Hospital and suitability for public calls or
+ * WhatsApp have NOT been verified, so both remain inactive on the public site.
+ */
+export type ListedContactNumber = {
+  display: string;
+  telHref: string;
+  whatsappNumber: string;
+  ownershipVerified: boolean;
+  affiliationVerified: boolean;
+  publicActionEnabled: boolean;
+};
+
+export const listedContactNumbers: readonly ListedContactNumber[] = [
+  {
+    display: "+91 90755 34981",
+    telHref: "tel:+919075534981",
+    whatsappNumber: "919075534981",
+    ownershipVerified: false,
+    affiliationVerified: false,
+    publicActionEnabled: false,
+  },
+  {
+    display: "+91 90676 86975",
+    telHref: "tel:+919067686975",
+    whatsappNumber: "919067686975",
+    ownershipVerified: false,
+    affiliationVerified: false,
+    publicActionEnabled: false,
+  },
+] as const;
+
 export const hospital = {
-  name: "Tawde Hospital",
-  shortName: "Tawde Hospital",
-  locality: "Hadgaon",
-  taluka: "Hadgaon",
-  district: "Nanded",
+  name: "Deogiri Hospital",
+  fullName: "Deogiri Hospital, General & Surgical Trauma",
+  designation: "General & Surgical Trauma",
+  shortName: "Deogiri Hospital",
+  locality: "Georai (Gevrai)",
+  taluka: "Georai",
+  district: "Beed",
   state: "Maharashtra",
-  postalCode: "431712",
-  /**
-   * General location line approved for publication. The exact plot number is
-   * not published pending written hospital confirmation.
-   */
-  locationLine: "DONGARGAON ROAD · HADGAON · NANDED",
+  postalCode: "431127",
+  /** Concise location line used in eyebrows and chips. */
+  locationLine: "SARASWATI COLONY NO. 1 · BEED–JALNA ROAD · GEORAI · BEED",
   /** Short locality used on cards and chips. */
-  locationShort: "Hadgaon, District Nanded",
-  /** Approved general postal address (no plot or house number). */
+  locationShort: "Georai (Gevrai), District Beed",
+  /** Publicly listed postal address. */
   addressLines: [
-    "Dongargaon Road, Hadgaon,",
-    "District Nanded,",
-    "Maharashtra – 431712.",
+    "Saraswati Colony No. 1, Near Shiv Sena Office,",
+    "Beed–Jalna Road, Georai (Gevrai),",
+    "Beed, Maharashtra – 431127.",
   ],
-  /**
-   * Public multi-line address for the Location card and Footer.
-   * Exact plot / house numbers are intentionally omitted: they remain pending
-   * written hospital confirmation.
-   */
+  /** Multi-line address for the About card. */
   locationAddressLines: [
-    "Dongargaon Road",
-    "Hadgaon",
-    "District Nanded",
-    "Maharashtra – 431712",
+    "Saraswati Colony No. 1",
+    "Near Shiv Sena Office, Beed–Jalna Road",
+    "Georai (Gevrai), District Beed",
+    "Maharashtra – 431127",
   ],
-  /** Compact address lines used in the Footer. */
+  /** Compact address lines used in the Footer and mobile menu. */
   footerAddressLines: [
-    "Dongargaon Road",
-    "Hadgaon",
-    "District Nanded",
-    "Maharashtra – 431712",
+    "Saraswati Colony No. 1",
+    "Near Shiv Sena Office, Beed–Jalna Road",
+    "Georai (Gevrai), District Beed",
+    "Maharashtra – 431127",
   ],
-  /** Hospital type per the health-facility registry listing (confirm before public classification if required). */
-  type: "Private Hospital",
-  /** Map coordinates (research data — confirm positional accuracy before publishing a map pin). */
-  coordinates: {
-    latitude: 19.49438,
-    longitude: 77.65354,
-  } as const,
-  /** Publicly listed hospital contact number (not a personal number). */
-  phoneDisplay: "+91 93594 53235",
-  phoneHref: "tel:+919359453235",
-  /** WhatsApp number (country code + digits, no plus sign). WhatsApp availability is unconfirmed and buttons stay disabled until the hospital confirms it. */
-  whatsappNumber: "919359453235",
-  /** Whether WhatsApp enquiry buttons are active. Set to true only after hospital confirms WhatsApp availability. */
+  /** Public listing description — no ownership, facility or service claims. */
+  type: "Hospital",
+  /**
+   * Retained for the existing (currently hidden) reusable sections only.
+   * The listed number is unverified, so no active tel: action is exposed.
+   */
+  phoneDisplay: listedContactNumbers[0].display,
+  phoneHref: "#hospital-contact-pending",
+  /** WhatsApp remains disabled until ownership/availability is verified. */
+  whatsappNumber: listedContactNumbers[0].whatsappNumber,
   whatsappEnabled: false,
-  /** Pre-filled WhatsApp appointment enquiry message (English). Used only when whatsappEnabled is true. */
   whatsappMessage:
-    "Hello, I would like to request an appointment with Dr. Pradip Tawde at Tawde Hospital, Hadgaon. Please let me know the available appointment dates and timings. Thank you.",
-  /** Pre-filled WhatsApp appointment enquiry message (Marathi). Used only when whatsappEnabled is true. */
+    "Hello, I would like to enquire about Deogiri Hospital, Georai (Gevrai). Please share verified contact and appointment information. Thank you.",
   whatsappMessageMarathi:
-    "नमस्कार Tawde Hospital,\nमला डॉ. प्रदीप तावडे यांची भेट घेण्यासाठी अपॉइंटमेंट घ्यायची आहे.\nकृपया उपलब्ध भेटीच्या तारखा आणि वेळ कळवावी.\nधन्यवाद.",
+    "नमस्कार, मला देवगिरी हॉस्पिटल, गेवराई (बीड) यांच्याबद्दल माहिती विचारायची आहे. कृपया पडताळलेली संपर्क व अपॉइंटमेंट माहिती कळवावी. धन्यवाद.",
 } as const;
 
 /**
  * Configurable Google Maps destination for the hospital.
  *
- * The Place ID below is a candidate from a Google Business lookup and must be
- * verified by the hospital before final publication. If it points to the wrong
- * location, replace it only with a verified hospital listing (via the env
- * overrides or by updating the default here). No invented coordinates or fake
- * maps are used anywhere on the site.
+ * No map pin or Place ID has been verified for Deogiri Hospital, so maps are
+ * not rendered on the active Prompt 2 homepage. The existing hidden location
+ * section retains reusable address-based URLs only; replace with a verified
+ * listing before publication.
  */
-const GOOGLE_MAPS_PLACE_ID =
-  process.env.NEXT_PUBLIC_GOOGLE_MAPS_PLACE_ID ?? "ChIJ5QkwuW3Z2jsR4eXHP4-FoKM";
+const GOOGLE_MAPS_PLACE_ID = process.env.NEXT_PUBLIC_GOOGLE_MAPS_PLACE_ID ?? null;
 
 const encodeMapsQuery = (value: string) =>
   encodeURIComponent(value).replace(/%20/g, "+");
 
-const googleMapsPlaceQuery =
-  "Tawde Hospital, Dongargaon Road, Hadgaon, Nanded, Maharashtra 431712";
-const googleMapsDirectionsDestination =
-  "Tawde Hospital, Dongargaon Road, Hadgaon, Maharashtra 431712";
+const googleMapsAddressQuery =
+  "Deogiri Hospital, Saraswati Colony No. 1, Near Shiv Sena Office, Beed-Jalna Road, Georai (Gevrai), Beed, Maharashtra 431127";
 
 export const googleMaps = {
+  verified: false,
   placeId: GOOGLE_MAPS_PLACE_ID,
-  /** Opens the hospital's Google Maps listing (app where supported, else browser). */
+  /** Opens an address search (no pin until verified). */
   placeUrl:
     process.env.NEXT_PUBLIC_GOOGLE_MAPS_PLACE_URL ??
-    `https://www.google.com/maps/search/?api=1&query=${encodeMapsQuery(googleMapsPlaceQuery)}&query_place_id=${GOOGLE_MAPS_PLACE_ID}`,
-  /** Opens Google Maps directions to the hospital's listing. */
+    `https://www.google.com/maps/search/?api=1&query=${encodeMapsQuery(googleMapsAddressQuery)}`,
+  /** Opens directions to the publicly listed address. */
   directionsUrl:
     process.env.NEXT_PUBLIC_GOOGLE_MAPS_DIRECTIONS_URL ??
-    `https://www.google.com/maps/dir/?api=1&destination=${encodeMapsQuery(googleMapsDirectionsDestination)}&destination_place_id=${GOOGLE_MAPS_PLACE_ID}`,
+    `https://www.google.com/maps/dir/?api=1&destination=${encodeMapsQuery(googleMapsAddressQuery)}`,
 } as const;
 
-/** Safe external-link attributes for Google Maps destinations. */
+/** Safe external-link attributes for external destinations. */
 export const externalLinkProps = {
   target: "_blank",
   rel: "noopener noreferrer",
@@ -169,13 +211,12 @@ export const externalLinkProps = {
 
 /**
  * Builds the WhatsApp deep link URL with the pre-filled enquiry message.
- * The message is URL-encoded for safe transmission.
+ * Returns a safe inert anchor while WhatsApp is disabled/unverified.
  *
- * @param language - The current site language ("en" or "mr") used to select
- *   the appropriate pre-filled message.
- * @returns A WhatsApp Click to Chat URL with the pre-filled message.
+ * @param language - The current site language ("en" or "mr").
  */
 export function whatsappUrl(language: Language = "en"): string {
+  if (!hospital.whatsappEnabled) return "#";
   const message =
     language === "mr"
       ? hospital.whatsappMessageMarathi
@@ -184,64 +225,51 @@ export function whatsappUrl(language: Language = "en"): string {
 }
 
 /**
- * Returns the WhatsApp URL if WhatsApp is enabled, otherwise returns null.
- * Appointment buttons should fall back to a disabled state when WhatsApp is
- * not confirmed by hospital management.
- *
- * @param language - The current site language ("en" or "mr") used to select
- *   the appropriate pre-filled message.
+ * Returns the WhatsApp URL if WhatsApp is enabled, otherwise an inert anchor.
+ * Kept as a string return for the retained (hidden) WhatsApp components.
  */
 export function whatsappUrlOrNull(language: Language = "en"): string {
   return whatsappUrl(language);
 }
 
-/**
- * WhatsApp number for Tawde Hospital (country code + digits, no plus sign).
- * WhatsApp availability is unconfirmed and buttons stay disabled until the
- * hospital confirms it. Manual verification with the hospital is required.
- */
+/** Unverified listed WhatsApp number retained centrally; never activated here. */
 export const whatsappNumber: string = hospital.whatsappNumber;
 
 /**
- * Dr. Pradip Tawde's listed qualifications as shown in public directory
- * listings. Only the qualification names are published; the exact diploma
- * title, abbreviation and awarding institutions remain unconfirmed (see
- * TAWDE_PROJECT_BRIEF.md) and are intentionally not invented here.
+ * Doctor qualification type retained for the hidden Doctor profile components.
+ * No unverified qualification is published on the active Deogiri homepage.
  */
-export const doctorQualifications = [
-  { name: "MBBS" },
-] as const;
+export type DoctorQualification = { name: string };
 
-export type DoctorQualification = (typeof doctorQualifications)[number];
+export const doctorQualifications: readonly DoctorQualification[] = [];
 
 export const doctor = {
-  name: "Dr. Pradip Tawde",
+  name: "Dr. Chetan S. Pawar",
   /** Initials reserved for a typographic monogram in future stages. */
-  initials: "PT",
-  /** Listed medical speciality — confirmation of credentials is pending. */
-  listedSpeciality: "Pulmonology / Chest Physician",
+  initials: "CP",
+  /**
+   * Neutral placeholder used only by retained hidden profile components.
+   * No designation, qualification, registration or experience is published.
+   */
+  listedSpeciality: "Doctor",
   shortIntroduction:
-    "Dr. Pradip Tawde is the associated doctor at Tawde Hospital, Dongargaon Road, Hadgaon, District Nanded, Maharashtra. His listed medical speciality is Pulmonology / Chest Physician.",
+    "Dr. Chetan S. Pawar is associated with Deogiri Hospital, Georai (Gevrai), Beed, Maharashtra.",
   qualifications: doctorQualifications,
   registration: {
-    /** Listed medical council — current status requires fresh confirmation. */
-    council: "Maharashtra Medical Council",
-    /** Listed registration number — not published as an active credential. */
-    registrationNumber: "2000041976",
-    /** Listed registration year — not published as a current or renewed registration. */
-    registrationYear: 2000,
-  } as const,
-  /** Languages listed for the doctor — no fluency claims are made without confirmation. */
-  languages: ["Marathi", "Hindi", "English"] as const,
+    /** Unverified — intentionally blank and never published at this stage. */
+    council: "",
+    registrationNumber: "",
+    registrationYear: null,
+  },
+  languages: [] as const,
   associatedHospital: {
     name: hospital.name,
-    /** General location approved for publication (no plot or house number). */
     location:
-      "Dongargaon Road, Hadgaon, District Nanded, Maharashtra – 431712.",
+      "Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), District Beed, Maharashtra – 431127.",
   } as const,
   hospitalContact: {
-    display: hospital.phoneDisplay,
-    href: hospital.phoneHref,
+    display: listedContactNumbers[0].display,
+    href: "#hospital-contact-pending",
   } as const,
 } as const;
 
@@ -251,8 +279,7 @@ export const doctor = {
  * Deogiri Hospital authorises a single doctor photograph and it is reserved
  * exclusively for the homepage hero (`assets.doctorPortrait`). The Doctor
  * profile section always renders the brand-led non-photographic panel, so no
- * doctor photograph appears outside the homepage hero — including the About
- * and Doctor profile sections.
+ * doctor photograph appears outside the homepage hero.
  */
 export const doctorPortraitVisibility = {
   approved: false,
@@ -261,22 +288,17 @@ export const doctorPortraitVisibility = {
 /**
  * Doctor professional registration publication switch.
  *
- * Registration details (council, number, year) are disabled by default and are
- * published only when `NEXT_PUBLIC_DOCTOR_REGISTRATION_PUBLISHED=true` after
- * the hospital verifies the current status. No active/valid badge is shown
- * without confirmation.
+ * Registration details (council, number, year) are unverified and disabled.
  */
 export const doctorRegistrationVisibility = {
-  published: process.env.NEXT_PUBLIC_DOCTOR_REGISTRATION_PUBLISHED === "true",
+  published: false,
 } as const;
 
 /**
- * Portrait display switch.
+ * Homepage hero portrait display switch.
  *
- * The supplied photograph of Dr. Pradip Tawde is shown unaltered in the
- * associate-doctor arch frame. Publication requires the doctor's approval and
- * compliance with applicable Indian medical-professional communication rules;
- * written approval should be kept on file before launch. Setting
+ * The supplied photograph of Dr. Chetan S. Pawar is shown unaltered in the
+ * hero frame. Written approval should be kept on file before launch. Setting
  * NEXT_PUBLIC_PORTRAIT_APPROVED=false is an explicit opt-out that restores the
  * brand-led placeholder.
  */
@@ -285,72 +307,18 @@ export const portraitApproval = {
 } as const;
 
 export const seo = {
-  title: "Tawde Hospital | Dr. Pradip Tawde – Hadgaon, Nanded",
+  title: "Deogiri Hospital, General & Surgical Trauma | Georai, Beed",
   description:
-    "Find contact details, location and information about Tawde Hospital and Dr. Pradip Tawde's listed Pulmonology and chest-health consultation focus in Hadgaon, Nanded.",
-  ogImageAlt: "Tawde Hospital — logo",
+    "Deogiri Hospital, General & Surgical Trauma, is located in Georai (Gevrai), Beed district, Maharashtra. Learn about the hospital, its location and Dr. Chetan S. Pawar.",
+  ogImageAlt: "Deogiri Hospital, General & Surgical Trauma — proposed logo",
   keywords: [
-    "Tawde Hospital",
-    "Tawde Hospital Hadgaon",
-    "Tawde Hospital Nanded",
-    "pulmonology Hadgaon",
-    "chest physician Hadgaon",
-    "Dr. Pradip Tawde",
-    "hospital in Hadgaon",
-    "Dongargaon Road Hadgaon",
-  ],
-} as const;
-
-/**
- * Approved copy for the Stage 4 Appointment Enquiry section.
- * Factual, concise, no booking confirmation or treatment promises.
- */
-export const appointmentEnquiry = {
-  eyebrow: "Appointment Enquiry",
-  heading: "Need a Consultation?",
-  supporting:
-    "Contact Tawde Hospital to enquire about a consultation with Dr. Pradip Tawde, a listed Pulmonologist and Chest Physician. Our hospital contact number is available for appointment-related enquiries.",
-  callButton: "CALL HOSPITAL",
-  enquiryNote:
-    "Enquiring about an appointment does not automatically confirm a booking. Please call the hospital to confirm availability and timings.",
-} as const;
-
-/**
- * Approved copy for the Stage 4 Medical Services & Consultation section.
- * Distinguishes the hospital's focus from the doctor's listed speciality.
- * No service catalogue is published because it has not been confirmed.
- */
-export const services = {
-  eyebrow: "Medical Services & Consultation",
-  heading: "Medical Services & Consultation",
-  supporting:
-    "Tawde Hospital, Hadgaon is associated with Dr. Pradip Tawde, a listed Pulmonologist and Chest Physician. The hospital's listed professional focus is pulmonology — respiratory and chest-related healthcare.",
-  educational:
-    "This information is general and educational only — it is not personal medical advice. Please consult a qualified clinician for diagnosis or treatment.",
-  consultation: {
-    heading: "Consultation Information",
-    note:
-      "For information about currently available consultations and services, please contact the hospital directly.",
-  },
-  areas: [
-    {
-      title: "Pulmonology Consultation",
-      classification: "Pulmonology",
-      description:
-        "Consultation for respiratory and chest-related healthcare with a listed Pulmonologist and Chest Physician.",
-    },
-    {
-      title: "Chest and Respiratory Health Consultation",
-      classification: "Respiratory Care",
-      description:
-        "Evaluation and consultation for chest and breathing concerns as part of listed pulmonology care.",
-    },
-    {
-      title: "Consultation for Cough and Breathing Concerns",
-      classification: "Respiratory Care",
-      description:
-        "Assessment and guidance for persistent cough, shortness of breath and related respiratory symptoms.",
-    },
+    "Deogiri Hospital",
+    "Deogiri Hospital Georai",
+    "Deogiri Hospital Beed",
+    "General & Surgical Trauma Georai",
+    "hospital in Georai",
+    "hospital in Beed",
+    "Dr. Chetan S. Pawar",
   ],
 } as const;
 
@@ -370,16 +338,12 @@ export type NavItem = {
 /**
  * Primary navigation in page order.
  *
- * Home, About Hospital, Doctor, Medical Services, Appointment, Contact and
- * Location are live in Stage 4 — those sections are rendered on the homepage.
- * No placeholder item ever links to a missing anchor.
+ * Only sections that are fully implemented and factually safe are linked on
+ * the active Prompt 2 page: Home and About Hospital. Unfinished legacy sections
+ * remain in the repository as reusable components but are not rendered and are
+ * not linked in the navigation.
  */
 export const primaryNavigation: readonly NavItem[] = [
   { label: "Home", href: "#top", current: true },
   { label: "About Hospital", href: "#about" },
-  { label: "Doctor", href: "#doctor" },
-  { label: "Medical Services", href: "#services" },
-  { label: "Appointment", href: "#appointment" },
-  { label: "Contact", href: "#contact" },
-  { label: "Location", href: "#location" },
 ];

@@ -15,7 +15,7 @@ type NavigationProps = {
 };
 
 const desktopItemBase =
-  "relative inline-flex items-center whitespace-nowrap py-2 font-sans text-[11px] font-bold uppercase leading-none tracking-[0.11em] transition-colors duration-200 after:absolute after:bottom-0 after:left-1/2 after:h-[2px] after:-translate-x-1/2 after:rounded-full after:bg-primary after:transition-[width] after:duration-300 after:content-[''] xl:text-[11.5px] xl:tracking-[0.115em]";
+  "relative inline-flex items-center whitespace-nowrap py-2 font-sans text-[11px] font-bold uppercase leading-none tracking-[0.11em] transition-colors duration-200 after:absolute after:bottom-0 after:left-1/2 after:h-[2px] after:-translate-x-1/2 after:rounded-full after:bg-accent after:transition-[width] after:duration-300 after:content-[''] xl:text-[11.5px] xl:tracking-[0.115em]";
 
 function desktopItemClasses(item: NavItem, activeSection: string | null): string {
   const isCurrent = activeSection === item.href;
@@ -46,9 +46,9 @@ function mobileItemClasses(item: NavItem, activeSection: string | null): string 
 /**
  * Primary navigation shared by the desktop header and the mobile drawer.
  *
- * Items without an `href` are sections planned for later stages. They render as
- * disabled controls instead of dead links; wiring one up only requires moving
- * its reserved `plannedHref` anchor into `href` in `src/lib/site.ts`.
+ * Only fully implemented and factually safe sections are linked in
+ * `primaryNavigation` (Home and About Hospital). Items without an `href` would
+ * render as disabled placeholders instead of dead links.
  */
 export function Navigation({
   variant = "desktop",

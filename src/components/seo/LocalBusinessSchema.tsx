@@ -1,9 +1,9 @@
 /**
- * LocalBusiness structured data (JSON-LD) for Tawde Hospital.
+ * Hospital structured data (JSON-LD) for Deogiri Hospital.
  *
- * Only confirmed facts are published. The exact plot / house number is omitted
- * pending written hospital confirmation, and no opening hours, ratings,
- * facilities or medical claims are included.
+ * Only factual, publicly listed details are published. No unverified telephone
+ * number, map pin, opening hours, ratings, facilities, services or medical
+ * claims are included.
  */
 import { assets, hospital, siteUrl } from "@/lib/site";
 
@@ -11,20 +11,23 @@ export default function LocalBusinessSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Hospital",
-    name: hospital.name,
+    name: hospital.fullName,
+    alternateName: hospital.name,
+    description:
+      "Deogiri Hospital, General & Surgical Trauma, is located in Georai (Gevrai), Beed district, Maharashtra.",
     url: `${siteUrl}/`,
     image: `${siteUrl}${assets.hospitalLogo.src}`,
     logo: `${siteUrl}${assets.hospitalLogo.src}`,
-    telephone: hospital.phoneHref.replace("tel:", ""),
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Dongargaon Road",
+      streetAddress:
+        "Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road",
       addressLocality: hospital.locality,
       addressRegion: hospital.state,
       postalCode: hospital.postalCode,
       addressCountry: "IN",
     },
-    areaServed: ["Hadgaon", "District Nanded", "Maharashtra"],
+    areaServed: ["Georai (Gevrai)", "Beed District", "Maharashtra"],
   } as const;
 
   return (

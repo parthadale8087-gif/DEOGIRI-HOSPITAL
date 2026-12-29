@@ -3,7 +3,7 @@
 import { useLanguage } from "@/lib/language";
 
 /**
- * Shared section header: blue-dash eyebrow + serif heading.
+ * Shared section header: teal-dash eyebrow + serif heading.
  * Keeps section headings visually consistent with the editorial style
  * established on the homepage hero.
  */

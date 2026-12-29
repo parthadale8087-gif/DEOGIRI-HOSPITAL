@@ -8,9 +8,8 @@ import {
   type KeyboardEvent,
 } from "react";
 import { createPortal } from "react-dom";
-import { MapPin, Menu, PhoneCall, X } from "lucide-react";
+import { MapPin, Menu, X } from "lucide-react";
 import { assets, hospital } from "@/lib/site";
-import { pillButtonBase, primaryPill } from "@/lib/styles";
 import { Logo } from "./Logo";
 import { Navigation } from "./Navigation";
 import { useLanguage } from "@/lib/language";
@@ -131,12 +130,12 @@ function MobileMenuDialog({ onClose, activeSection }: { onClose: () => void; act
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
-        className="absolute inset-y-0 right-0 flex w-[min(88vw,390px)] flex-col bg-white shadow-[-30px_0_80px_-30px_rgba(11,31,63,0.5)] motion-safe:animate-drawer-in"
+        className="absolute inset-y-0 right-0 flex w-[min(88vw,390px)] flex-col bg-white shadow-[-30px_0_80px_-30px_rgba(18,52,90,0.45)] motion-safe:animate-drawer-in"
       >
         <div className="flex items-center justify-between gap-4 border-b border-line/80 px-6 py-4">
           <Logo
             alt={assets.hospitalLogo.alt}
-            className="h-[56px] xs:h-[60px] sm:h-[68px]"
+            className="h-[52px] xs:h-[56px] sm:h-[62px]"
             loading="lazy"
           />
           <button
@@ -153,45 +152,20 @@ function MobileMenuDialog({ onClose, activeSection }: { onClose: () => void; act
         <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-4">
           <Navigation variant="mobile" onNavigate={onClose} activeSection={activeSection} />
 
-          <div className="mt-6 rounded-[24px] bg-cream p-5 ring-1 ring-line">
-            <p className="text-[10px] font-bold uppercase leading-none tracking-[0.17em] text-accent">
-              {t("contactHospitalCardLabel")}
+          <div className="mt-6 rounded-[24px] bg-mist p-5 ring-1 ring-line">
+            <p className="text-[10px] font-bold uppercase leading-none tracking-[0.17em] text-accent-strong">
+              {t("mobileHospitalInfoHeading")}
             </p>
-            <a
-              href={hospital.phoneHref}
-              onClick={onClose}
-              className="mt-2.5 inline-flex min-h-11 items-center gap-2.5 font-display text-[24px] font-semibold leading-none tracking-[-0.01em] text-navy transition-colors duration-200 hover:text-primary"
-            >
-              <PhoneCall
-                aria-hidden="true"
-                className="size-[19px] shrink-0 text-primary"
-                strokeWidth={2}
-              />
-              <span>{hospital.phoneDisplay}</span>
-            </a>
-            <p className="mt-2 text-[12px] leading-relaxed text-muted">
-              {t("publicContactNumberCaption")}
+            <p className="mt-2.5 font-display text-[20px] font-semibold leading-[1.12] tracking-[-0.01em] text-navy">
+              {hospital.name}
             </p>
-
-            <a
-              href={hospital.phoneHref}
-              onClick={onClose}
-              className={`${pillButtonBase} ${primaryPill} mt-4 min-h-[50px] w-full px-5 py-3.5 text-[11.5px] tracking-[0.1em]`}
-            >
-              <PhoneCall
-                aria-hidden="true"
-                className="size-[16px] shrink-0"
-                strokeWidth={2}
-              />
-              <span>{t("callHospital")}</span>
-            </a>
-          </div>
-
-          <div className="mt-6 space-y-3 border-t border-line/80 pt-5 text-[13px] leading-relaxed">
-            <p className="flex items-start gap-2.5 text-muted">
+            <p className="mt-1 text-[10px] font-bold uppercase leading-none tracking-[0.13em] text-muted">
+              {hospital.designation}
+            </p>
+            <p className="mt-4 flex items-start gap-2.5 text-[13px] leading-relaxed text-ink">
               <MapPin
                 aria-hidden="true"
-                className="mt-0.5 size-4 shrink-0 text-primary"
+                className="mt-0.5 size-4 shrink-0 text-accent-strong"
                 strokeWidth={1.9}
               />
               <span>{hospital.addressLines.join(" ")}</span>

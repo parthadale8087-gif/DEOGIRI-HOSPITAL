@@ -1,39 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import {
-  ChevronRight,
-  MapPin,
-  Navigation,
-  Phone,
-  PhoneCall,
-} from "lucide-react";
-import {
-  externalLinkProps,
-  googleMaps,
-  hospital,
-  primaryNavigation,
-} from "@/lib/site";
-import { pillButtonBase, primaryPill } from "@/lib/styles";
+import { ChevronRight, MapPin } from "lucide-react";
+import { hospital, primaryNavigation } from "@/lib/site";
 import { Logo } from "./Logo";
 import { useLanguage } from "@/lib/language";
 
-/** Footer quick links — only links to sections that exist in this stage are rendered. */
-const footerLinkLabels = [
-  "Home",
-  "About Hospital",
-  "Doctor",
-  "Medical Services",
-  "Appointment",
-  "Contact",
-  "Location",
-] as const;
-
 /**
- * Site Footer — rendered after the Location section at the absolute bottom of
- * the page. Four compact columns (hospital identity, quick links, contact,
- * location) built only from approved facts in src/lib/site.ts and Tawde design
- * tokens. No social media, email, timings, awards or unconfirmed claims.
+ * Site Footer — rendered after the About Hospital section at the bottom of the
+ * active Deogiri homepage. Built only from factual, publicly listed identity
+ * and location details in src/lib/site.ts. No phone/WhatsApp action, map pin,
+ * social media, timings, awards or unverified claims are included.
  */
 export function Footer() {
   const { t } = useLanguage();
@@ -48,44 +25,34 @@ export function Footer() {
   }, []);
 
   const quickLinks = primaryNavigation.filter(
-    (item): item is typeof item & { href: string } =>
-      item.href !== null &&
-      (footerLinkLabels as readonly string[]).includes(item.label),
+    (item): item is typeof item & { href: string } => item.href !== null,
   );
 
   const headingClass =
-    "flex items-center gap-2.5 text-[10.5px] font-bold uppercase leading-none tracking-[0.16em] text-white/55";
+    "flex items-center gap-2.5 text-[10.5px] font-bold uppercase leading-none tracking-[0.16em] text-white/60";
 
   return (
     <footer
       aria-labelledby="footer-heading"
       className="relative isolate overflow-hidden bg-navy text-white"
     >
-      {/* Subtle brand glow + fine top edge line — restrained, no clutter. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="absolute -top-48 right-[-6%] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(28,126,214,0.16)_0%,rgba(28,126,214,0)_62%)]" />
-        <div className="absolute -bottom-52 left-[-8%] size-[32rem] rounded-full bg-[radial-gradient(circle,rgba(8,103,169,0.08)_0%,rgba(8,103,169,0)_62%)]" />
-      </div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
+        className="absolute inset-x-0 top-0 h-px bg-white/10"
       />
 
       <h2 id="footer-heading" className="sr-only">
-        {hospital.name}
+        {hospital.fullName}
       </h2>
 
       <div className="site-container relative py-10 sm:py-11 lg:py-12">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-7 md:grid-cols-2 md:gap-y-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.72fr)_minmax(0,0.95fr)_minmax(0,1.08fr)] lg:gap-x-10">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)_minmax(0,1fr)] lg:gap-x-12">
           {/* Column 1 — hospital identity */}
           <div>
             <a
               href="#top"
               aria-label={`${hospital.name} — ${t("navHome")}`}
-              className="inline-flex rounded-[20px] bg-white px-4 py-2.5 shadow-[0_16px_36px_-18px_rgba(0,0,0,0.6)] ring-1 ring-white/20 transition-colors duration-200 hover:bg-cream"
+              className="inline-flex rounded-[18px] bg-white px-4 py-2.5 shadow-[0_16px_36px_-18px_rgba(0,0,0,0.5)] ring-1 ring-white/20"
             >
               <Logo alt="" className="h-[54px] sm:h-[58px]" />
             </a>
@@ -93,15 +60,10 @@ export function Footer() {
             <p className="mt-4 font-display text-[20px] font-semibold leading-[1.15] tracking-[-0.01em] text-white sm:text-[22px]">
               {hospital.name}
             </p>
-            <p className="mt-2 flex items-center gap-2 text-[10px] font-bold uppercase leading-none tracking-[0.14em] text-white/60 sm:text-[10.5px]">
-              <MapPin
-                aria-hidden="true"
-                className="size-3.5 shrink-0 text-white/50"
-                strokeWidth={1.9}
-              />
-              <span>{hospital.locationShort}</span>
+            <p className="mt-1.5 text-[10px] font-bold uppercase leading-none tracking-[0.14em] text-accent">
+              {hospital.designation}
             </p>
-            <p className="mt-3 max-w-[23rem] text-[13px] leading-[1.7] text-white/65">
+            <p className="mt-3 max-w-[23rem] text-[13px] leading-[1.7] text-white/70">
               {t("footerDescription")}
             </p>
           </div>
@@ -115,13 +77,12 @@ export function Footer() {
               />
               {t("footerQuickLinksHeading")}
             </h3>
-            {/* Two compact link columns on mobile/tablet, single column in the 4-column desktop footer. */}
-            <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-2 lg:grid-cols-1">
+            <ul className="mt-4 space-y-2.5">
               {quickLinks.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium leading-none text-white/75 transition-colors duration-200 hover:text-white"
+                    className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium leading-none text-white/80 transition-colors duration-200 hover:text-white"
                   >
                     <ChevronRight
                       aria-hidden="true"
@@ -135,49 +96,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/* Column 3 — contact */}
-          <div>
-            <h3 className={headingClass}>
-              <span
-                aria-hidden="true"
-                className="h-[2px] w-4 shrink-0 rounded-full bg-accent"
-              />
-              {t("footerContactHeading")}
-            </h3>
-
-            <div className="mt-4">
-              <p className="text-[10px] font-bold uppercase leading-none tracking-[0.13em] text-white/45">
-                {t("publicHospitalContact")}
-              </p>
-              <a
-                href={hospital.phoneHref}
-                className="mt-2 inline-flex items-center gap-2.5 font-display text-[20px] font-semibold leading-none tracking-[-0.01em] text-white underline-offset-4 transition-colors duration-200 hover:text-white/85 hover:underline sm:text-[21px]"
-              >
-                <Phone
-                  aria-hidden="true"
-                  className="size-[18px] shrink-0 text-accent"
-                  strokeWidth={1.9}
-                />
-                <span className="whitespace-nowrap">{hospital.phoneDisplay}</span>
-              </a>
-            </div>
-
-            <a
-              href={hospital.phoneHref}
-              aria-label={t("headerCallHospital")}
-              className="group mt-5 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.06] py-2 pl-2 pr-4 text-[11px] font-bold uppercase leading-none tracking-[0.09em] text-white/90 transition-colors duration-200 hover:border-white/30 hover:bg-white/[0.12] hover:text-white"
-            >
-              <span
-                aria-hidden="true"
-                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-white"
-              >
-                <PhoneCall className="size-3.5" strokeWidth={2} />
-              </span>
-              <span>{t("headerCallHospital")}</span>
-            </a>
-          </div>
-
-          {/* Column 4 — location */}
+          {/* Column 3 — location */}
           <div>
             <h3 className={headingClass}>
               <span
@@ -187,47 +106,26 @@ export function Footer() {
               {t("footerLocationHeading")}
             </h3>
 
-            <a
-              href={googleMaps.placeUrl}
-              {...externalLinkProps}
-              aria-label={`${t("openInGoogleMaps")} — ${hospital.name}, ${hospital.footerAddressLines.join(", ")}`}
-              className="group mt-4 flex items-start gap-2.5 text-[13px] leading-[1.7] text-white/75 transition-colors duration-200 hover:text-white"
-            >
+            <div className="mt-4 flex items-start gap-2.5 text-[13px] leading-[1.7] text-white/75">
               <MapPin
                 aria-hidden="true"
                 className="mt-1 size-4 shrink-0 text-accent"
                 strokeWidth={1.9}
               />
-              <address className="not-italic underline-offset-4 group-hover:underline">
+              <address className="not-italic">
                 {hospital.footerAddressLines.map((line) => (
                   <span key={line} className="block">
                     {line}
                   </span>
                 ))}
               </address>
-            </a>
-
-            <div className="mt-4">
-              <a
-                href={googleMaps.directionsUrl}
-                {...externalLinkProps}
-                aria-label={`${t("getDirections")} — ${hospital.name} (Google Maps)`}
-                className={`${pillButtonBase} ${primaryPill} inline-flex h-10 shrink-0 items-center gap-2 px-5 text-[10px] tracking-[0.1em]`}
-              >
-                <Navigation
-                  aria-hidden="true"
-                  className="size-4 shrink-0"
-                  strokeWidth={2}
-                />
-                <span className="whitespace-nowrap">{t("getDirections")}</span>
-              </a>
             </div>
           </div>
         </div>
 
         {/* Bottom bar */}
         <div className="mt-8 border-t border-white/10 pt-5 sm:mt-9">
-          <p className="text-[12px] leading-relaxed text-white/55 sm:text-[12.5px]">
+          <p className="text-[12px] leading-relaxed text-white/60 sm:text-[12.5px]">
             © <span ref={yearRef} /> {hospital.name}. {t("footerRights")}
           </p>
         </div>

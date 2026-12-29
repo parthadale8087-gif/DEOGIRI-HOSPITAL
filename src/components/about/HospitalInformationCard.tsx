@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Hospital, MapPin, Phone } from "lucide-react";
+import { Hospital, MapPin, Navigation } from "lucide-react";
 import { assets, hospital } from "@/lib/site";
 import { useLanguage } from "@/lib/language";
 
@@ -9,23 +9,21 @@ type InfoRow = {
   labelKey: string;
   value: string;
   Icon: typeof Hospital;
-  link?: boolean;
 };
 
 /**
  * Hospital-information card for the About Hospital section.
  *
- * A white panel, thin border, subtle shadow and tinted circular icon badges —
- * matching the homepage information strip. Built only from approved Tawde
- * facts: name, type, general address and public telephone number.
+ * Built only from factual, publicly listed details: name, designation,
+ * address and locality. No phone action, map pin or unverified claim is shown.
  */
 export function HospitalInformationCard() {
   const { t } = useLanguage();
 
   const rows: readonly InfoRow[] = [
     {
-      labelKey: "cardHospitalType",
-      value: hospital.type,
+      labelKey: "cardPublicListing",
+      value: hospital.designation,
       Icon: Hospital,
     },
     {
@@ -34,10 +32,9 @@ export function HospitalInformationCard() {
       Icon: MapPin,
     },
     {
-      labelKey: "cardTelephone",
-      value: hospital.phoneDisplay,
-      Icon: Phone,
-      link: true,
+      labelKey: "cardLocation",
+      value: hospital.locationShort,
+      Icon: Navigation,
     },
   ];
 
@@ -46,7 +43,7 @@ export function HospitalInformationCard() {
       <div className="flex items-center gap-3 sm:gap-3.5">
         <span
           aria-hidden="true"
-          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-tint ring-1 ring-line-blue sm:size-14"
+          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-tint ring-1 ring-accent/20 sm:size-14"
         >
           <Image
             src={assets.hospitalEmblem.src}
@@ -61,8 +58,8 @@ export function HospitalInformationCard() {
           <p className="font-display text-[17px] font-semibold leading-[1.15] tracking-[-0.01em] text-navy sm:text-[19px]">
             {hospital.name}
           </p>
-          <p className="mt-1 text-[10px] font-bold uppercase leading-none tracking-[0.14em] text-primary sm:text-[10.5px]">
-            {hospital.locationShort}
+          <p className="mt-1 text-[10px] font-bold uppercase leading-none tracking-[0.14em] text-accent-strong sm:text-[10.5px]">
+            {hospital.designation}
           </p>
         </div>
       </div>
@@ -78,7 +75,7 @@ export function HospitalInformationCard() {
             >
               <span
                 aria-hidden="true"
-                className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full ring-1 sm:size-10 bg-tint text-primary ring-line-blue"
+                className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-tint text-accent-strong ring-1 ring-accent/20 sm:size-10"
               >
                 <Icon className="size-[17px] sm:size-[18px]" strokeWidth={1.8} />
               </span>
@@ -86,18 +83,9 @@ export function HospitalInformationCard() {
                 <dt className="text-[10px] font-bold uppercase leading-none tracking-[0.12em] text-muted sm:text-[10.5px]">
                   {t(row.labelKey)}
                 </dt>
-                {row.link ? (
-                  <a
-                    href={hospital.phoneHref}
-                    className="mt-1 inline-block text-[14px] font-bold leading-relaxed text-navy underline-offset-4 transition-colors duration-200 hover:text-primary hover:underline sm:text-[15px]"
-                  >
-                    {row.value}
-                  </a>
-                ) : (
-                  <dd className="mt-1 text-[14px] leading-relaxed text-ink sm:text-[15px]">
-                    {row.value}
-                  </dd>
-                )}
+                <dd className="mt-1 text-[14px] leading-relaxed text-ink sm:text-[15px]">
+                  {row.value}
+                </dd>
               </div>
             </div>
           );

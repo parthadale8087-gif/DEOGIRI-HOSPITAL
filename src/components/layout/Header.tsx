@@ -6,12 +6,11 @@ import { Logo } from "./Logo";
 import { Navigation } from "./Navigation";
 import { ResponsiveMobileMenu } from "./ResponsiveMobileMenu";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { HeaderAppointmentButton } from "./HeaderAppointmentButton";
 
 /**
- * Sticky white header: logo (left), primary navigation (centre, all seven
- * items), appointment enquiry button and language switcher (right).
- * A soft shadow appears once the page is scrolled.
+ * Sticky white header: proposed Deogiri logo (left), active navigation
+ * (centre), language switcher and mobile menu trigger (right). No appointment,
+ * phone or WhatsApp action is active while contact verification is pending.
  */
 export function Header({
   activeSection,
@@ -30,7 +29,7 @@ export function Header({
   return (
     <header
       id="top"
-      className={`sticky top-0 z-50 border-b bg-white/92 backdrop-blur-md transition-[box-shadow,border-color] duration-300 ${
+      className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur-md transition-[box-shadow,border-color] duration-300 ${
         scrolled === true
           ? "border-line shadow-header"
           : scrolled === false
@@ -38,7 +37,7 @@ export function Header({
           : "border-line"
       }`}
     >
-      <div className="site-container flex h-[68px] items-center nav:h-[92px] xs:h-[72px] sm:h-[80px] xl:h-[96px]">
+      <div className="site-container flex h-[68px] items-center nav:h-[88px] xs:h-[72px] sm:h-[80px] xl:h-[92px]">
         <a
           href="#top"
           aria-label={`${hospital.name} — home`}
@@ -46,20 +45,17 @@ export function Header({
         >
           <Logo
             alt=""
-            className="h-[56px] xs:h-[60px] sm:h-[68px] nav:h-[92px] xl:h-[96px]"
+            className="h-[54px] xs:h-[58px] sm:h-[64px] nav:h-[76px] xl:h-[82px]"
           />
         </a>
 
-        {/* Centre: all seven navigation items in one horizontal row. */}
         <Navigation
           variant="desktop"
           className="hidden min-w-0 flex-1 justify-center nav:flex"
           activeSection={activeSection}
         />
 
-        {/* Right side: appointment button then language selector. */}
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-4 nav:gap-5">
-          <HeaderAppointmentButton />
           <LanguageSwitcher />
           <ResponsiveMobileMenu activeSection={activeSection} />
         </div>

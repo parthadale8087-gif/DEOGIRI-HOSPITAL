@@ -37,8 +37,8 @@ export function DoctorProfileSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute -top-28 -left-24 size-[40rem] rounded-full bg-[radial-gradient(circle,rgba(28,126,214,0.09)_0%,rgba(28,126,214,0)_55%)]" />
-        <div className="absolute -bottom-28 right-[-6%] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(26,130,189,0.06)_0%,rgba(26,130,189,0)_58%)]" />
+        <div className="absolute -top-28 -left-24 size-[40rem] rounded-full bg-[radial-gradient(circle,rgba(19,168,158,0.09)_0%,rgba(19,168,158,0)_55%)]" />
+        <div className="absolute -bottom-28 right-[-6%] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(19,168,158,0.06)_0%,rgba(19,168,158,0)_58%)]" />
       </div>
 
       <div className="site-container relative z-10">
@@ -113,7 +113,7 @@ function PortraitPlaceholder() {
 
   return (
     <div className="overflow-hidden rounded-[24px] border border-line bg-white p-2 shadow-portrait ring-1 ring-navy/[0.04]">
-      <div className="relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden rounded-[18px] bg-[linear-gradient(165deg,#102b43_0%,#0867a9_40%,#0867a9_100%)] px-5 pb-10 text-center">
+      <div className="relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden rounded-[18px] bg-[linear-gradient(165deg,#0e2a48_0%,#12345a_40%,#12345a_100%)] px-5 pb-10 text-center">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-1/2 size-[118%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
           <div className="absolute left-1/2 top-1/2 size-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
