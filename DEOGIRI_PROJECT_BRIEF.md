@@ -1,6 +1,6 @@
 # Deogiri Hospital — Project Master Brief
 
-**Project status:** Prompt 1 of 6 complete — asset integration and project preparation.
+**Project status:** Prompt 3 of 6 complete — Deogiri identity, homepage, About Hospital, Doctor Profile and Medical Services implemented (demo verification notices active).
 **Repository:** existing Tawde Hospital / Mane Hospital Next.js project, continued in place (no new application created).
 **Working branch:** `deogiri-hospital` (created from `origin/main`; `main` remains unchanged).
 **Project directory:** `/Users/parthshivprasadadale/Documents/deogiri-hospital-website`
@@ -45,6 +45,7 @@ Only **one** doctor profile is authorised for this website at present:
 | Directory designation | General Surgeon | Third-party directory designation; **not** a verified medical credential |
 | Directory experience | 10+ / 11 years (records differ) | Conflicting third-party records; **unpublished** |
 | Listed affiliation | Deogiri Hospital | Third-party directory detail; needs confirmation |
+| Listed work history | Begins January 2016 (third-party directory) | Third-party directory detail; **unpublished** |
 
 ### Strict doctor-profile rules
 
@@ -295,3 +296,44 @@ Not changed in Prompt 1 (intentionally deferred to later prompts):
 - Appointment flow, WhatsApp configuration, phone numbers and map settings.
 - About/Medical Services content and any backend functionality.
 - Nothing pushed or deployed.
+
+---
+
+## 10. Prompt 3 scope and verification record
+
+Completed in Prompt 3:
+
+- **Doctor Profile section (`#doctor`)** — text-focused profile for Dr. Chetan
+  S. Pawar using the Deogiri emblem and navy/white cards. The homepage hero
+  remains the **only** placement for the authorised doctor photograph; no
+  photograph, stock image, synthetic portrait or duplicate hero portrait is
+  rendered in the Doctor Profile. Qualifications, university, graduation year,
+  registration number, "General Surgeon" designation, experience and work
+  history remain unpublished pending direct confirmation. The directory-listed
+  hospital association is marked as awaiting direct confirmation, and a
+  discreet demo-preview notice is shown while the site is in demo/noindex mode.
+- **Medical Services section (`#services`)** — four distinct provisional cards
+  covering the five third-party directory categories. All service records in
+  `src/lib/site.ts` are currently set to `verificationStatus:
+  "needsConfirmation"` and `publicationStatus: "pending"`:
+
+| Card | Directory categories represented | Publication state |
+| --- | --- | --- |
+| General Healthcare | General healthcare | Needs hospital confirmation |
+| General Surgery | General surgery; Surgical care (combined to avoid a repetitive duplicate card) | Needs hospital confirmation |
+| Trauma Care | Trauma care | Needs hospital confirmation |
+| General & Laparoscopic Surgery | General and laparoscopic surgery | Needs hospital confirmation |
+
+- In demo/noindex mode the cards are shown with a visitor-facing "Pending
+  hospital confirmation" status and a discreet preview notice. In approved
+  production mode only records with both `verificationStatus: "approved"` and
+  `publicationStatus: "published"` are displayed. No procedures, equipment,
+  emergency/24-hour capability, ambulance, facility, statistics or treatment
+  claims are published.
+- Navigation and footer quick links include Home, About Hospital, Doctor and
+  Medical Services. English and Marathi copy were added for both new sections.
+
+Still deferred to later prompts:
+
+- Appointment, Contact, Location, FAQ, Patient Information and Diabetes Care
+  sections. Phone/WhatsApp and map actions remain inactive pending verification.

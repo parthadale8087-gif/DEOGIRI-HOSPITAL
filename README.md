@@ -2,22 +2,24 @@
 
 Bilingual (English / Marathi) website for **Deogiri Hospital, General & Surgical Trauma**, Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra – 431127.
 
-> **Current status:** Prompt 2 of 6 — Deogiri brand, homepage and About Hospital section are implemented on branch `deogiri-hospital`. The site remains in demo/noindex mode unless a dedicated domain and indexation switch are explicitly configured. The supplied logo is a proposed identity pending hospital approval, and the listed phone numbers remain inactive pending verification.
+> **Current status:** Prompt 3 of 6 — Deogiri brand, homepage, About Hospital, Doctor Profile and Medical Services are implemented on branch `deogiri-hospital`. The site remains in demo/noindex mode unless a dedicated domain and indexation switch are explicitly configured. The supplied logo is a proposed identity pending hospital approval, and the listed phone numbers remain inactive pending verification.
 
 Project facts, research restrictions and pending approvals are tracked in [`DEOGIRI_PROJECT_BRIEF.md`](./DEOGIRI_PROJECT_BRIEF.md) and [`DEOGIRI_OWNER_APPROVAL_CHECKLIST.md`](./DEOGIRI_OWNER_APPROVAL_CHECKLIST.md). These are internal documents and are never rendered on the public website.
 
 ---
 
-## Active homepage (Prompt 2)
+## Active homepage (Prompt 3)
 
-- Sticky white header with proposed Deogiri logo, active navigation (Home, About Hospital), and EN / मराठी language switcher.
+- Sticky white header with proposed Deogiri logo, active navigation (Home, About Hospital, Doctor, Medical Services), and EN / मराठी language switcher.
 - Hero with Deogiri Hospital identity, “General & Surgical Trauma” designation, factual location line, **Explore Our Hospital** CTA to `#about`, and the authentic supplied photograph of Dr. Chetan S. Pawar (homepage hero only).
 - Floating factual information strip (hospital name, public listing designation, doctor name, locality).
 - About Hospital section with factual hospital identity, publicly listed general & surgical healthcare association, Georai address and location card — no doctor photograph, duplicated hero image, statistics or invented claims.
+- Doctor Profile section (`#doctor`) — premium text-focused profile for Dr. Chetan S. Pawar using the Deogiri emblem, neutral draft introduction, location and hospital association marked as awaiting direct confirmation. No doctor photograph appears here; qualifications, registration, specialist title and experience remain unpublished pending approval.
+- Medical Services section (`#services`) — four provisional directory-listed categories (General Healthcare, General Surgery, Trauma Care, General & Laparoscopic Surgery) with clear "Pending hospital confirmation" labels and a discreet demo-preview notice. All records are centrally configured as `needsConfirmation`; production shows only explicitly approved and published records.
 - Navy footer with proposed logo, identity, quick links and address.
 - No active phone, appointment or WhatsApp action while listed contact ownership/affiliation is unverified.
 
-Unfinished legacy sections remain in the repository as reusable components but are not rendered or linked on the active page.
+Unfinished legacy sections (Appointment, Contact, Location, FAQ, Patient Information, Diabetes Care) remain in the repository as reusable components but are not rendered or linked on the active page.
 
 ---
 

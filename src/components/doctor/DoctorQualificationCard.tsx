@@ -5,11 +5,10 @@ import type { DoctorQualification } from "@/lib/site";
 import { useLanguage } from "@/lib/language";
 
 /**
- * Compact academic-qualification card for the Doctor profile.
+ * Compact academic-qualification card retained as a reusable component.
  *
- * Shows only the listed qualification names (MBBS, Diploma). No invented
- * title or awarding university is displayed, and no internal verification
- * notes are rendered publicly.
+ * Only confirmed qualification names may be passed in. No unverified title,
+ * awarding university or internal verification note is rendered publicly.
  */
 export function DoctorQualificationCard({
   qualification,

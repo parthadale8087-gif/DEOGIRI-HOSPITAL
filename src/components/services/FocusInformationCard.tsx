@@ -4,60 +4,60 @@ import type { LucideIcon } from "lucide-react";
 import { useLanguage } from "@/lib/language";
 
 type FocusInformationCardProps = {
-  /** Translation key for the card title (e.g. "Diabetes Care" / "Endocrinology"). */
+  /** Translation key for the service title. */
   titleKey: string;
-  /** Translation key for the classification label (e.g. "Hospital Focus" / "Listed Doctor Speciality"). */
-  classificationKey: string;
-  /** Translation key for the card description. */
+  /** Translation key for the service description. */
   descriptionKey: string;
   /** Icon shown in the tinted badge. */
   icon: LucideIcon;
-  /** Optional tone override for the icon badge. */
-  tone?: "blue" | "accent";
+  /**
+   * Optional visitor-facing status key (for example, pending hospital
+   * confirmation). Internal verification flags are never passed here.
+   */
+  statusKey?: string;
 };
 
 /**
- * Single information card for the Medical Services & Consultation section.
+ * Single service-category card for the Medical Services section.
  *
- * Clearly distinguishes the hospital's publicly identified focus from the
- * associated doctor's listed medical speciality. Neither is presented as an
- * independently verified department.
+ * Uses a clean white surface, teal icon badge and restrained desktop hover
+ * treatment consistent with the Deogiri Hospital design language. Cards do not
+ * contain invented procedures, equipment, facility claims or statistics.
  */
 export function FocusInformationCard({
   titleKey,
-  classificationKey,
   descriptionKey,
   icon: Icon,
-  tone = "blue",
+  statusKey,
 }: FocusInformationCardProps) {
   const { t } = useLanguage();
-  const isAccent = tone === "accent";
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-[24px] border border-line bg-white p-5 shadow-panel ring-1 ring-navy/[0.04] sm:p-6">
-      <div className="flex items-center gap-3 sm:gap-3.5">
-        <span
-          aria-hidden="true"
-          className={`flex size-10 shrink-0 items-center justify-center rounded-full ring-1 sm:size-11 ${
-            isAccent
-              ? "bg-blush text-accent ring-accent/10"
-              : "bg-tint text-primary ring-line-blue"
-          }`}
-        >
-          <Icon className="size-[19px] sm:size-[20px]" strokeWidth={1.8} />
-        </span>
-        <p className="text-[9.5px] font-bold uppercase leading-[1.4] tracking-[0.14em] text-primary sm:text-[10px]">
-          {t(classificationKey)}
-        </p>
-      </div>
+    <article className="group flex h-full flex-col rounded-[24px] border border-line bg-white p-5 shadow-[0_24px_56px_-34px_rgba(18,52,90,0.18)] ring-1 ring-navy/[0.03] transition-[border-color,box-shadow,transform] duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:border-accent/35 hover:shadow-panel sm:p-6">
+      <span
+        aria-hidden="true"
+        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-tint text-accent-strong ring-1 ring-accent/20 sm:size-12"
+      >
+        <Icon className="size-5 sm:size-[21px]" strokeWidth={1.8} />
+      </span>
 
-      <h3 className="mt-4 font-display text-[1.4rem] font-semibold leading-[1.1] tracking-[-0.02em] text-navy sm:text-[1.55rem]">
+      <h3 className="mt-5 font-display text-[1.35rem] font-semibold leading-[1.12] tracking-[-0.015em] text-navy sm:text-[1.45rem]">
         {t(titleKey)}
       </h3>
 
-      <p className="mt-3 text-[14.5px] leading-[1.72] text-ink sm:text-[15px]">
+      <p className="mt-3 flex-1 text-[14.5px] leading-[1.72] text-ink sm:text-[15px]">
         {t(descriptionKey)}
       </p>
+
+      {statusKey ? (
+        <p className="mt-5 flex items-start gap-2 border-t border-line/85 pt-4 text-[9.5px] font-bold uppercase leading-[1.45] tracking-[0.11em] text-accent-strong sm:text-[10px]">
+          <span
+            aria-hidden="true"
+            className="mt-[0.42em] size-1.5 shrink-0 rounded-full bg-accent"
+          />
+          {t(statusKey)}
+        </p>
+      ) : null}
     </article>
   );
 }

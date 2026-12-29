@@ -1,27 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import {
-  assets,
-  doctor,
-  doctorRegistrationVisibility,
-} from "@/lib/site";
+import { Info } from "lucide-react";
+import { assets, demoMode, doctor } from "@/lib/site";
 import { SectionHeader } from "@/components/shared/SectionHeader";
-import { DoctorQualificationCard } from "./DoctorQualificationCard";
-import { DoctorRegistrationPanel } from "./DoctorRegistrationPanel";
 import { HospitalAssociationCard } from "./HospitalAssociationCard";
 import { useLanguage } from "@/lib/language";
 
 /**
- * Doctor profile section (#doctor).
+ * Doctor Profile section (#doctor).
  *
- * Factual directory-style profile: name, listed speciality, brand-led
- * non-photographic panel, listed qualifications and the associated hospital.
- * The supplied doctor photograph is reserved for the homepage hero only and
- * is never rendered in this section. No promotional claims, no invented
- * credentials and no unfinished internal verification notes are rendered
- * publicly. Registration details render only when
- * `NEXT_PUBLIC_DOCTOR_REGISTRATION_PUBLISHED=true`.
+ * A text-focused profile for Dr. Chetan S. Pawar. The sole authorised doctor
+ * photograph is reserved for the homepage hero, so this section intentionally
+ * uses no doctor image, stock image or synthetic portrait. Only the neutral
+ * name, draft-profile introduction, hospital association and location are
+ * presented. Unverified qualifications, registration details, specialist
+ * titles and experience remain unpublished in the private project records.
  */
 export function DoctorProfileSection() {
   const { t } = useLanguage();
@@ -30,71 +24,61 @@ export function DoctorProfileSection() {
     <section
       id="doctor"
       aria-labelledby="doctor-heading"
-      className="relative py-12 sm:py-16 lg:py-20"
+      className="relative border-y border-line/70 bg-mist py-14 sm:py-18 lg:py-24"
     >
-      {/* Subtle, brand-coloured decorative glows — no new palette colours. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="absolute -top-28 -left-24 size-[40rem] rounded-full bg-[radial-gradient(circle,rgba(19,168,158,0.09)_0%,rgba(19,168,158,0)_55%)]" />
-        <div className="absolute -bottom-28 right-[-6%] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(19,168,158,0.06)_0%,rgba(19,168,158,0)_58%)]" />
-      </div>
-
-      <div className="site-container relative z-10">
+      <div className="site-container">
         <SectionHeader
           eyebrowKey="doctorEyebrow"
-          headingKey="doctorName"
+          headingKey="doctorHeading"
           headingId="doctor-heading"
-          className="mb-6 sm:mb-8 lg:mb-10"
+          className="mb-4 sm:mb-5"
         />
+        <p className="max-w-[40rem] text-[15.5px] leading-[1.72] text-ink sm:text-[16.5px]">
+          {t("doctorSupporting")}
+        </p>
 
-        <div className="grid grid-cols-1 gap-y-7 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:items-start lg:gap-x-10 xl:gap-x-12">
-          {/* Brand-led non-photographic panel (doctor photo is hero-only) */}
-          <div className="mx-auto w-full max-w-[320px] lg:mx-0">
-            <PortraitPlaceholder />
-          </div>
+        <div className="mt-8 lg:mt-10">
+          {/* Text-first navy identity banner — no doctor photograph */}
+          <DoctorIdentityBanner />
 
-          {/* Profile details */}
-          <div>
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-5">
-              <p className="text-[10px] font-bold uppercase leading-none tracking-[0.14em] text-muted sm:text-[10.5px]">
-                {t("doctorListedSpecialityLabel")}
-              </p>
-              <p className="text-[15px] font-bold tracking-[0.02em] text-primary sm:text-[16px]">
-                {doctor.listedSpeciality}
-              </p>
-            </div>
-
-            <p className="mt-4 text-[15.5px] leading-[1.75] text-ink sm:text-[16.5px]">
-              {t("doctorIntro1")}
-            </p>
-            <p className="mt-3 text-[14px] leading-relaxed text-muted sm:text-[14.5px]">
-              {t("doctorIntro2")}
-            </p>
-
-            {/* Educational qualifications */}
-            <div className="mt-6 sm:mt-7">
-              <h3 className="font-display text-[1.4rem] font-semibold leading-none tracking-[-0.01em] text-navy sm:text-[1.55rem]">
-                {t("doctorQualificationsHeading")}
+          <div className="mt-5 grid grid-cols-1 gap-5 lg:mt-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-stretch lg:gap-6 xl:gap-7">
+            {/* Neutral introduction and discreet demo-preview notice */}
+            <div className="flex h-full flex-col rounded-[28px] border border-line bg-white p-6 shadow-panel ring-1 ring-navy/[0.04] sm:p-8">
+              <h3 className="font-display text-[clamp(1.5rem,4.5vw,1.85rem)] font-semibold leading-[1.1] tracking-[-0.015em] text-navy">
+                {t("doctorOverviewHeading")}
               </h3>
-              <div className="mt-3 grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2">
-                {doctor.qualifications.map((qualification) => (
-                  <DoctorQualificationCard
-                    key={qualification.name}
-                    qualification={qualification}
-                  />
-                ))}
-              </div>
+
+              <p className="mt-3.5 text-[15.5px] leading-[1.75] text-ink sm:text-[16.5px]">
+                {t("doctorIntro1")}
+              </p>
+              <p className="mt-3 text-[14px] leading-[1.72] text-muted sm:text-[14.5px]">
+                {t("doctorIntro2")}
+              </p>
+
+              {demoMode ? (
+                <div className="mt-auto pt-6">
+                  <div
+                    role="note"
+                    className="flex items-start gap-2.5 rounded-[18px] border border-accent/20 bg-tint/55 px-4 py-3.5"
+                  >
+                    <Info
+                      aria-hidden="true"
+                      className="mt-0.5 size-4 shrink-0 text-accent-strong"
+                      strokeWidth={1.9}
+                    />
+                    <p className="text-[12.5px] leading-relaxed text-ink sm:text-[13px]">
+                      <span className="font-bold text-navy">
+                        {t("doctorDemoLabel")}:{" "}
+                      </span>
+                      {t("doctorDemoNotice")}
+                    </p>
+                  </div>
+                </div>
+              ) : null}
             </div>
 
-            {/* Associated hospital */}
-            <HospitalAssociationCard className="mt-4" />
-
-            {/* Registration details render only when verified & published. */}
-            {doctorRegistrationVisibility.published ? (
-              <DoctorRegistrationPanel className="mt-6" />
-            ) : null}
+            {/* Factual profile information */}
+            <HospitalAssociationCard className="h-full" />
           </div>
         </div>
       </div>
@@ -103,59 +87,45 @@ export function DoctorProfileSection() {
 }
 
 /**
- * Brand-consistent non-photographic card for the Doctor profile section.
- * The sole authorised doctor photograph is reserved for the homepage hero, so
- * this section never renders a doctor image. Built only from existing design
- * tokens and the supplied Deogiri emblem — no synthetic photo.
+ * Full-width navy typographic banner that gives the profile a strong visual
+ * identity without repeating the homepage doctor photograph.
  */
-function PortraitPlaceholder() {
+function DoctorIdentityBanner() {
   const { t } = useLanguage();
 
   return (
-    <div className="overflow-hidden rounded-[24px] border border-line bg-white p-2 shadow-portrait ring-1 ring-navy/[0.04]">
-      <div className="relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden rounded-[18px] bg-[linear-gradient(165deg,#0e2a48_0%,#12345a_40%,#12345a_100%)] px-5 pb-10 text-center">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/2 top-1/2 size-[118%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
-          <div className="absolute left-1/2 top-1/2 size-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
-          <svg
-            viewBox="0 0 340 80"
-            fill="none"
-            className="absolute inset-x-0 bottom-5 h-8 w-full opacity-35"
-          >
-            <path
-              d="M0 42h86l10-16 14 32 12-46 15 52 11-28 9 12h183"
-              stroke="#FFFFFF"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-        <div className="relative flex size-[92px] items-center justify-center rounded-full bg-white shadow-[0_24px_48px_-18px_rgba(0,0,0,0.55)] ring-[6px] ring-white/15">
+    <article className="relative overflow-hidden rounded-[28px] bg-navy p-6 text-white shadow-panel sm:p-8 lg:px-10 lg:py-9">
+      <div className="flex items-center justify-between gap-4">
+        <span className="flex size-[58px] shrink-0 items-center justify-center rounded-full bg-white p-2.5 shadow-[0_18px_36px_-18px_rgba(0,0,0,0.55)] ring-1 ring-white/20 sm:size-[64px]">
           <Image
             src={assets.hospitalEmblem.src}
             alt={assets.hospitalEmblem.alt}
             width={assets.hospitalEmblem.width}
             height={assets.hospitalEmblem.height}
-            sizes="64px"
-            className="h-[74%] w-auto select-none object-contain"
+            sizes="(min-width: 640px) 44px, 40px"
+            className="h-[72%] w-auto select-none object-contain"
           />
+        </span>
+
+        <span className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[9px] font-bold uppercase leading-[1.4] tracking-[0.14em] text-white/75 sm:text-[9.5px]">
+          {t("doctorProfileBadge")}
+        </span>
+      </div>
+
+      <div className="mt-8 sm:mt-10 lg:flex lg:items-end lg:justify-between lg:gap-8">
+        <div>
+          <span
+            aria-hidden="true"
+            className="block h-[2px] w-10 rounded-full bg-accent"
+          />
+          <p className="mt-4 font-display text-[clamp(2rem,6vw,2.8rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-white">
+            {doctor.name}
+          </p>
         </div>
-        <p className="relative mt-5 text-[10px] font-bold uppercase leading-none tracking-[0.18em] text-white/65">
-          {t("doctorListedSpecialityLabel")}
-        </p>
-        <p className="relative mt-2 font-display text-[24px] font-semibold leading-none tracking-[-0.015em] text-white">
-          {doctor.listedSpeciality}
+        <p className="mt-3 max-w-[22rem] text-[13.5px] leading-[1.65] text-white/70 sm:text-[14px] lg:mt-0 lg:pb-1.5 lg:text-right">
+          {t("doctorIdentitySubline")}
         </p>
       </div>
-      <div className="px-2.5 pb-1.5 pt-3.5">
-        <p className="font-display text-[16px] font-semibold leading-none tracking-[-0.01em] text-navy sm:text-[17px]">
-          {t("doctorName")}
-        </p>
-        <p className="mt-1.5 text-[9.5px] font-bold uppercase leading-[1.5] tracking-[0.12em] text-muted">
-          {t("doctorPhotoCaption")}
-        </p>
-      </div>
-    </div>
+    </article>
   );
 }

@@ -8,10 +8,17 @@ import { useEffect, useState } from "react";
  * viewport), or null if none is visible.
  *
  * @remarks
- * Uses a threshold of 0.3 (30% visible) and a rootMargin that accounts for a
- * sticky header ("-10% 0% -70% 0%"). The observer is cleaned up on unmount and
- * the hook is safe to use during server-side rendering.
+ * Observes a narrow band below the sticky header using the established
+ * rootMargin "-10% 0% -70% 0%". A zero threshold is used because these tall
+ * page sections can never reach a 30% intersection ratio inside that band.
+ * Whenever a section enters or leaves the band, each section's current
+ * geometry is compared against the same band and the most visible section is
+ * returned. The observer is cleaned up on unmount and the hook is safe to use
+ * during server-side rendering.
  */
+const ROOT_MARGIN_TOP_RATIO = 0.1;
+const ROOT_MARGIN_BOTTOM_RATIO = 0.7;
+
 function useActiveSection(sectionIds: string[]): string | null {
   const [activeSection, setActiveSection] = useState<string | null>(null);
 
@@ -24,39 +31,59 @@ function useActiveSection(sectionIds: string[]): string | null {
     const observerOptions: IntersectionObserverInit = {
       root: null,
       rootMargin: "-10% 0% -70% 0%",
-      threshold: 0.3,
+      threshold: 0,
+    };
+
+    const updateActiveSection = () => {
+      const viewportHeight = window.innerHeight;
+      const bandTop = viewportHeight * ROOT_MARGIN_TOP_RATIO;
+      const bandBottom =
+        viewportHeight * (1 - ROOT_MARGIN_BOTTOM_RATIO);
+
+      let activeId: string | null = null;
+      let highestRatio = 0;
+
+      for (const id of sectionIds) {
+        if (id === "top") continue;
+
+        const element = document.getElementById(id);
+        if (!element) continue;
+
+        const rect = element.getBoundingClientRect();
+        if (rect.height <= 0) continue;
+
+        const visibleHeight = Math.max(
+          0,
+          Math.min(rect.bottom, bandBottom) - Math.max(rect.top, bandTop),
+        );
+        const ratio = visibleHeight / rect.height;
+
+        if (ratio > highestRatio) {
+          highestRatio = ratio;
+          activeId = id;
+        }
+      }
+
+      setActiveSection(activeId);
     };
 
     const observer = new IntersectionObserver((entries) => {
-      // Filter to only the entries we care about and that are intersecting.
-      const visibleEntries = entries.filter(
-        (entry) => entry.isIntersecting && sectionIds.includes(entry.target.id)
-      );
-
-      if (visibleEntries.length === 0) {
-        setActiveSection(null);
-        return;
+      if (entries.some((entry) => sectionIds.includes(entry.target.id))) {
+        updateActiveSection();
       }
-
-      // Pick the entry with the highest intersection ratio (most visible).
-      const mostVisible = visibleEntries.reduce(
-        (best, current) =>
-          current.intersectionRatio > best.intersectionRatio
-            ? current
-            : best,
-        visibleEntries[0]
-      );
-
-      setActiveSection(mostVisible.target.id || null);
     }, observerOptions);
 
     // Observe each section element by its ID.
     sectionIds.forEach((id) => {
+      if (id === "top") return;
       const element = document.getElementById(id);
       if (element) {
         observer.observe(element);
       }
     });
+
+    // Resolve the initial state once observation has started.
+    updateActiveSection();
 
     // Clean up the observer on unmount or when dependencies change.
     return () => {

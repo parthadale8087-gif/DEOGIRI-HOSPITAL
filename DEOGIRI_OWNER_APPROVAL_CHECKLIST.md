@@ -117,6 +117,19 @@
 
 ---
 
+## 10. Prompt 3 confirmations — Doctor Profile and Medical Services
+
+| # | Item | Current information on file | Status / action needed |
+| --- | --- | --- | --- |
+| 49 | Listed work history start | Begins January 2016 (third-party directory) | Verify accuracy if ever published; keep unpublished for now |
+| 50 | Directory service categories | General healthcare; General surgery; Surgical care; Trauma care; General and laparoscopic surgery (all third-party directory categories) | Confirm each category is offered at Deogiri Hospital before changing status from `needsConfirmation` |
+| 51 | General Surgery / Surgical Care presentation | Combined into one provisional card to avoid a repetitive duplicate | Approve the combined wording or provide distinct confirmed scopes |
+| 52 | Trauma Care wording | Provisional directory category; no emergency department, ambulance or 24-hour availability claimed | Confirm actual trauma-care scope, hours and any emergency/ambulance wording before publication |
+| 53 | General & Laparoscopic Surgery wording | Provisional category; no procedures, equipment or laparoscopic capabilities claimed | Confirm whether the hospital offers laparoscopic surgery and which approved wording/procedures may be published |
+| 54 | Demo/preview notices | English and Marathi preview notices shown while site is in demo/noindex mode | Approve final visitor-facing wording before production launch |
+| 55 | Doctor Profile neutral text and association badge | Text-focused profile; hospital association marked "Awaiting direct confirmation" | Approve profile wording and confirm whether the association may be published without the pending marker |
+| 56 | Doctor Profile information area | Displays only name, hospital association and location | Confirm any additional approved public fields; keep all unverified credentials unpublished |
+
 ## Publication safeguards (internal only)
 
 The following remain **unpublished / inactive** until hospital confirmation:

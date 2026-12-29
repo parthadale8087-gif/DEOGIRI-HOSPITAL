@@ -17,8 +17,19 @@ type NavigationProps = {
 const desktopItemBase =
   "relative inline-flex items-center whitespace-nowrap py-2 font-sans text-[11px] font-bold uppercase leading-none tracking-[0.11em] transition-colors duration-200 after:absolute after:bottom-0 after:left-1/2 after:h-[2px] after:-translate-x-1/2 after:rounded-full after:bg-accent after:transition-[width] after:duration-300 after:content-[''] xl:text-[11.5px] xl:tracking-[0.115em]";
 
+/**
+ * Maps the observer's section ID ("about", "doctor", …) to a nav item's href.
+ * Home ("#top") stays highlighted while the hero area above the first observed
+ * content section is in view (activeSection is null there).
+ */
+function isCurrentItem(item: NavItem, activeSection: string | null): boolean {
+  if (!item.href) return false;
+  if (item.href === "#top") return activeSection === null || activeSection === "top";
+  return activeSection === item.href.replace(/^#/, "");
+}
+
 function desktopItemClasses(item: NavItem, activeSection: string | null): string {
-  const isCurrent = activeSection === item.href;
+  const isCurrent = isCurrentItem(item, activeSection);
 
   if (!item.href) {
     // Section reserved for a future stage: visible for the layout, but not a broken link.
@@ -34,7 +45,7 @@ const mobileItemBase =
   "flex w-full items-center justify-between gap-3 py-[17px] text-left font-sans text-[15px] font-semibold uppercase leading-none tracking-[0.13em] transition-colors duration-200";
 
 function mobileItemClasses(item: NavItem, activeSection: string | null): string {
-  const isCurrent = activeSection === item.href;
+  const isCurrent = isCurrentItem(item, activeSection);
 
   if (!item.href) return `${mobileItemBase} cursor-default text-navy/60`;
 
@@ -46,9 +57,10 @@ function mobileItemClasses(item: NavItem, activeSection: string | null): string 
 /**
  * Primary navigation shared by the desktop header and the mobile drawer.
  *
- * Only fully implemented and factually safe sections are linked in
- * `primaryNavigation` (Home and About Hospital). Items without an `href` would
- * render as disabled placeholders instead of dead links.
+ * Only implemented and factually safe sections are linked in
+ * `primaryNavigation` (Home, About Hospital, Doctor and Medical Services).
+ * Items without an `href` render as disabled placeholders instead of dead
+ * links.
  */
 export function Navigation({
   variant = "desktop",
@@ -84,7 +96,7 @@ export function Navigation({
             {item.href ? (
               <a
                 href={item.href}
-                aria-current={activeSection === item.href ? "page" : undefined}
+                aria-current={isCurrentItem(item, activeSection) ? "page" : undefined}
                 onClick={onNavigate}
                 className={
                   isMobile
@@ -93,7 +105,7 @@ export function Navigation({
                 }
               >
                 <span>{t(`nav${item.label.replace(/\s+/g, '')}`)}</span>
-                {isMobile && activeSection === item.href ? (
+                {isMobile && isCurrentItem(item, activeSection) ? (
                   <span
                     aria-hidden="true"
                     className="size-1.5 rounded-full bg-accent"

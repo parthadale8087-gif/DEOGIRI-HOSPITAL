@@ -1,14 +1,24 @@
 "use client";
 
-import Image from "next/image";
-import { MapPin, Phone } from "lucide-react";
-import { assets, doctor } from "@/lib/site";
+import { Hospital, MapPin, UserRound, type LucideIcon } from "lucide-react";
+import { doctor, doctorProfileStatus, hospital } from "@/lib/site";
 import { useLanguage } from "@/lib/language";
 
+type InfoRow = {
+  id: string;
+  labelKey: string;
+  value: string;
+  Icon: LucideIcon;
+  pending?: boolean;
+};
+
 /**
- * Hospital-association panel for the Doctor profile. Lists the associated
- * hospital, its general location and the public hospital telephone number.
- * No internal notes or disclaimers are rendered publicly.
+ * Factual profile-information card for the Doctor Profile section.
+ *
+ * Displays only the doctor's authorised public name, directory-listed hospital
+ * association (clearly marked as awaiting direct confirmation) and locality.
+ * No unverified qualification, registration, specialist title, experience,
+ * phone number or additional employment history is rendered.
  */
 export function HospitalAssociationCard({
   className,
@@ -16,68 +26,73 @@ export function HospitalAssociationCard({
   className?: string;
 }) {
   const { t } = useLanguage();
-  const { associatedHospital, hospitalContact } = doctor;
+  const associationPending = doctorProfileStatus.association !== "approved";
+
+  const rows: readonly InfoRow[] = [
+    {
+      id: "name",
+      labelKey: "doctorInfoNameLabel",
+      value: doctor.name,
+      Icon: UserRound,
+    },
+    {
+      id: "association",
+      labelKey: "doctorAssociationLabel",
+      value: hospital.fullName,
+      Icon: Hospital,
+      pending: associationPending,
+    },
+    {
+      id: "location",
+      labelKey: "doctorLocationLabel",
+      value: t("doctorLocationValue"),
+      Icon: MapPin,
+    },
+  ];
 
   return (
     <div
-      className={`rounded-[24px] border border-line bg-white p-6 shadow-panel ring-1 ring-navy/[0.04] sm:p-7 ${className ?? ""}`}
+      className={`flex flex-col rounded-[28px] border border-line bg-white p-6 shadow-panel ring-1 ring-navy/[0.04] sm:p-8 ${className ?? ""}`}
     >
-      <div className="flex items-center gap-3.5">
-        <span
-          aria-hidden="true"
-          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-tint ring-1 ring-line-blue"
-        >
-          <Image
-            src={assets.hospitalEmblem.src}
-            alt={assets.hospitalEmblem.alt}
-            width={assets.hospitalEmblem.width}
-            height={assets.hospitalEmblem.height}
-            sizes="44px"
-            className="h-[70%] w-auto select-none object-contain"
-          />
-        </span>
-        <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase leading-none tracking-[0.14em] text-primary sm:text-[10.5px]">
-            {t("doctorAssociationHeading")}
-          </p>
-          <p className="mt-1.5 font-display text-[18px] font-semibold leading-[1.15] tracking-[-0.01em] text-navy sm:text-[19px]">
-            {associatedHospital.name}
-          </p>
-        </div>
-      </div>
+      <h3 className="font-display text-[clamp(1.5rem,4.5vw,1.85rem)] font-semibold leading-[1.1] tracking-[-0.015em] text-navy">
+        {t("doctorInfoHeading")}
+      </h3>
 
-      <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-line pt-5 sm:grid-cols-2 sm:gap-6">
-        <div>
-          <dt className="text-[10px] font-bold uppercase leading-none tracking-[0.12em] text-muted sm:text-[10.5px]">
-            {t("stripLocation")}
-          </dt>
-          <dd className="mt-2 flex items-start gap-2 text-[13.5px] leading-relaxed text-ink sm:text-[14px]">
-            <MapPin
-              aria-hidden="true"
-              className="mt-0.5 size-4 shrink-0 text-primary"
-              strokeWidth={1.9}
-            />
-            <span>{associatedHospital.location}</span>
-          </dd>
-        </div>
-        <div>
-          <dt className="text-[10px] font-bold uppercase leading-none tracking-[0.12em] text-muted sm:text-[10.5px]">
-            {t("publicHospitalContact")}
-          </dt>
-          <dd className="mt-2">
-            <a
-              href={hospitalContact.href}
-              className="inline-flex items-center gap-2 text-[14px] font-bold leading-none text-navy underline-offset-4 transition-colors duration-200 hover:text-primary hover:underline sm:text-[15px]"
+      <dl className="mt-4 flex-1 divide-y divide-line/80 border-t border-line sm:mt-5">
+        {rows.map((row) => {
+          const Icon = row.Icon;
+
+          return (
+            <div
+              key={row.id}
+              className="flex items-start gap-3 py-4 first:pt-4 last:pb-0 sm:gap-3.5"
             >
-              <Phone
+              <span
                 aria-hidden="true"
-                className="size-4 shrink-0 text-accent"
-                strokeWidth={2}
-              />
-              {hospitalContact.display}
-            </a>
-          </dd>
-        </div>
+                className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-mist text-accent-strong ring-1 ring-accent/15"
+              >
+                <Icon className="size-4" strokeWidth={1.8} />
+              </span>
+              <div className="min-w-0">
+                <dt className="text-[9.5px] font-bold uppercase leading-none tracking-[0.13em] text-muted sm:text-[10px]">
+                  {t(row.labelKey)}
+                </dt>
+                <dd className="mt-1.5 text-[14px] leading-relaxed text-ink sm:text-[14.5px]">
+                  <span className="block">{row.value}</span>
+                  {row.pending ? (
+                    <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-tint/70 px-2.5 py-1 text-[8.5px] font-bold uppercase leading-none tracking-[0.1em] text-accent-strong sm:text-[9px]">
+                      <span
+                        aria-hidden="true"
+                        className="size-1.5 shrink-0 rounded-full bg-accent"
+                      />
+                      {t("doctorAssociationPending")}
+                    </span>
+                  ) : null}
+                </dd>
+              </div>
+            </div>
+          );
+        })}
       </dl>
     </div>
   );

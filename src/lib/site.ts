@@ -236,12 +236,32 @@ export function whatsappUrlOrNull(language: Language = "en"): string {
 export const whatsappNumber: string = hospital.whatsappNumber;
 
 /**
- * Doctor qualification type retained for the hidden Doctor profile components.
- * No unverified qualification is published on the active Deogiri homepage.
+ * Publication and verification states used by the Doctor Profile and Medical
+ * Services sections. Unconfirmed information remains in the private project
+ * brief and owner approval checklist until directly approved.
+ */
+export type VerificationStatus = "needsConfirmation" | "approved";
+export type PublicationStatus = "pending" | "published";
+
+/**
+ * Doctor qualification type retained for the hidden legacy profile cards.
+ * No unverified qualification is published on the active Deogiri website.
  */
 export type DoctorQualification = { name: string };
 
 export const doctorQualifications: readonly DoctorQualification[] = [];
+
+/**
+ * Doctor-profile status.
+ *
+ * The profile is a draft preview. The directory-listed hospital association is
+ * clearly marked as awaiting direct confirmation, and no qualification,
+ * registration, designation or experience claim is published.
+ */
+export const doctorProfileStatus = {
+  profile: "draftPreview" as const,
+  association: "needsConfirmation" as VerificationStatus,
+} as const;
 
 export const doctor = {
   name: "Dr. Chetan S. Pawar",
@@ -306,6 +326,91 @@ export const portraitApproval = {
   confirmed: process.env.NEXT_PUBLIC_PORTRAIT_APPROVED !== "false",
 } as const;
 
+/**
+ * Proposed medical service categories from public directory listings.
+ *
+ * Every category requires confirmation from Deogiri Hospital before it may be
+ * presented as an available service. In demo/noindex mode the categories are
+ * shown as clearly labelled provisionally proposed cards; in approved
+ * production mode only records with both `verificationStatus: "approved"` and
+ * `publicationStatus: "published"` are displayed.
+ *
+ * Source directory categories covered:
+ * - General healthcare
+ * - General surgery
+ * - Surgical care (presented together with General Surgery to avoid a
+ *   repetitive duplicate card)
+ * - Trauma care
+ * - General and laparoscopic surgery
+ *
+ * No procedures, equipment, emergency availability, 24/7 service or facility
+ * claims are included in these records.
+ */
+export type MedicalServiceIcon =
+  | "generalHealthcare"
+  | "generalSurgery"
+  | "traumaCare"
+  | "laparoscopicSurgery";
+
+export type MedicalService = {
+  id: string;
+  titleKey: string;
+  descriptionKey: string;
+  icon: MedicalServiceIcon;
+  /** Directory category or categories represented by this card. */
+  listedCategories: readonly string[];
+  verificationStatus: VerificationStatus;
+  publicationStatus: PublicationStatus;
+};
+
+export const medicalServices: readonly MedicalService[] = [
+  {
+    id: "general-healthcare",
+    titleKey: "serviceGeneralHealthcareTitle",
+    descriptionKey: "serviceGeneralHealthcareDescription",
+    icon: "generalHealthcare",
+    listedCategories: ["General healthcare"],
+    verificationStatus: "needsConfirmation",
+    publicationStatus: "pending",
+  },
+  {
+    id: "general-surgery",
+    titleKey: "serviceGeneralSurgeryTitle",
+    descriptionKey: "serviceGeneralSurgeryDescription",
+    icon: "generalSurgery",
+    listedCategories: ["General surgery", "Surgical care"],
+    verificationStatus: "needsConfirmation",
+    publicationStatus: "pending",
+  },
+  {
+    id: "trauma-care",
+    titleKey: "serviceTraumaCareTitle",
+    descriptionKey: "serviceTraumaCareDescription",
+    icon: "traumaCare",
+    listedCategories: ["Trauma care"],
+    verificationStatus: "needsConfirmation",
+    publicationStatus: "pending",
+  },
+  {
+    id: "laparoscopic-surgery",
+    titleKey: "serviceLaparoscopicSurgeryTitle",
+    descriptionKey: "serviceLaparoscopicSurgeryDescription",
+    icon: "laparoscopicSurgery",
+    listedCategories: ["General and laparoscopic surgery"],
+    verificationStatus: "needsConfirmation",
+    publicationStatus: "pending",
+  },
+] as const;
+
+/** Returns only services explicitly approved and published for production. */
+export function getPublishedMedicalServices(): readonly MedicalService[] {
+  return medicalServices.filter(
+    (service) =>
+      service.verificationStatus === "approved" &&
+      service.publicationStatus === "published",
+  );
+}
+
 export const seo = {
   title: "Deogiri Hospital, General & Surgical Trauma | Georai, Beed",
   description:
@@ -338,12 +443,14 @@ export type NavItem = {
 /**
  * Primary navigation in page order.
  *
- * Only sections that are fully implemented and factually safe are linked on
- * the active Prompt 2 page: Home and About Hospital. Unfinished legacy sections
- * remain in the repository as reusable components but are not rendered and are
- * not linked in the navigation.
+ * Links only to sections that are implemented and factually safe on the active
+ * page: Home, About Hospital, Doctor and Medical Services. Unfinished legacy
+ * sections remain in the repository as reusable components but are not
+ * rendered and are not linked in the navigation.
  */
 export const primaryNavigation: readonly NavItem[] = [
   { label: "Home", href: "#top", current: true },
   { label: "About Hospital", href: "#about" },
+  { label: "Doctor", href: "#doctor" },
+  { label: "Medical Services", href: "#services" },
 ];
