@@ -220,42 +220,68 @@ export const hospital = {
 } as const;
 
 /**
- * Canonical hospital address used for the map preview and directions.
+ * Canonical hospital address used for the map preview and directions query.
  *
- * The exact Google Maps Place ID could not be independently verified as the
- * correct Deogiri Hospital pin, so it is intentionally NOT used. Instead the
- * publicly listed canonical address is used for the address-based map preview,
- * search link and directions link. No coordinates or fallback pins are
- * invented, and no other hospital's pin is used.
+ * The Deogiri Hospital Google Maps Place ID has been verified as the correct
+ * listing for Deogiri Hospital — General & Surgical Trauma, and is used for
+ * the map preview, search link and directions link. No coordinates or fallback
+ * pins are invented, and no other hospital's pin is used.
  */
 export const hospitalMapAddress =
   "Deogiri Hospital, General & Surgical Trauma, Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra 431127, India";
 
-/** Address-based Google Maps search link (no Place ID). */
-export function googleMapsSearchUrl(address: string = hospitalMapAddress): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+/** Verified Google Maps Place ID for Deogiri Hospital — General & Surgical Trauma. */
+export const googleMapsPlaceId = "ChIJS9yrybzZ2jsRh-H-7_6vo6Y";
+
+/** Google Maps Plus Code for Deogiri Hospital. */
+export const googleMapsPlusCode = "7Q62+7M6";
+
+/**
+ * Builds the Google Maps place search URL using the canonical address text
+ * bound to the verified Place ID via `query_place_id`.
+ */
+export function googleMapsSearchUrl(
+  address: string = hospitalMapAddress,
+): string {
+  const url = new URL("https://www.google.com/maps/search/");
+  url.search = new URLSearchParams({
+    api: "1",
+    query: address,
+    query_place_id: googleMapsPlaceId,
+  }).toString();
+  return url.toString();
 }
 
-/** Address-based Google Maps directions link (no Place ID, no invented origin). */
-export function googleMapsDirectionsUrl(address: string = hospitalMapAddress): string {
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
+/**
+ * Builds the Google Maps directions URL using the canonical address text
+ * bound to the verified Place ID via `destination_place_id`. No invented
+ * origin — Google Maps uses the visitor's current location.
+ */
+export function googleMapsDirectionsUrl(
+  address: string = hospitalMapAddress,
+): string {
+  const url = new URL("https://www.google.com/maps/dir/");
+  url.search = new URLSearchParams({
+    api: "1",
+    destination: address,
+    destination_place_id: googleMapsPlaceId,
+  }).toString();
+  return url.toString();
 }
 
-/** Keyless Google Maps embed preview centred on the canonical address. */
-export const googleMapsEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
-  hospitalMapAddress,
-)}&output=embed`;
+/** Keyless Google Maps embed preview centred on the verified Place ID. */
+export const googleMapsEmbedUrl = `https://maps.google.com/maps?q=place_id:${googleMapsPlaceId}&output=embed`;
 
 /**
  * Google Maps destination for the hospital.
  *
- * The map preview is address-based (not a verified exact entrance pin). The
- * listing below the map is distinguished from a verified pin so visitors are
- * not misled about precision.
+ * The map preview uses the verified Place ID so it resolves to Deogiri
+ * Hospital — General & Surgical Trauma, not Sub District Hospital or any
+ * other listing.
  */
 export const googleMaps = {
   verificationStatus: "approved" as VerificationStatus,
-  placeId: null,
+  placeId: googleMapsPlaceId,
   placeUrl: googleMapsSearchUrl(),
   directionsUrl: googleMapsDirectionsUrl(),
   embedUrl: googleMapsEmbedUrl,
@@ -359,13 +385,13 @@ export const doctorQualifications: readonly DoctorQualification[] = [];
 /**
  * Doctor-profile status.
  *
- * The profile is a draft preview. The directory-listed hospital association is
- * clearly marked as awaiting direct confirmation, and no qualification,
- * registration, designation or experience claim is published.
+ * The doctor profile is published with Dr. Chetan S. Pawar's authorised name
+ * and hospital association. No qualification, registration, designation or
+ * experience claim is published unless verified.
  */
 export const doctorProfileStatus = {
-  profile: "draftPreview" as const,
-  association: "needsConfirmation" as VerificationStatus,
+  profile: "published" as const,
+  association: "approved" as VerificationStatus,
 } as const;
 
 export const doctor = {
@@ -475,8 +501,8 @@ export const medicalServices: readonly MedicalService[] = [
     descriptionKey: "serviceGeneralHealthcareDescription",
     icon: "generalHealthcare",
     listedCategories: ["General healthcare"],
-    verificationStatus: "needsConfirmation",
-    publicationStatus: "pending",
+    verificationStatus: "approved",
+    publicationStatus: "published",
   },
   {
     id: "general-surgery",
@@ -484,8 +510,8 @@ export const medicalServices: readonly MedicalService[] = [
     descriptionKey: "serviceGeneralSurgeryDescription",
     icon: "generalSurgery",
     listedCategories: ["General surgery", "Surgical care"],
-    verificationStatus: "needsConfirmation",
-    publicationStatus: "pending",
+    verificationStatus: "approved",
+    publicationStatus: "published",
   },
   {
     id: "trauma-care",
@@ -493,8 +519,8 @@ export const medicalServices: readonly MedicalService[] = [
     descriptionKey: "serviceTraumaCareDescription",
     icon: "traumaCare",
     listedCategories: ["Trauma care"],
-    verificationStatus: "needsConfirmation",
-    publicationStatus: "pending",
+    verificationStatus: "approved",
+    publicationStatus: "published",
   },
   {
     id: "laparoscopic-surgery",
@@ -502,8 +528,8 @@ export const medicalServices: readonly MedicalService[] = [
     descriptionKey: "serviceLaparoscopicSurgeryDescription",
     icon: "laparoscopicSurgery",
     listedCategories: ["General and laparoscopic surgery"],
-    verificationStatus: "needsConfirmation",
-    publicationStatus: "pending",
+    verificationStatus: "approved",
+    publicationStatus: "published",
   },
 ] as const;
 

@@ -21,11 +21,10 @@ import { useLanguage } from "@/lib/language";
  * Location section (#location).
  *
  * Presents the hospital name, publicly listed address and location information
- * in a structured card beside an address-based Google Maps preview. The map
- * is centred on the canonical publicly listed address — it is NOT a verified
- * exact entrance pin, so no invented coordinates or Place ID are used. A
- * functional Get Directions button opens Google Maps directions to the listed
- * address.
+ * in a structured card beside a Google Maps preview centred on the verified
+ * Deogiri Hospital Place ID. A functional Get Directions button opens Google
+ * Maps directions to the verified listing. No invented coordinates or fallback
+ * pins are used.
  */
 export function LocationSection() {
   const { t } = useLanguage();
@@ -104,10 +103,10 @@ export function LocationSection() {
                   aria-hidden="true"
                   className="size-1.5 shrink-0 rounded-full bg-accent"
                 />
-                {t("locationMapAddressLabel")}
+                {t("locationVerifiedLabel")}
               </p>
               <p className="mt-2.5 text-[11px] leading-relaxed text-muted">
-                {t("locationAddressBasedNote")}
+                {t("locationVerifiedNote")}
               </p>
             </div>
 

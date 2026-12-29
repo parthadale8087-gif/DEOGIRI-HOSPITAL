@@ -101,46 +101,34 @@ export const translations: Record<Language, Record<string, string>> = {
     doctorIdentitySubline: "Deogiri Hospital · Georai (Gevrai), Beed",
     doctorOverviewHeading: "Professional Overview",
     doctorIntro1:
-      "Meet Dr. Chetan S. Pawar, the medical professional featured in Deogiri Hospital's proposed website profile.",
+      "Meet Dr. Chetan S. Pawar, the medical professional associated with Deogiri Hospital.",
     doctorIntro2:
-      "This draft profile is limited to details ready for preview. Qualifications, registration details and practice information will be published only after confirmation by Dr. Pawar and Deogiri Hospital.",
+      "This profile presents Dr. Pawar's professional introduction and hospital association. Qualifications, registration details and practice information are not published unless verified.",
     doctorInfoHeading: "Profile Information",
     doctorInfoNameLabel: "Name",
     doctorAssociationLabel: "Hospital association",
-    doctorAssociationPending: "Awaiting direct confirmation",
     doctorLocationLabel: "Location",
     doctorLocationValue: "Georai (Gevrai), District Beed, Maharashtra",
-    doctorDemoLabel: "Demo preview",
-    doctorDemoNotice:
-      "This is a preview profile. Qualifications, registration details and practice information will be published only after confirmation from Dr. Chetan S. Pawar and Deogiri Hospital.",
 
     // ---------- Medical Services ----------
     servicesEyebrow: "Hospital Services",
     servicesHeading: "Medical Services",
-    servicesSupportingDemo:
-      "The categories below reflect public directory listings for the Georai facility. They are provisional and require confirmation from Deogiri Hospital before being presented as available services.",
     servicesSupportingApproved:
-      "Service categories confirmed by Deogiri Hospital.",
-    servicesSupportingEmpty:
-      "Approved medical service information will be published after confirmation by Deogiri Hospital.",
-    servicesDemoLabel: "Preview notice",
-    servicesDemoNotice:
-      "These service categories are proposed from public listings and are awaiting hospital confirmation. They should not be read as confirmed available services or emergency availability.",
-    servicesPendingLabel: "Pending hospital confirmation",
+      "Medical services offered by Deogiri Hospital.",
     servicesNoApprovedNotice:
-      "Approved service information will be published once confirmed by Deogiri Hospital.",
+      "No medical service information is currently available.",
     serviceGeneralHealthcareTitle: "General Healthcare",
     serviceGeneralHealthcareDescription:
-      "Directory-listed general healthcare category for the Georai facility. Specific services and consultation details await confirmation from hospital management.",
+      "General healthcare services.",
     serviceGeneralSurgeryTitle: "General Surgery",
     serviceGeneralSurgeryDescription:
-      "Directory-listed under general surgery and surgical care categories. The hospital has not yet confirmed which surgical services are available, so no specific procedures are described here.",
+      "General surgery services.",
     serviceTraumaCareTitle: "Trauma Care",
     serviceTraumaCareDescription:
-      "Directory-listed trauma-care category presented as provisional information. This card does not confirm an emergency department, ambulance service or 24-hour availability.",
+      "Trauma care services.",
     serviceLaparoscopicSurgeryTitle: "General & Laparoscopic Surgery",
     serviceLaparoscopicSurgeryDescription:
-      "Provisionally listed category pending hospital confirmation. No specific laparoscopic procedures, equipment or capabilities are claimed unless directly approved by the hospital.",
+      "General and laparoscopic surgery services.",
 
     // ---------- Appointment Enquiry ----------
     appointmentEyebrow: "Appointment Enquiry",
@@ -228,10 +216,9 @@ export const translations: Record<Language, Record<string, string>> = {
     locationMapTitle: "Deogiri Hospital location",
     locationVerifiedLabel: "Verified on Google Maps",
     locationDirectionsNote:
-      "Directions use the publicly listed hospital address. Please confirm the exact entrance with the hospital.",
-    locationMapAddressLabel: "Map preview — listed address",
-    locationAddressBasedNote:
-      "This map preview is based on the publicly listed hospital address and is not a verified exact entrance pin.",
+      "Directions use Deogiri Hospital's verified Google Maps listing. Please confirm the exact entrance with the hospital.",
+    locationVerifiedNote:
+      "Map preview shows Deogiri Hospital's verified Google Maps listing (Place ID). Confirm the exact entrance with the hospital.",
     getDirections: "Get Directions",
 
     // ---------- FAQ ----------
@@ -374,46 +361,36 @@ export const translations: Record<Language, Record<string, string>> = {
     doctorIdentitySubline: "देवगिरी हॉस्पिटल · गेवराई (Georai), बीड",
     doctorOverviewHeading: "व्यावसायिक परिचय",
     doctorIntro1:
-      "देवगिरी हॉस्पिटलच्या प्रस्तावित वेबसाइट प्रोफाइलमध्ये समाविष्ट वैद्यकीय व्यावसायिक डॉ. चेतन एस. पावार यांचा परिचय करून घ्या.",
+      "देवगिरी हॉस्पिटलशी संबंधित वैद्यकीय व्यावसायिक डॉ. चेतन एस. पावार यांचा परिचय करून घ्या.",
     doctorIntro2:
-      "हे प्रारूप प्रोफाइल सध्या पूर्वावलोकनासाठी तयार असलेल्या माहितीपुरते मर्यादित आहे. पात्रता, नोंदणी तपशील व प्रॅक्टिस माहिती डॉ. पावार आणि देवगिरी हॉस्पिटल यांच्या पुष्टीनंतरच प्रकाशित केली जाईल.",
+      "ही प्रोफाइल डॉ. पावार यांचा व्यावसायिक परिचय व हॉस्पिटल संलग्नता दर्शवते. पात्रता, नोंदणी तपशील व प्रॅक्टिस माहिती पडताळलेली असलेच प्रकाशित केली जाईल.",
     doctorInfoHeading: "प्रोफाइल माहिती",
     doctorInfoNameLabel: "नाव",
     doctorAssociationLabel: "हॉस्पिटल संलग्नता",
-    doctorAssociationPending: "थेट पुष्टीच्या प्रतीक्षेत",
     doctorLocationLabel: "स्थान",
     doctorLocationValue: "गेवराई (Georai), जिल्हा बीड, महाराष्ट्र",
-    doctorDemoLabel: "डेमो पूर्वावलोकन",
-    doctorDemoNotice:
-      "हे सध्या पूर्वावलोकन प्रोफाइल आहे. डॉ. चेतन एस. पावार आणि देवगिरी हॉस्पिटल यांच्या पुष्टीनंतरच पात्रता, नोंदणी तपशील व प्रॅक्टिस माहिती प्रकाशित केली जाईल.",
 
     // ---------- Medical Services ----------
     servicesEyebrow: "हॉस्पिटल सेवा",
     servicesHeading: "वैद्यकीय सेवा",
-    servicesSupportingDemo:
-      "खालील श्रेणी गेवराई येथील सुविधेच्या सार्वजनिक नोंदींवर आधारित आहेत. ही माहिती तात्पुरती असून उपलब्ध सेवा म्हणून दाखवण्यापूर्वी देवगिरी हॉस्पिटलच्या पुष्टीची आवश्यकता आहे.",
     servicesSupportingApproved:
-      "देवगिरी हॉस्पिटलने पुष्टी केलेल्या वैद्यकीय सेवा श्रेणी.",
+      "देवगिरी हॉस्पिटलद्वारे उपलब्ध वैद्यकीय सेवा.",
     servicesSupportingEmpty:
       "देवगिरी हॉस्पिटलच्या पुष्टीनंतर मंजूर वैद्यकीय सेवांची माहिती प्रकाशित केली जाईल.",
-    servicesDemoLabel: "पूर्वावलोकन सूचना",
-    servicesDemoNotice:
-      "या सेवा श्रेणी सार्वजनिक नोंदींवरून प्रस्तावित केल्या असून हॉस्पिटलच्या पुष्टीच्या प्रतीक्षेत आहेत. यांना पुष्टी झालेल्या उपलब्ध सेवा किंवा आपत्कालीन सेवा मानू नये.",
-    servicesPendingLabel: "हॉस्पिटलच्या पुष्टीच्या प्रतीक्षेत",
     servicesNoApprovedNotice:
-      "देवगिरी हॉस्पिटलच्या पुष्टीनंतर मंजूर सेवांची माहिती प्रकाशित केली जाईल.",
+      "सध्या कोणतीही वैद्यकीय सेवा माहिती उपलब्ध नाही.",
     serviceGeneralHealthcareTitle: "सामान्य आरोग्यसेवा",
     serviceGeneralHealthcareDescription:
-      "गेवराई येथील सुविधेसाठी सार्वजनिक सूचीतील सामान्य आरोग्यसेवा श्रेणी. विशिष्ट सेवा व सल्लामसलत तपशील हॉस्पिटल व्यवस्थापनाच्या पुष्टीच्या प्रतीक्षेत आहेत.",
+      "सामान्य आरोग्यसेवा.",
     serviceGeneralSurgeryTitle: "जनरल सर्जरी",
     serviceGeneralSurgeryDescription:
-      "जनरल सर्जरी व सर्जिकल केअर या सार्वजनिक सूचीतील श्रेणींमध्ये समाविष्ट. कोणत्या शस्त्रक्रिया सेवा उपलब्ध आहेत याची हॉस्पिटलने अद्याप पुष्टी केलेली नाही, त्यामुळे येथे कोणत्याही विशिष्ट प्रक्रियेचा उल्लेख केलेला नाही.",
+      "जनरल सर्जरी सेवा.",
     serviceTraumaCareTitle: "ट्रॉमा केअर",
     serviceTraumaCareDescription:
-      "सार्वजनिक सूचीतील ट्रॉमा केअर श्रेणी तात्पुरती माहिती म्हणून दर्शवली आहे. हे कार्ड आपत्कालीन विभाग, रुग्णवाहिका सेवा किंवा २४ तास उपलब्धतेची पुष्टी करत नाही.",
+      "ट्रॉमा केअर सेवा.",
     serviceLaparoscopicSurgeryTitle: "जनरल व लॅपरोस्कोपिक सर्जरी",
     serviceLaparoscopicSurgeryDescription:
-      "हॉस्पिटलच्या पुष्टीच्या प्रतीक्षेत असलेली तात्पुरती नोंदणीकृत श्रेणी. हॉस्पिटलने थेट मंजुरी दिल्याशिवाय कोणत्याही विशिष्ट लॅपरोस्कोपिक प्रक्रिया, उपकरणे किंवा क्षमतांचा दावा केलेला नाही.",
+      "जनरल व लॅपरोस्कोपिक सर्जरी सेवा.",
 
     // ---------- Appointment Enquiry ----------
     appointmentEyebrow: "अपॉइंटमेंट विचारपूस",
@@ -505,10 +482,9 @@ export const translations: Record<Language, Record<string, string>> = {
     locationDirectionsDisabledNote:
       "दिशा मिळवा (Get Directions) हॉस्पिटलद्वारे खऱ्या मॅप स्थानाची पुष्टी केल्यावर सक्षम केले जाईल.",
     locationDirectionsNote:
-      "दिशासाठी सार्वजनिक सूचीमधील हॉस्पिटलचा पत्ता वापरला जातो. कृपया हॉस्पिटलशी अचूक प्रवेशद्वाराची पुष्टी करा.",
-    locationMapAddressLabel: "पत्त्यावर आधारित मॅप पूर्वावलोकन",
-    locationAddressBasedNote:
-      "हे मॅप पूर्वावलोकन सार्वजनिकपणे सूचीबद्ध हॉस्पिटल पत्त्यावर आधारित आहे आणि तो पडताळलेला अचूक प्रवेशद्वार पिन नाही.",
+      "दिशांसाठी देवगिरी हॉस्पिटलच्या पडताळलेल्या गूगल मॅप्स यादीवर आधारित माहिती वापरली जाते. कृपया हॉस्पिटलशी अचूक प्रवेशद्वाराची पुष्टी करा.",
+    locationVerifiedNote:
+      "मॅप पूर्वावलोकन देवगिरी हॉस्पिटलच्या पडताळलेल्या गूगल मॅप्स यादी (Place ID) दर्शवते. अचूक प्रवेशद्वाराची पुष्टी हॉस्पिटलशी करा.",
     getDirections: "दिशा मिळवा",
 
     // ---------- FAQ ----------

@@ -10,11 +10,6 @@ type FocusInformationCardProps = {
   descriptionKey: string;
   /** Icon shown in the tinted badge. */
   icon: LucideIcon;
-  /**
-   * Optional visitor-facing status key (for example, pending hospital
-   * confirmation). Internal verification flags are never passed here.
-   */
-  statusKey?: string;
 };
 
 /**
@@ -28,7 +23,6 @@ export function FocusInformationCard({
   titleKey,
   descriptionKey,
   icon: Icon,
-  statusKey,
 }: FocusInformationCardProps) {
   const { t } = useLanguage();
 
@@ -48,16 +42,6 @@ export function FocusInformationCard({
       <p className="mt-3 flex-1 text-[14.5px] leading-[1.72] text-ink sm:text-[15px]">
         {t(descriptionKey)}
       </p>
-
-      {statusKey ? (
-        <p className="mt-5 flex items-start gap-2 border-t border-line/85 pt-4 text-[9.5px] font-bold uppercase leading-[1.45] tracking-[0.11em] text-accent-strong sm:text-[10px]">
-          <span
-            aria-hidden="true"
-            className="mt-[0.42em] size-1.5 shrink-0 rounded-full bg-accent"
-          />
-          {t(statusKey)}
-        </p>
-      ) : null}
     </article>
   );
 }

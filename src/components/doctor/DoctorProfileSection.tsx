@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Info } from "lucide-react";
-import { assets, demoMode, doctor } from "@/lib/site";
+import { assets, doctor } from "@/lib/site";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { HospitalAssociationCard } from "./HospitalAssociationCard";
 import { useLanguage } from "@/lib/language";
@@ -13,9 +12,9 @@ import { useLanguage } from "@/lib/language";
  * A text-focused profile for Dr. Chetan S. Pawar. The sole authorised doctor
  * photograph is reserved for the homepage hero, so this section intentionally
  * uses no doctor image, stock image or synthetic portrait. Only the neutral
- * name, draft-profile introduction, hospital association and location are
- * presented. Unverified qualifications, registration details, specialist
- * titles and experience remain unpublished in the private project records.
+ * name, hospital association and location are presented. Unverified
+ * qualifications, registration details, specialist titles and experience
+ * remain unpublished.
  */
 export function DoctorProfileSection() {
   const { t } = useLanguage();
@@ -42,7 +41,7 @@ export function DoctorProfileSection() {
           <DoctorIdentityBanner />
 
           <div className="mt-5 grid grid-cols-1 gap-5 lg:mt-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-stretch lg:gap-6 xl:gap-7">
-            {/* Neutral introduction and discreet demo-preview notice */}
+            {/* Neutral introduction */}
             <div className="flex h-full flex-col rounded-[28px] border border-line bg-white p-6 shadow-panel ring-1 ring-navy/[0.04] sm:p-8">
               <h3 className="font-display text-[clamp(1.5rem,4.5vw,1.85rem)] font-semibold leading-[1.1] tracking-[-0.015em] text-navy">
                 {t("doctorOverviewHeading")}
@@ -54,27 +53,6 @@ export function DoctorProfileSection() {
               <p className="mt-3 text-[14px] leading-[1.72] text-muted sm:text-[14.5px]">
                 {t("doctorIntro2")}
               </p>
-
-              {demoMode ? (
-                <div className="mt-auto pt-6">
-                  <div
-                    role="note"
-                    className="flex items-start gap-2.5 rounded-[18px] border border-accent/20 bg-tint/55 px-4 py-3.5"
-                  >
-                    <Info
-                      aria-hidden="true"
-                      className="mt-0.5 size-4 shrink-0 text-accent-strong"
-                      strokeWidth={1.9}
-                    />
-                    <p className="text-[12.5px] leading-relaxed text-ink sm:text-[13px]">
-                      <span className="font-bold text-navy">
-                        {t("doctorDemoLabel")}:{" "}
-                      </span>
-                      {t("doctorDemoNotice")}
-                    </p>
-                  </div>
-                </div>
-              ) : null}
             </div>
 
             {/* Factual profile information */}
