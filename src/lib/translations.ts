@@ -51,7 +51,7 @@ export const translations: Record<Language, Record<string, string>> = {
     headerOpenMenu: "Open menu",
     headerCloseMenu: "Close menu",
     languageSwitcherLabel: "Switch language",
-    headerBookAppointment: "Book Appointment",
+    headerAppointmentEnquiry: "Appointment Enquiry",
 
     // ---------- Skip link ----------
     skipLink: "Skip to main content",
@@ -64,15 +64,17 @@ export const translations: Record<Language, Record<string, string>> = {
     heroDescription:
       "Deogiri Hospital is located in Georai (Gevrai), Beed district, Maharashtra. It is publicly listed with the designation General & Surgical Trauma.",
     heroLocationPill: "GEORAI (GEVRAI) · BEED · MAHARASHTRA",
-    heroExploreCta: "Explore Our Hospital",
+    heroCallHospital: "Call Hospital",
+    heroAboutHospital: "About Hospital",
+    heroPublicContactLabel: "Public Hospital Contact",
 
     // ---------- Doctor summary card (hero) ----------
     cardDoctor: "Doctor",
 
     // ---------- Information strip ----------
     stripHospital: "Hospital",
-    stripPublicListing: "Public Listing",
-    stripDoctor: "Doctor",
+    stripAssociatedDoctor: "Associated Doctor",
+    stripHospitalInformation: "Hospital Information",
     stripLocation: "Location",
 
     // ---------- About Hospital ----------
@@ -166,7 +168,7 @@ export const translations: Record<Language, Record<string, string>> = {
     appointmentNamePlaceholder: "e.g. Ramesh Kulkarni",
     appointmentMobileLabel: "Mobile Number",
     appointmentMobileHint:
-      "10-digit Indian mobile number. +91 prefix is optional.",
+      "Enter a 10-digit mobile number.",
     appointmentDateLabel: "Preferred Date",
     appointmentDateHint: "Choose a date today or later.",
     appointmentTimeLabel: "Preferred Time",
@@ -325,7 +327,7 @@ export const translations: Record<Language, Record<string, string>> = {
     headerOpenMenu: "मेनू उघडा",
     headerCloseMenu: "मेनू बंद करा",
     languageSwitcherLabel: "भाषा बदला",
-    headerBookAppointment: "अपॉइंटमेंट बुक करा",
+    headerAppointmentEnquiry: "अपॉइंटमेंट विचारपूस",
 
     // ---------- Skip link ----------
     skipLink: "मुख्य मजकुराकडे जा",
@@ -338,15 +340,17 @@ export const translations: Record<Language, Record<string, string>> = {
     heroDescription:
       "देवगिरी हॉस्पिटल महाराष्ट्रातील बीड जिल्ह्यातील गेवराई (Georai) येथे स्थित आहे. हे हॉस्पिटल जनरल व सर्जिकल ट्रॉमा या नावाने सार्वजनिक सूचीमध्ये नोंदलेले आहे.",
     heroLocationPill: "गेवराई (GEORAI) · बीड · महाराष्ट्र",
-    heroExploreCta: "आमच्या हॉस्पिटलची माहिती पाहा",
+    heroCallHospital: "हॉस्पिटलला कॉल करा",
+    heroAboutHospital: "हॉस्पिटलचे परिचय",
+    heroPublicContactLabel: "सार्वजनिक हॉस्पिटल संपर्क",
 
     // ---------- Doctor summary card (hero) ----------
     cardDoctor: "डॉक्टर",
 
     // ---------- Information strip ----------
     stripHospital: "हॉस्पिटल",
-    stripPublicListing: "सार्वजनिक नोंद",
-    stripDoctor: "डॉक्टर",
+    stripAssociatedDoctor: "संबंधित डॉक्टर",
+    stripHospitalInformation: "हॉस्पिटल माहिती",
     stripLocation: "स्थान",
 
     // ---------- About Hospital ----------
@@ -439,7 +443,7 @@ export const translations: Record<Language, Record<string, string>> = {
     appointmentNamePlaceholder: "उदा. रमेश कुलकर्णी",
     appointmentMobileLabel: "मोबाईल क्रमांक",
     appointmentMobileHint:
-      "१० अंकी भारतीय मोबाईल क्रमांक. +91 प्रीऑप्शनल आहे.",
+      "१० अंकी मोबाईल क्रमांक प्रविष्ट करा.",
     appointmentDateLabel: "पसंतीची तारीख",
     appointmentDateHint: "आजची किंवा त्यानंतरची तारीख निवडा.",
     appointmentTimeLabel: "पसंतीची वेळ",

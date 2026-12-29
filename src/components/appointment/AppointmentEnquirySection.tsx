@@ -310,16 +310,21 @@ export function AppointmentEnquirySection() {
                   ref={mobileNumberRef}
                   id="appointment-mobile-number"
                   type="tel"
-                  inputMode="tel"
+                  inputMode="numeric"
                   value={values.mobileNumber}
-                  onChange={(event) =>
-                    updateField("mobileNumber", event.target.value)
-                  }
+                  onChange={(event) => {
+                    let next = event.target.value.replace(/[^0-9]/g, "");
+                    if (next.length > 10) {
+                      next = next.slice(0, 10);
+                    }
+                    updateField("mobileNumber", next);
+                  }}
                   onBlur={() => validateFieldOnBlur("mobileNumber")}
-                  placeholder="+91 98765 43210"
+                  placeholder="9876543210"
                   autoComplete="tel"
                   required
-                  maxLength={18}
+                  maxLength={10}
+                  pattern="[0-9]{10}"
                   aria-invalid={Boolean(errors.mobileNumber)}
                   aria-describedby={describedBy(
                     "appointment-mobile-number",

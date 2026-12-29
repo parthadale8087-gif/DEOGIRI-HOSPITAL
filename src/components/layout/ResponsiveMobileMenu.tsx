@@ -12,7 +12,7 @@ import { MapPin, Menu, X } from "lucide-react";
 import { assets, hospital } from "@/lib/site";
 import { Logo } from "./Logo";
 import { Navigation } from "./Navigation";
-import { BookAppointmentButton } from "./BookAppointmentButton";
+import { AppointmentEnquiryButton } from "./AppointmentEnquiryButton";
 import { useLanguage } from "@/lib/language";
 
 /** Width (px) from which the desktop navigation takes over — mirrors the `nav` breakpoint. */
@@ -154,7 +154,7 @@ function MobileMenuDialog({ onClose, activeSection }: { onClose: () => void; act
           <Navigation variant="mobile" onNavigate={onClose} activeSection={activeSection} />
 
           <div className="mt-6 space-y-3">
-            <BookAppointmentButton className="w-full" />
+            <AppointmentEnquiryButton className="w-full" />
           </div>
 
           <div className="mt-6 rounded-[24px] bg-mist p-5 ring-1 ring-line">

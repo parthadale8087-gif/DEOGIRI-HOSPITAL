@@ -14,6 +14,8 @@ type InfoItem = {
   icon: LucideIcon;
   labelKey: string;
   value: string;
+  /** Optional secondary descriptor line shown beneath the value. */
+  descriptor?: string;
 };
 
 /** Factual identity facts only — no statistics, fees, timings or claims. */
@@ -22,16 +24,17 @@ const infoItems: readonly InfoItem[] = [
     icon: Hospital,
     labelKey: "stripHospital",
     value: hospital.name,
-  },
-  {
-    icon: Stethoscope,
-    labelKey: "stripPublicListing",
-    value: hospital.designation,
+    descriptor: hospital.designation,
   },
   {
     icon: User,
-    labelKey: "stripDoctor",
+    labelKey: "stripAssociatedDoctor",
     value: doctor.name,
+  },
+  {
+    icon: Stethoscope,
+    labelKey: "stripHospitalInformation",
+    value: hospital.designation,
   },
   {
     icon: MapPin,
@@ -62,7 +65,7 @@ export function InformationStrip() {
             return (
               <div
                 key={item.labelKey}
-                className={`flex h-full items-center gap-3.5 border-line px-5 py-5 sm:gap-4 sm:px-6 sm:py-6 xl:gap-4 xl:px-5 xl:py-7 2xl:px-7 ${[
+                className={`flex h-full flex-col items-center gap-3.5 border-line px-5 py-5 sm:gap-4 sm:px-6 sm:py-6 xl:gap-4 xl:px-5 xl:py-7 2xl:px-7 ${[
                   "",
                   "border-t sm:border-t-0 sm:border-l xl:border-t-0 xl:border-l",
                   "border-t sm:border-t sm:border-l-0 xl:border-t-0 xl:border-l",
@@ -76,13 +79,18 @@ export function InformationStrip() {
                   <Icon className="size-[22px] xl:size-[23px]" strokeWidth={1.7} />
                 </span>
 
-                <div className="min-w-0">
+                <div className="min-w-0 text-center sm:text-center">
                   <dt className="text-[9.5px] font-bold uppercase leading-[1.3] tracking-[0.15em] text-muted xl:text-[10px]">
                     {label}
                   </dt>
                   <dd className="mt-1.5 font-display text-[18px] font-semibold leading-[1.22] tracking-[-0.01em] text-navy sm:text-[19px] xl:text-[20px]">
                     {item.value}
                   </dd>
+                  {item.descriptor ? (
+                    <p className="mt-1 text-[10px] font-bold uppercase leading-none tracking-[0.14em] text-muted sm:text-[10.5px]">
+                      {item.descriptor}
+                    </p>
+                  ) : null}
                 </div>
               </div>
             );

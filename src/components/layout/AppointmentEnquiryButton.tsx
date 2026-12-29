@@ -4,7 +4,7 @@ import { CalendarDays } from "lucide-react";
 import { pillButtonBase, primaryPill } from "@/lib/styles";
 import { useLanguage } from "@/lib/language";
 
-type BookAppointmentButtonProps = {
+type AppointmentEnquiryButtonProps = {
   /** Additional Tailwind classes. */
   className?: string;
   /** Button size variant. */
@@ -12,16 +12,16 @@ type BookAppointmentButtonProps = {
 };
 
 /**
- * Book Appointment button.
+ * Appointment Enquiry button.
  *
  * Scrolls to the existing Appointment Enquiry section so the patient can fill
  * in the form and use the existing WhatsApp enquiry workflow. Does not open an
- * empty WhatsApp message and does not create a duplicate appointment form.
+ * empty WhatsApp chat and does not create a duplicate appointment form.
  */
-export function BookAppointmentButton({
+export function AppointmentEnquiryButton({
   className,
   size = "md",
-}: BookAppointmentButtonProps = {}) {
+}: AppointmentEnquiryButtonProps = {}) {
   const { t } = useLanguage();
 
   const sizeClasses = {
@@ -32,7 +32,7 @@ export function BookAppointmentButton({
   return (
     <a
       href="#appointment"
-      aria-label={t("headerBookAppointment")}
+      aria-label={t("headerAppointmentEnquiry")}
       className={`${pillButtonBase} ${primaryPill} ${sizeClasses[size]} w-full shrink-0 items-center justify-center gap-2 ${className ?? ""}`}
     >
       <CalendarDays
@@ -40,7 +40,7 @@ export function BookAppointmentButton({
         className="size-[15px] shrink-0 sm:size-[16px]"
         strokeWidth={2}
       />
-      <span className="whitespace-nowrap">{t("headerBookAppointment")}</span>
+      <span className="whitespace-nowrap">{t("headerAppointmentEnquiry")}</span>
     </a>
   );
 }

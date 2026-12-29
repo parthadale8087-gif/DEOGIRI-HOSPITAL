@@ -6,18 +6,18 @@ import { Logo } from "./Logo";
 import { Navigation } from "./Navigation";
 import { ResponsiveMobileMenu } from "./ResponsiveMobileMenu";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { BookAppointmentButton } from "./BookAppointmentButton";
+import { AppointmentEnquiryButton } from "./AppointmentEnquiryButton";
 
 /**
  * Sticky white header — Deogiri Hospital branding.
  *
- * Desktop layout: logo (left) | main navigation (centre) | Book Appointment
- * action button | language selector (far right).
+ * Desktop layout: logo (left) | main navigation (centre) | Appointment
+ * Enquiry action button | language selector (far right).
  *
  * Get Directions is NOT in the header — it lives inside the Location section.
  * The FAQ item is excluded from the primary header navigation; it remains
  * reachable through the website footer. On mobile, a hamburger drawer exposes
- * the navigation plus the Book Appointment button.
+ * the navigation plus the Appointment Enquiry button.
  */
 export function Header({
   activeSection,
@@ -65,9 +65,9 @@ export function Header({
           activeSection={activeSection}
         />
 
-        {/* Right — Book Appointment button then language selector */}
+        {/* Right — Appointment Enquiry button then language selector */}
         <div className="ml-auto flex shrink-0 items-center gap-4 nav:gap-5">
-          <BookAppointmentButton size="sm" />
+          <AppointmentEnquiryButton size="sm" />
           <LanguageSwitcher />
           <ResponsiveMobileMenu activeSection={activeSection} />
         </div>

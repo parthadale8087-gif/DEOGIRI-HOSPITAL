@@ -68,23 +68,15 @@ export function isValidTime(value: string): boolean {
 }
 
 /**
- * Accepts Indian mobile numbers with optional +91 prefix, spaces or hyphens.
- * Normalised numbers must be 10 digits starting with 6–9.
+ * Accepts exactly 10 numeric digits (0–9). No +91 prefix, spaces, hyphens or
+ * other special characters are allowed.
  */
 export function normalizeIndianMobileNumber(value: string): string {
-  let digits = value.replace(/[\s\-()]/g, "");
-
-  if (digits.startsWith("+91")) {
-    digits = digits.slice(3);
-  } else if (digits.startsWith("91") && digits.length === 12) {
-    digits = digits.slice(2);
-  }
-
-  return digits;
+  return value.replace(/[^0-9]/g, "");
 }
 
 export function isValidIndianMobileNumber(value: string): boolean {
-  return /^[6-9]\d{9}$/.test(normalizeIndianMobileNumber(value));
+  return /^[0-9]{10}$/.test(normalizeIndianMobileNumber(value));
 }
 
 export function validateAppointmentForm(
