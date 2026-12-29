@@ -140,7 +140,7 @@ Created:
 
 ## Commit hash
 
-To be recorded after local commit (branch `deogiri-hospital`).
+`275a60c` (branch `deogiri-hospital`, committed locally; not pushed or deployed).
 
 ## Remaining issues
 
