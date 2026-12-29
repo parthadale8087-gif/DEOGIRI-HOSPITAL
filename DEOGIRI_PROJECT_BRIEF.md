@@ -1,6 +1,6 @@
 # Deogiri Hospital — Project Master Brief
 
-**Project status:** Prompt 5 of 6 complete — Deogiri identity, homepage, About Hospital, Doctor Profile, Medical Services, Appointment Enquiry, Contact Information, Hospital Location, Frequently Asked Questions, Before Your Visit visitor guidance, footer refinement and navigation consistency implemented (demo/noindex verification notices active).
+**Project status:** Prompt 6 of 6 complete — Final quality audit, SEO, performance, security and deployment readiness. All patient-facing sections implemented (Home, About Hospital, Doctor Profile, Medical Services, Appointment Enquiry, Contact Information, Hospital Location, FAQ, Before Your Visit) with demo/noindex verification notices active.
 **Repository:** existing Tawde Hospital / Mane Hospital Next.js project, continued in place (no new application created).
 **Working branch:** `deogiri-hospital` (created from `origin/main`; `main` remains unchanged).
 **Project directory:** `/Users/parthshivprasadadale/Documents/deogiri-hospital-website`
@@ -448,5 +448,29 @@ Completed in Prompt 5:
 
 Still deferred to later prompts:
 
-- Patient Information and Diabetes Care sections. Phone/WhatsApp and map
-  actions remain inactive pending hospital verification.
+- Patient Information section (only if genuinely useful missing information exists; Before Your Visit already covers visitor guidance).
+- Diabetes Care section (not added — no confirmed evidence Deogiri Hospital is a dedicated diabetes-care facility).
+- Phone/WhatsApp and map actions remain inactive pending hospital verification.
+
+---
+
+## 13. Prompt 6 scope and verification record
+
+Completed in Prompt 6:
+
+- **Final quality audit** — full review of all public-facing components, translations, metadata, SEO, performance, accessibility and responsive design across 8 viewports (320–1366 px).
+- **Tawde/Mane accuracy audit** — no references to Tawde Hospital, Dr. Pradip Tawde, Mane Hospital or Dr. Dhananjay Mane in any public-facing code, component, translation or metadata. Legacy assets retained in `public/images/` but not referenced by active Deogiri code.
+- **SEO configuration verified** — `robots` metadata set to noindex/nofollow via `indexationEnabled` flag; `robots.ts` returns disallow "/" in demo mode; `sitemap.ts` returns empty array; canonical URLs use configurable `siteUrl`; Open Graph identifies Deogiri correctly; favicon/apple-touch icon use proposed Deogiri identity; LocalBusinessSchema includes only confirmed properties (name, address, description, url, image, logo, areaServed) with no opening hours, prices, ratings or unverified credentials.
+- **Performance** — Next.js Image used for logo and doctor portrait with `fetchPriority="high"` on hero image, responsive `sizes`, lazy loading below fold; next/font/google for Manrope and Fraunces with `display: "swap"`; no unnecessary libraries or external requests.
+- **Accessibility** — semantic headings, `aria-expanded` on accordion buttons, `aria-invalid` on form fields, `aria-describedby` for hints/errors, focus-visible outlines, skip link, keyboard navigation in mobile menu, reduced-motion support.
+- **DEMO safeguards verified** — doctor credentials unpublished; medical services marked provisional; appointment submission disabled; contact numbers non-interactive; map pin unverified; Get Directions disabled; no false confirmations; no patient data transmitted/stored/logged.
+- **Responsive design** — consistent layout at 320, 375, 390, 414, 430, 768, 1024, 1366 px; no horizontal overflow; consistent card alignment, button appearance, border radii and shadows.
+- **Navigation consistency** — all 8 sections linked with correct anchors, sticky-header scroll offsets, active-section tracking, smooth scrolling, mobile menu open/close, footer uses same destinations.
+- **Files modified:** `DEOGIRI_OWNER_APPROVAL_CHECKLIST.md` (grouped items A–M), `DEOGIRI_PROJECT_BRIEF.md` (Prompt 6 record), `README.md` (Prompt 6 status).
+- **Checks passed:** `npx tsc --noEmit`, `npm run lint`, `npm run build`.
+- **Not pushed, not deployed, `main` untouched.**
+
+Still deferred:
+
+- Patient Information and Diabetes Care sections (not added per Prompt 6 accuracy requirements).
+- Phone/WhatsApp and map actions remain inactive pending hospital verification.

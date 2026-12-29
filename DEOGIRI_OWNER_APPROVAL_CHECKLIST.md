@@ -163,6 +163,28 @@
 | 74 | Navigation consistency | All 8 sections (Home, About, Doctor, Services, Appointment, Contact, Location, FAQ) linked in nav and footer | Confirm navigation order and anchor targets |
 | 75 | Demo/noindex status | Site remains in demo/noindex mode with verification notices | Confirm when site may exit demo mode and be indexed |
 
+---
+
+## 13. Final Owner Approval Checklist — Grouped Outstanding Items (A–M)
+
+| Group | Item | Current information on file | Status / action needed |
+|-------|------|----------------------------|----------------------|
+| A | Hospital identity and ownership | "Deogiri Hospital, General & Surgical Trauma"; ownership not independently established | Approve exact public display name; confirm ownership details only if hospital wants them published |
+| B | Official hospital address and exact map pin | Address publicly listed; map pin/entrance not verified | Confirm exact address, landmark, spelling; confirm Google Maps pin and hospital entrance |
+| C | Public contact numbers | +91 90755 34981 and +91 90676 86975, both `needsConfirmation` | Confirm both numbers belong to hospital; confirm primary number; confirm WhatsApp support |
+| D | Doctor photograph permission | `public/images/doctor-chetan-pawar.png` supplied; homepage hero only | Obtain written consent from Dr. Chetan S. Pawar and hospital; confirm hero-only placement |
+| E | Dr. Chetan's approved qualifications | BAMS, MUHS, 2016 (third-party directory only) | Verify certificate/qualification; approve public wording before publication |
+| F | Professional designation and registration | "General Surgeon" (directory); registration 83512 (directory) | Confirm designation may be published; verify current registration status |
+| G | Approved consultation services | 4 provisional categories (general healthcare, general surgery, trauma care, general & laparoscopic surgery) | Confirm each category offered; approve published service list |
+| H | Consultation fees | Not confirmed; ₹100 directory listing not published | Confirm current fee and whether it may be published |
+| I | Hospital timings | Not confirmed; not published | Confirm OPD days/hours; confirm whether per-doctor schedules differ |
+| J | Appointment enquiry channel | Interface in DEMO mode; submission `disabled` | Confirm how enquiries are received (WhatsApp/backend/phone/in-person); approve privacy wording |
+| K | Marathi and English content approval | All UI translated EN + MR | Review and approve all bilingual content before publication |
+| L | Proposed logo approval | `public/images/deogiri-hospital-logo.png` proposed identity | Approve logo artwork and usage in header, footer, favicon, social image |
+| M | Final website approval | Demo/noindex mode; all safeguards active | Final sign-off after all above confirmed; exit demo mode and enable indexing |
+
+---
+
 ## Publication safeguards (internal only)
 
 The following remain **unpublished / inactive** until hospital confirmation:

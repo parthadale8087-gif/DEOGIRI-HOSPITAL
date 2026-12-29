@@ -2,7 +2,7 @@
 
 Bilingual (English / Marathi) website for **Deogiri Hospital, General & Surgical Trauma**, Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra – 431127.
 
-> **Current status:** Prompt 5 of 6 — Deogiri brand, homepage, About Hospital, Doctor Profile, Medical Services, Appointment Enquiry, Contact Information, Hospital Location, Frequently Asked Questions, Before Your Visit visitor guidance, footer refinement and navigation consistency are implemented on branch `deogiri-hospital`. The site remains in demo/noindex mode unless a dedicated domain and indexation switch are explicitly configured. The supplied logo is a proposed identity pending hospital approval, and the listed phone numbers remain inactive pending verification.
+> **Current status:** Prompt 6 of 6 — Final quality audit complete. All patient-facing sections implemented (Home, About Hospital, Doctor Profile, Medical Services, Appointment Enquiry, Contact Information, Hospital Location, Frequently Asked Questions, Before Your Visit visitor guidance) with demo/noindex verification notices active. The site remains in demo/noindex mode unless a dedicated domain and indexation switch are explicitly configured. The supplied logo is a proposed identity pending hospital approval, and the listed phone numbers remain inactive pending verification.
 
 Project facts, research restrictions and pending approvals are tracked in [`DEOGIRI_PROJECT_BRIEF.md`](./DEOGIRI_PROJECT_BRIEF.md) and [`DEOGIRI_OWNER_APPROVAL_CHECKLIST.md`](./DEOGIRI_OWNER_APPROVAL_CHECKLIST.md). These are internal documents and are never rendered on the public website.
 
