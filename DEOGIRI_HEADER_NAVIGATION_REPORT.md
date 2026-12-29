@@ -140,7 +140,8 @@ Created:
 
 ## Commit hash
 
-`275a60c` (branch `deogiri-hospital`, committed locally; not pushed or deployed).
+`efa14de` (branch `deogiri-hospital`, committed locally; not pushed or deployed).
+Implementation commit: `275a60c`.
 
 ## Remaining issues
 
