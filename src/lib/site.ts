@@ -219,6 +219,22 @@ export const hospital = {
     "नमस्कार, मला देवगिरी हॉस्पिटल, गेवराई (बीड) यांच्याबद्दल माहिती विचारायची आहे. कृपया पडताळलेली संपर्क व अपॉइंटमेंट माहिती कळवावी. धन्यवाद.",
 } as const;
 
+/** Full hospital address used for Google Maps directions, built from central
+ * configuration. No invented coordinates, Place ID or unverified map data. */
+export const hospitalDirectionsAddress = [
+  hospital.fullName,
+  ...hospital.addressCardLines,
+].join(", ");
+
+/** Builds a Google Maps directions URL for the hospital address.
+ * Uses the text address as the destination — no invented coordinates or
+ * Place ID. Opens Google Maps in a new tab. */
+export function hospitalDirectionsUrl(): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+    hospitalDirectionsAddress,
+  )}`;
+}
+
 /**
  * Configurable Google Maps destination for the hospital.
  *

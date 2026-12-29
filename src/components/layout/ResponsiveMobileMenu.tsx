@@ -12,6 +12,8 @@ import { MapPin, Menu, X } from "lucide-react";
 import { assets, hospital } from "@/lib/site";
 import { Logo } from "./Logo";
 import { Navigation } from "./Navigation";
+import { GetDirectionsButton } from "./GetDirectionsButton";
+import { BookAppointmentButton } from "./BookAppointmentButton";
 import { useLanguage } from "@/lib/language";
 
 /** Width (px) from which the desktop navigation takes over — mirrors the `nav` breakpoint. */
@@ -151,6 +153,11 @@ function MobileMenuDialog({ onClose, activeSection }: { onClose: () => void; act
 
         <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-4">
           <Navigation variant="mobile" onNavigate={onClose} activeSection={activeSection} />
+
+          <div className="mt-6 space-y-3">
+            <BookAppointmentButton className="w-full" />
+            <GetDirectionsButton className="w-full" />
+          </div>
 
           <div className="mt-6 rounded-[24px] bg-mist p-5 ring-1 ring-line">
             <p className="text-[10px] font-bold uppercase leading-none tracking-[0.17em] text-accent-strong">

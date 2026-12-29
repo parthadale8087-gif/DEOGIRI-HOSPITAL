@@ -6,11 +6,18 @@ import { Logo } from "./Logo";
 import { Navigation } from "./Navigation";
 import { ResponsiveMobileMenu } from "./ResponsiveMobileMenu";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { GetDirectionsButton } from "./GetDirectionsButton";
+import { BookAppointmentButton } from "./BookAppointmentButton";
 
 /**
- * Sticky white header: proposed Deogiri logo (left), active navigation
- * (centre), language switcher and mobile menu trigger (right). No appointment,
- * phone or WhatsApp action is active while contact verification is pending.
+ * Sticky white header — Deogiri Hospital branding.
+ *
+ * Desktop layout: logo (left) | main navigation (centre) | Get Directions and
+ * Book Appointment action buttons | language selector (far right).
+ *
+ * The FAQ item is excluded from the primary header navigation; it remains
+ * reachable through the website footer. On mobile, a hamburger drawer exposes
+ * the navigation plus both action buttons.
  */
 export function Header({
   activeSection,
@@ -38,6 +45,7 @@ export function Header({
       }`}
     >
       <div className="site-container flex h-[68px] items-center nav:h-[88px] xs:h-[72px] sm:h-[80px] xl:h-[92px]">
+        {/* Left — hospital logo linking to the homepage */}
         <a
           href="#top"
           aria-label={`${hospital.name} — home`}
@@ -49,13 +57,18 @@ export function Header({
           />
         </a>
 
+        {/* Centre — main navigation (FAQ excluded; available in the footer) */}
         <Navigation
           variant="desktop"
           className="hidden min-w-0 flex-1 justify-center nav:flex"
+          exclude={["FAQ"]}
           activeSection={activeSection}
         />
 
-        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-4 nav:gap-5">
+        {/* Right — action buttons then language selector */}
+        <div className="ml-auto flex shrink-0 items-center gap-3 sm:gap-4 nav:gap-5">
+          <GetDirectionsButton size="sm" />
+          <BookAppointmentButton size="sm" />
           <LanguageSwitcher />
           <ResponsiveMobileMenu activeSection={activeSection} />
         </div>

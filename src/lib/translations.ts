@@ -51,6 +51,7 @@ export const translations: Record<Language, Record<string, string>> = {
     headerOpenMenu: "Open menu",
     headerCloseMenu: "Close menu",
     languageSwitcherLabel: "Switch language",
+    headerBookAppointment: "Book Appointment",
 
     // ---------- Skip link ----------
     skipLink: "Skip to main content",
@@ -322,6 +323,7 @@ export const translations: Record<Language, Record<string, string>> = {
     headerOpenMenu: "मेनू उघडा",
     headerCloseMenu: "मेनू बंद करा",
     languageSwitcherLabel: "भाषा बदला",
+    headerBookAppointment: "अपॉइंटमेंट बुक करा",
 
     // ---------- Skip link ----------
     skipLink: "मुख्य मजकुराकडे जा",
