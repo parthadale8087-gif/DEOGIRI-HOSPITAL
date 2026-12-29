@@ -20,14 +20,13 @@ import {
 import {
   EMPTY_APPOINTMENT_FORM,
   getLocalISODate,
-  submitAppointmentEnquiry,
   validateAppointmentForm,
   type AppointmentErrorKey,
   type AppointmentField,
   type AppointmentFormErrors,
   type AppointmentFormValues,
 } from "@/lib/appointment";
-import { appointmentConfig } from "@/lib/site";
+import { hospital } from "@/lib/site";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { pillButtonBase, primaryPill } from "@/lib/styles";
 import { useLanguage } from "@/lib/language";
@@ -38,8 +37,6 @@ const FIELD_ORDER: readonly AppointmentField[] = [
   "preferredDate",
   "preferredTime",
 ];
-
-type SubmitNotice = "preview" | "submitted" | null;
 
 type SidePoint = {
   icon: LucideIcon;
@@ -61,20 +58,19 @@ const inputError = "border-[#b42318]";
 /**
  * Appointment Enquiry section (#appointment).
  *
- * Complete preview form with accessible labels, required-field validation,
+ * Complete enquiry form with accessible labels, required-field validation,
  * Indian mobile-number checking, valid-date checking and a past-date-disabled
- * date picker. The submission channel is not authorised yet:
- * `appointmentConfig.appointmentEnabled` is false, so a valid submit displays a
- * clear preview notice and no patient data is transmitted, stored or logged.
+ * date picker. On submit the form builds a WhatsApp click-to-chat message from
+ * the entered values and opens WhatsApp addressed to the hospital's approved
+ * primary number. The patient reviews and sends the message themselves — no
+ * enquiry is confirmed, stored or transmitted by the website.
  */
 export function AppointmentEnquirySection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [values, setValues] = useState<AppointmentFormValues>(
     EMPTY_APPOINTMENT_FORM,
   );
   const [errors, setErrors] = useState<AppointmentFormErrors>({});
-  const [submitNotice, setSubmitNotice] = useState<SubmitNotice>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [minDate, setMinDate] = useState("");
 
   const patientNameRef = useRef<HTMLInputElement>(null);
@@ -91,7 +87,6 @@ export function AppointmentEnquirySection() {
 
   const updateField = (field: AppointmentField, value: string) => {
     setValues((previous) => ({ ...previous, [field]: value }));
-    setSubmitNotice(null);
 
     setErrors((previous) => {
       if (!previous[field]) return previous;
@@ -114,9 +109,66 @@ export function AppointmentEnquirySection() {
     });
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  /**
+   * Builds the WhatsApp enquiry message from the current form values.
+   * Every populated field is included; empty optional fields are omitted.
+   * Required fields are guaranteed present because validation runs first.
+   */
+  const buildWhatsAppMessage = (): string => {
+    const lines: string[] = [];
+    lines.push(
+      language === "mr" ? "नमस्कार देवगिरी हॉस्पिटल," : "Hello Deogiri Hospital,",
+    );
+    lines.push("");
+    lines.push(
+      language === "mr"
+        ? "मी अपॉइंटमेंटबद्दल विचारपूस करू इच्छितो."
+        : "I would like to enquire about an appointment.",
+    );
+    lines.push("");
+
+    const patientName = values.patientName.trim();
+    if (patientName) {
+      lines.push(
+        `${language === "mr" ? "रुग्णाचे नाव:" : "Patient Name:"} ${patientName}`,
+      );
+    }
+    const mobileNumber = values.mobileNumber.trim();
+    if (mobileNumber) {
+      lines.push(
+        `${language === "mr" ? "रुग्णाचा मोबाईल क्रमांक:" : "Patient Mobile Number:"} ${mobileNumber}`,
+      );
+    }
+    if (values.preferredDate) {
+      lines.push(
+        `${language === "mr" ? "पसंतीची तारीख:" : "Preferred Date:"} ${values.preferredDate}`,
+      );
+    }
+    if (values.preferredTime) {
+      lines.push(
+        `${language === "mr" ? "पसंतीची वेळ:" : "Preferred Time:"} ${values.preferredTime}`,
+      );
+    }
+
+    lines.push("");
+    lines.push(
+      language === "mr"
+        ? "कृपया अपॉइंटमेंट उपलब्धतेबद्दल मला संपर्क साधा."
+        : "Please contact me regarding appointment availability.",
+    );
+    lines.push("");
+    lines.push(language === "mr" ? "धन्यवाद." : "Thank you.");
+    lines.push("");
+    lines.push(
+      language === "mr" ? "देवगिरी हॉस्पिटल" : "Deogiri Hospital",
+    );
+    lines.push("General & Surgical Trauma");
+
+    return lines.join("\n");
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitNotice(null);
 
     const nextErrors = validateAppointmentForm(values, getLocalISODate());
     setErrors(nextErrors);
@@ -130,30 +182,10 @@ export function AppointmentEnquirySection() {
       return;
     }
 
-    if (isSubmitting) return;
-    setIsSubmitting(true);
-
-    try {
-      // The submission boundary checks central configuration. In preview mode
-      // it returns "disabled" immediately without sending or storing anything.
-      const result = await submitAppointmentEnquiry({
-        patientName: values.patientName.trim(),
-        mobileNumber: values.mobileNumber.trim(),
-        preferredDate: values.preferredDate,
-        preferredTime: values.preferredTime,
-      });
-
-      if (result.status === "submitted") {
-        setSubmitNotice("submitted");
-      } else {
-        setSubmitNotice("preview");
-      }
-    } finally {
-      setIsSubmitting(false);
-    }
+    const message = buildWhatsAppMessage();
+    const url = `https://wa.me/${hospital.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank");
   };
-
-  const previewOnly = !appointmentConfig.appointmentEnabled;
 
   return (
     <section
@@ -181,9 +213,6 @@ export function AppointmentEnquirySection() {
                 className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-accent ring-1 ring-white/15"
               >
                 <CalendarDays className="size-5" strokeWidth={1.8} />
-              </span>
-              <span className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[9px] font-bold uppercase leading-[1.4] tracking-[0.14em] text-white/75 sm:text-[9.5px]">
-                {t("appointmentDemoBadge")}
               </span>
             </div>
 
@@ -231,15 +260,6 @@ export function AppointmentEnquirySection() {
                   {t("appointmentFormIntro")}
                 </p>
               </div>
-              {previewOnly ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-tint/60 px-3 py-1.5 text-[9px] font-bold uppercase leading-none tracking-[0.12em] text-accent-strong">
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 shrink-0 rounded-full bg-accent"
-                  />
-                  {t("appointmentPreviewBadge")}
-                </span>
-              ) : null}
             </div>
 
             <form
@@ -378,8 +398,7 @@ export function AppointmentEnquirySection() {
                 </p>
                 <button
                   type="submit"
-                  disabled={isSubmitting}
-                  className={`${pillButtonBase} ${primaryPill} min-h-[52px] w-full shrink-0 gap-2.5 px-7 text-[11.5px] disabled:cursor-wait disabled:opacity-70 sm:min-h-[54px] sm:w-auto sm:text-[12px]`}
+                  className={`${pillButtonBase} ${primaryPill} min-h-[52px] w-full shrink-0 gap-2.5 px-7 text-[11.5px] sm:min-h-[54px] sm:w-auto sm:text-[12px]`}
                 >
                   <Send
                     aria-hidden="true"
@@ -387,49 +406,15 @@ export function AppointmentEnquirySection() {
                     strokeWidth={2}
                   />
                   <span className="whitespace-nowrap">
-                    {isSubmitting
-                      ? t("appointmentCheckingButton")
-                      : t("appointmentSubmitButton")}
+                    {t("appointmentWhatsAppSubmitButton")}
                   </span>
                 </button>
               </div>
             </form>
 
-            <div aria-live="polite" className="min-h-0">
-              {submitNotice === "preview" ? (
-                <div
-                  role="status"
-                  className="mt-5 flex items-start gap-2.5 rounded-[18px] border border-accent/25 bg-tint/55 px-4 py-3.5"
-                >
-                  <Info
-                    aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-accent-strong"
-                    strokeWidth={1.9}
-                  />
-                  <p className="text-[12.5px] leading-relaxed text-ink sm:text-[13px]">
-                    <span className="font-bold text-navy">
-                      {t("appointmentDemoLabel")}:{" "}
-                    </span>
-                    {t("appointmentDemoMessage")}
-                  </p>
-                </div>
-              ) : null}
-              {submitNotice === "submitted" ? (
-                <div
-                  role="status"
-                  className="mt-5 flex items-start gap-2.5 rounded-[18px] border border-accent/25 bg-tint/55 px-4 py-3.5"
-                >
-                  <ShieldCheck
-                    aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-accent-strong"
-                    strokeWidth={1.9}
-                  />
-                  <p className="text-[12.5px] leading-relaxed text-ink sm:text-[13px]">
-                    {t("appointmentSubmittedMessage")}
-                  </p>
-                </div>
-              ) : null}
-            </div>
+            <p className="mt-4 text-[12.5px] leading-relaxed text-ink sm:text-[13px]">
+              {t("appointmentWhatsAppNote")}
+            </p>
           </div>
         </div>
       </div>

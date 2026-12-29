@@ -39,9 +39,9 @@
 | # | Item | Current information on file | Status / action needed |
 | --- | --- | --- | --- |
 | 15 | Phone 1 ownership | +91 90755 34981 (publicly listed) | Confirm number belongs to hospital, who answers, and whether it may be published |
-| 16 | Phone 2 ownership | +91 90676 86975 (publicly listed) | Confirm number belongs to hospital and whether it may be published |
-| 17 | Primary contact number | Not decided | Confirm which number is primary for calls and appointment enquiries |
-| 18 | WhatsApp availability | Not confirmed | Confirm whether either number is on WhatsApp and approve WhatsApp messaging before enabling buttons |
+| 16 | Phone 2 ownership | +91 90676 86975 (publicly listed) | **Approved by user** — confirmed as the hospital's primary contact number for calls and WhatsApp appointment enquiries |
+| 17 | Primary contact number | +91 90676 86975 | **Decided by user** — this is the primary number for all call and WhatsApp actions |
+| 18 | WhatsApp availability | Confirmed by user | **Approved by user** — WhatsApp click-to-chat enabled for appointment enquiries using +91 90676 86975 |
 | 19 | Email / website domain | Not supplied | Confirm only if hospital wants them published |
 
 ---
@@ -137,11 +137,11 @@
 | # | Item | Current information on file | Status / action needed |
 | --- | --- | --- | --- |
 | 57 | Phone 1 ownership | +91 90755 34981 (publicly listed, marked `needsConfirmation`) | Confirm number belongs to hospital, who answers, and whether it may be published |
-| 58 | Phone 2 ownership | +91 90676 86975 (publicly listed, marked `needsConfirmation`) | Confirm number belongs to hospital and whether it may be published |
-| 59 | Official primary number | Not decided — neither number marked `isPrimary: true` | Confirm which number is primary for calls and appointment enquiries |
-| 60 | WhatsApp support | Not confirmed — `supportsWhatsapp: null` for both numbers | Confirm whether either number is on WhatsApp before enabling WhatsApp buttons |
-| 61 | Preferred appointment method | Not confirmed — submission channel `disabled` in DEMO mode | Confirm how appointment enquiries should be received (WhatsApp, backend, phone, in-person) |
-| 62 | Collection / privacy wording | Not approved — no patient data collected in DEMO mode | Approve what data may be collected, privacy wording and retention policy before enabling submission |
+| 58 | Phone 2 ownership | +91 90676 86975 (publicly listed) | **Approved by user** — confirmed as the hospital's primary contact number |
+| 59 | Official primary number | +91 90676 86975 | **Decided by user** — marked `isPrimary: true`, `publicActionEnabled: true` |
+| 60 | WhatsApp support | Confirmed by user | **Approved by user** — `supportsWhatsapp: true`, WhatsApp click-to-chat enabled |
+| 61 | Preferred appointment method | WhatsApp click-to-chat enquiry | **Approved by user** — submission channel set to `verifiedWhatsApp`; enquiry handed off to patient via WhatsApp |
+| 62 | Collection / privacy wording | Patient data used only for WhatsApp message | **Approved by user** — data is not stored, logged, or transmitted except through the WhatsApp handoff initiated by the patient |
 | 63 | Complete address | Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra – 431127, India | Confirm exact address, landmark and spelling |
 | 64 | Exact Maps location / entrance | Not verified — no coordinates or Place ID; map preview shows pending notice | Confirm exact Google Maps pin and hospital entrance before rendering a map or enabling Get Directions |
 | 65 | Operating hours | Not confirmed — not published on the site | Confirm OPD days/hours and whether they may be published |
@@ -171,7 +171,7 @@
 |-------|------|----------------------------|----------------------|
 | A | Hospital identity and ownership | "Deogiri Hospital, General & Surgical Trauma"; ownership not independently established | Approve exact public display name; confirm ownership details only if hospital wants them published |
 | B | Official hospital address and exact map pin | Address publicly listed; map pin/entrance not verified | Confirm exact address, landmark, spelling; confirm Google Maps pin and hospital entrance |
-| C | Public contact numbers | +91 90755 34981 and +91 90676 86975, both `needsConfirmation` | Confirm both numbers belong to hospital; confirm primary number; confirm WhatsApp support |
+| C | Public contact numbers | +91 90755 34981 (unconfirmed, inactive) and +91 90676 86975 (approved primary) | **Approved by user** — +91 90676 86975 is primary for calls and WhatsApp; +91 90755 34981 remains unconfirmed and inactive |
 | D | Doctor photograph permission | `public/images/doctor-chetan-pawar.png` supplied; homepage hero only | Obtain written consent from Dr. Chetan S. Pawar and hospital; confirm hero-only placement |
 | E | Dr. Chetan's approved qualifications | BAMS, MUHS, 2016 (third-party directory only) | Verify certificate/qualification; approve public wording before publication |
 | F | Professional designation and registration | "General Surgeon" (directory); registration 83512 (directory) | Confirm designation may be published; verify current registration status |
@@ -197,7 +197,7 @@ The following remain **unpublished / inactive** until hospital confirmation:
 - Services, facilities, emergency, trauma and 24/7 claims.
 - Reviews, awards, ratings and accreditations.
 - Map pin / coordinates / directions destination specific to Deogiri Hospital.
-- WhatsApp buttons and appointment changes (Prompt 1 leaves existing configuration untouched).
+- WhatsApp appointment enquiry enabled using approved primary number +91 90676 86975; enquiry is not automatically confirmed, stored, or transmitted by the website.
 - Second doctor profile or photograph (Dr. Amarja Pawar is not profiled).
 - Any content or assets from `deogirihospital.com` (different Phulambri hospital) or the CARE WELL design reference.
 

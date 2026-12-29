@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 import {
   demoMode,
-  getApprovedContactNumbers,
   hospital,
   listedContactNumbers,
 } from "@/lib/site";
@@ -30,8 +29,9 @@ import { useLanguage } from "@/lib/language";
 export function ContactSection() {
   const { t } = useLanguage();
 
-  const approvedNumbers = getApprovedContactNumbers();
-  const displayedNumbers = demoMode ? listedContactNumbers : approvedNumbers;
+  /** All listed numbers are shown; approved numbers are clickable tel: links,
+   *  unconfirmed numbers remain non-interactive directory listings. */
+  const displayedNumbers = listedContactNumbers;
 
   return (
     <section
@@ -133,24 +133,24 @@ export function ContactSection() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="text-[9.5px] font-bold uppercase leading-[1.4] tracking-[0.11em] text-muted sm:text-[10px]">
-                          {demoMode
-                            ? t("contactDirectoryListedLabel")
-                            : t("contactApprovedNumberLabel")}
+                          {number.publicActionEnabled
+                            ? t("contactApprovedNumberLabel")
+                            : t("contactDirectoryListedLabel")}
                         </p>
-                        {demoMode ? (
-                          <p className="mt-1.5 font-display text-[19px] font-semibold leading-none tracking-[-0.01em] text-navy sm:text-[21px]">
-                            {number.display}
-                          </p>
-                        ) : (
+                        {number.publicActionEnabled ? (
                           <a
                             href={number.telHref}
                             className="mt-1.5 inline-flex min-h-11 items-center font-display text-[19px] font-semibold leading-none tracking-[-0.01em] text-navy underline-offset-4 transition-colors duration-200 hover:text-primary hover:underline sm:text-[21px]"
                           >
                             {number.display}
                           </a>
+                        ) : (
+                          <p className="mt-1.5 font-display text-[19px] font-semibold leading-none tracking-[-0.01em] text-navy sm:text-[21px]">
+                            {number.display}
+                          </p>
                         )}
                       </div>
-                      {demoMode ? (
+                      {!number.publicActionEnabled ? (
                         <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-accent/25 bg-white px-2.5 py-1.5 text-[8px] font-bold uppercase leading-[1.35] tracking-[0.08em] text-accent-strong sm:text-[8.5px]">
                           <span
                             aria-hidden="true"

@@ -155,8 +155,11 @@ export const translations: Record<Language, Record<string, string>> = {
     appointmentPreviewBadge: "Preview mode",
     appointmentFormHeading: "Request an Appointment",
     appointmentFormIntro:
-      "Fill in your details below. All fields are required. This is a preview — no enquiry is submitted until the hospital enables its official channel.",
+      "Fill in your details below. All fields are required. Click Send Enquiry on WhatsApp to open your enquiry in WhatsApp, then review and send it.",
     appointmentNameLabel: "Patient Name",
+    appointmentWhatsAppSubmitButton: "Send Enquiry on WhatsApp",
+    appointmentWhatsAppNote:
+      "Your enquiry details will open in WhatsApp. Please review the message and tap Send to submit your enquiry.",
     appointmentNameHint:
       "Enter the patient's full name as it appears on ID.",
     appointmentNamePlaceholder: "e.g. Ramesh Kulkarni",
@@ -203,7 +206,7 @@ export const translations: Record<Language, Record<string, string>> = {
     contactPendingLabel: "Pending confirmation",
     contactDemoLabel: "Demo notice",
     contactDemoNotice:
-      "Directory-listed contact details require hospital confirmation before they are used for calls or WhatsApp.",
+      "The primary number below is active for calls. The other directory-listed number awaits hospital confirmation before it is used for calls or WhatsApp.",
     contactApprovedEmpty: "No approved contact numbers are available yet.",
     contactAppointmentHeading: "Need an appointment?",
     contactAppointmentNote: "Request an appointment through our enquiry form.",
@@ -423,8 +426,11 @@ export const translations: Record<Language, Record<string, string>> = {
     appointmentPreviewBadge: "पूर्वावलोकन मोड",
     appointmentFormHeading: "अपॉइंटमेंट मागवा",
     appointmentFormIntro:
-      "खालील तपशील भरा. सर्व फील्ड्स आवश्यक आहेत. हा पूर्वावलोकन आहे — हॉस्पिटलचे अधिकृत माध्यम सक्षम करण्यापर्यंत कोणतीही विचारपूस सादर केली जात नाही.",
+      "खालील तपशील भरा. सर्व फील्ड्स आवश्यक आहेत. 'व्हॉट्सऍपवर विचारपूस पाठवा' दाबा, तुमची विचारपूस व्हॉट्सऍपमध्ये उघडेल. कृपया तपासून पाठवा.",
     appointmentNameLabel: "रुग्णाचे नाव",
+    appointmentWhatsAppSubmitButton: "व्हॉट्सऍपवर विचारपूस पाठवा",
+    appointmentWhatsAppNote:
+      "तुमची विचारपूसची तपशील व्हॉट्सऍपमध्ये उघडतील. कृपया संदेशची तपासणी करा व पाठवण्यासाठी 'पाठवा' दाबा.",
     appointmentNameHint: "रुग्णाचे पूर्ण नाव जसे ओळखपत्रावर आहे तसेच प्रविष्ट करा.",
     appointmentNamePlaceholder: "उदा. रमेश कुलकर्णी",
     appointmentMobileLabel: "मोबाईल क्रमांक",
@@ -469,7 +475,7 @@ export const translations: Record<Language, Record<string, string>> = {
     contactPendingLabel: "पुष्टीच्या प्रतीक्षेत",
     contactDemoLabel: "डेमो सूचना",
     contactDemoNotice:
-      "सार्वजनिक नोंदीच्या संपर्क तपशीलांचा कॉल किंवा व्हाट्सअपसाठी उपयोग होण्यापूर्वी हॉस्पिटलची पुष्टी आवश्यक आहे.",
+      "खालील प्राथमिक क्रमांक कॉलसाठी सक्रिय आहे. इतर सार्वजनिक नोंदीचा क्रमांक हॉस्पिटलच्या पुष्टीच्या प्रतीक्षेत आहे, त्यानंतरच तो कॉल किंवा व्हॉट्सअपसाठी वापरला जाईल.",
     contactApprovedEmpty: "सध्या कोणताही मंजूर संपर्क क्रमांक उपलब्ध नाही.",
     contactAppointmentHeading: "अपॉइंटमेंट हवे आहे का?",
     contactAppointmentNote: "विचारपूस फॉर्मद्वारे अपॉइंटमेंट मागवा.",

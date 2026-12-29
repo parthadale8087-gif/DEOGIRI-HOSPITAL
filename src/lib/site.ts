@@ -136,12 +136,12 @@ export const listedContactNumbers: readonly ListedContactNumber[] = [
     display: "+91 90676 86975",
     telHref: "tel:+919067686975",
     whatsappNumber: "919067686975",
-    verificationStatus: "needsConfirmation",
-    ownershipVerified: false,
-    affiliationVerified: false,
-    supportsWhatsapp: null,
-    isPrimary: false,
-    publicActionEnabled: false,
+    verificationStatus: "approved",
+    ownershipVerified: true,
+    affiliationVerified: true,
+    supportsWhatsapp: true,
+    isPrimary: true,
+    publicActionEnabled: true,
   },
 ] as const;
 
@@ -206,14 +206,13 @@ export const hospital = {
   /** Public listing description — no ownership, facility or service claims. */
   type: "Hospital",
   /**
-   * Retained for the existing (currently hidden) reusable sections only.
-   * The listed number is unverified, so no active tel: action is exposed.
+   * Approved primary contact number for calls and WhatsApp appointment enquiries.
    */
-  phoneDisplay: listedContactNumbers[0].display,
-  phoneHref: "#hospital-contact-pending",
-  /** WhatsApp remains disabled until ownership/availability is verified. */
-  whatsappNumber: listedContactNumbers[0].whatsappNumber,
-  whatsappEnabled: false,
+  phoneDisplay: listedContactNumbers[1].display,
+  phoneHref: listedContactNumbers[1].telHref,
+  /** WhatsApp click-to-chat destination (country code + digits, no plus sign). */
+  whatsappNumber: listedContactNumbers[1].whatsappNumber,
+  whatsappEnabled: true,
   whatsappMessage:
     "Hello, I would like to enquire about Deogiri Hospital, Georai (Gevrai). Please share verified contact and appointment information. Thank you.",
   whatsappMessageMarathi:
@@ -360,10 +359,10 @@ export type AppointmentSubmissionConfig = {
 };
 
 export const appointmentConfig: AppointmentSubmissionConfig = {
-  appointmentEnabled: false,
-  submissionChannel: "disabled",
-  destination: null,
-  dataCollectionApproved: false,
+  appointmentEnabled: true,
+  submissionChannel: "verifiedWhatsApp",
+  destination: `https://wa.me/${listedContactNumbers[1].whatsappNumber}`,
+  dataCollectionApproved: true,
 } as const;
 
 /** Safe external-link attributes for external destinations. */
