@@ -1,0 +1,143 @@
+# Deogiri Hospital — Owner Approval Checklist
+
+**Project:** Deogiri Hospital Website (existing Tawde/Mane Next.js project, transformed in place on branch `deogiri-hospital`)
+**Status:** Private internal document — **not** rendered on the public website
+**Purpose:** Track facts, assets and permissions requiring written confirmation from Deogiri Hospital and Dr. Chetan S. Pawar before public launch
+
+---
+
+## 1. Qualifications and registration
+
+| # | Item | Current information on file | Status / action needed |
+| --- | --- | --- | --- |
+| 1 | Doctor's public display name | Dr. Chetan S. Pawar | Confirm exact preferred public name/spelling |
+| 2 | Qualification | BAMS (third-party directory) | Verify certificate/qualification and approve public wording |
+| 3 | University | Maharashtra University of Health Sciences (third-party directory) | Verify and approve public wording |
+| 4 | Graduation year | 2016 (third-party directory) | Verify and approve public publication |
+| 5 | Registration number | 83512 displayed on third-party directory | Verify current registration status and approve publication; keep unpublished until confirmed |
+| 6 | Medical council / registrar | Not independently verified | Confirm registering council and current status; do not invent |
+| 7 | Directory designation | "General Surgeon" (third-party directory) | Confirm whether this designation may be published; do not treat as verified credential automatically |
+| 8 | Experience | Directory records differ: 10+ / 11 years | Decide whether experience may be published; confirm exact wording or omit |
+| 9 | Biography / specialist registration | None supplied; do not invent | Supply approved biography/specialist credentials only if doctor wishes them published |
+| 10 | Second doctor profile | Dr. Amarja Pawar appears in a public directory | Confirm one-doctor-only website policy; **no second profile or photograph** to be created |
+
+---
+
+## 2. Hospital name and address
+
+| # | Item | Current information on file | Status / action needed |
+| --- | --- | --- | --- |
+| 11 | Hospital display name | Deogiri Hospital, General & Surgical Trauma | Approve exact public display name |
+| 12 | Short name | Deogiri Hospital | Confirm usage |
+| 13 | Full address | Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra – 431127, India | Confirm exact address, landmark and spelling of Georai (Gevrai) |
+| 14 | Ownership / management | Not independently established | Confirm ownership details only if hospital wants them published; otherwise make no ownership claims |
+
+---
+
+## 3. Phone numbers and contact ownership
+
+| # | Item | Current information on file | Status / action needed |
+| --- | --- | --- | --- |
+| 15 | Phone 1 ownership | +91 90755 34981 (publicly listed) | Confirm number belongs to hospital, who answers, and whether it may be published |
+| 16 | Phone 2 ownership | +91 90676 86975 (publicly listed) | Confirm number belongs to hospital and whether it may be published |
+| 17 | Primary contact number | Not decided | Confirm which number is primary for calls and appointment enquiries |
+| 18 | WhatsApp availability | Not confirmed | Confirm whether either number is on WhatsApp and approve WhatsApp messaging before enabling buttons |
+| 19 | Email / website domain | Not supplied | Confirm only if hospital wants them published |
+
+---
+
+## 4. Services and facilities
+
+| # | Item | Current information on file | Status / action needed |
+| --- | --- | --- | --- |
+| 20 | Medical services list | None verified; only directory designation exists | Provide approved list of services/consultations |
+| 21 | General surgery services | Implied by "General & Surgical Trauma" display name only | Confirm exact surgical services and approved wording |
+| 22 | Trauma / emergency services | Implied by display name only; **not verified** | Confirm whether emergency/trauma care is offered, eligibility, hours and whether "24/7" may be claimed |
+| 23 | Facilities | Not supplied | Confirm inpatient beds, ICU, operation theatre, diagnostics, pharmacy, ambulance, oxygen, etc. only if accurate |
+| 24 | Specialities / departments | Not supplied | Confirm approved list; do not copy reference-site statistics or departments |
+| 25 | Reviews, awards, accreditations | None supplied | Do not publish any reviews, awards, ratings or accreditations without written approval and evidence |
+
+---
+
+## 5. Operating hours and fees
+
+| # | Item | Current information on file | Status / action needed |
+| --- | --- | --- | --- |
+| 26 | Operating hours / OPD schedule | Directory listings differ | Confirm exact days, hours and doctor availability; keep unpublished until confirmed |
+| 27 | Consultation fee | Directory mentions ₹100 | Confirm current fee and whether it may be published; keep unpublished until confirmed |
+| 28 | Emergency hours | Not confirmed | Confirm separately if emergency/trauma services are advertised |
+
+---
+
+## 6. Location and map
+
+| # | Item | Current information on file | Status / action needed |
+| --- | --- | --- | --- |
+| 29 | Map pin / coordinates | No verified Deogiri coordinates or Google Maps Place ID | Provide or approve exact Google Maps listing/pin before publication |
+| 30 | Directions destination | Pending verified map pin | Approve directions wording/destination once map pin confirmed |
+
+---
+
+## 7. Photograph permission
+
+| # | Item | Current information on file | Status / action needed |
+| --- | --- | --- | --- |
+| 31 | Doctor photograph file | `public/images/doctor-chetan-pawar.jpg` (supplied) | Confirm this is an authentic photograph of Dr. Chetan S. Pawar |
+| 32 | Written permission to publish | Pending | Obtain written consent from Dr. Chetan S. Pawar for website use |
+| 33 | Placement restriction | Homepage hero only; not used in About or Doctor profile section | Confirm continued homepage-hero-only placement |
+| 34 | Medical advertising compliance | Applicable Indian medical-profession communication rules apply | Confirm published photo/context complies; keep approval on file |
+| 35 | No additional doctor images | Only one authorised photograph | Do not source stock or AI-generated doctor faces; no second doctor photo |
+| 36 | Photo editing | Supplied photo shown unaltered, natural proportions preserved | Confirm no edits/crops beyond responsive framing are required |
+
+---
+
+## 8. Logo and brand identity approval
+
+| # | Item | Current information on file | Status / action needed |
+| --- | --- | --- | --- |
+| 37 | Proposed hospital logo | `public/images/deogiri-hospital-logo.png` (supplied; treated as **proposed**, not officially approved) | Obtain written approval of logo artwork and identity usage |
+| 38 | Header / mobile menu logo | Uses proposed logo via central `assets.hospitalLogo` | Approve final header placement/sizing after Prompt 2 |
+| 39 | Footer logo | Uses proposed logo via shared `Logo` component | Approve footer usage |
+| 40 | Favicon / app icons | `src/app/icon.png` (128×128) and `src/app/apple-icon.png` (180×180), derived from proposed logo emblem | Approve favicon/app icon use |
+| 41 | Compact emblem | `public/images/deogiri-hospital-emblem.png`, derived crop of logo cross mark | Approve use in badge/placeholder slots |
+| 42 | Social/structured data image | Proposed logo used for Open Graph/Twitter image and LocalBusiness JSON-LD | Approve or supply a dedicated social image |
+| 43 | Brand colours | Proposed navy `#12345A`, teal `#13A89E`, white `#FFFFFF`, background `#F4F8FB`, text `#253449` | Approve palette before Prompt 2 applies it globally |
+
+---
+
+## 9. Content and launch approval (later prompts)
+
+| # | Item | Status |
+| --- | --- | --- |
+| 44 | English website content | Pending Prompt 2+ drafting and hospital review |
+| 45 | Marathi website content | Pending Prompt 2+ drafting and hospital review |
+| 46 | Public research sources | KiviHealth hospital listing, KiviHealth doctor profile, eCMPCB, Jan Arogya Seva — third-party directory details not independently verified |
+| 47 | Different-hospital restriction | `deogirihospital.com` belongs to a different Phulambri hospital — no content/assets to be reused |
+| 48 | Launch sign-off | Required after all items above are confirmed and Prompt 6 QA is complete |
+
+---
+
+## Publication safeguards (internal only)
+
+The following remain **unpublished / inactive** until hospital confirmation:
+
+- Doctor registration number (83512) and any "verified/active" registration badge.
+- Doctor experience (conflicting 10+ / 11 years records).
+- Doctor biography, professional title or specialist registration.
+- Consultation fee (₹100 directory listing).
+- Operating hours / OPD schedule (conflicting listings).
+- Services, facilities, emergency, trauma and 24/7 claims.
+- Reviews, awards, ratings and accreditations.
+- Map pin / coordinates / directions destination specific to Deogiri Hospital.
+- WhatsApp buttons and appointment changes (Prompt 1 leaves existing configuration untouched).
+- Second doctor profile or photograph (Dr. Amarja Pawar is not profiled).
+- Any content or assets from `deogirihospital.com` (different Phulambri hospital) or the CARE WELL design reference.
+
+---
+
+## Notes
+
+- This checklist is an internal project document. It must **not** appear on the public-facing website.
+- The working site on branch `deogiri-hospital` still contains Tawde public wording and theme during Prompt 1; it is **not** a launch-ready Deogiri website and must not be deployed as final content.
+- Uncertain details are intentionally omitted from public pages rather than guessed or invented.
+- Written confirmations should be retained on file before launch.

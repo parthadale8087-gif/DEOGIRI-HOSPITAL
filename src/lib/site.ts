@@ -26,39 +26,44 @@ if (process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_SITE_URL) 
 }
 
 /**
- * Centralised image asset register for the Tawde Hospital transformation.
+ * Centralised image asset register for the Deogiri Hospital transformation.
  *
- * The supplied Tawde Hospital logo is the authoritative brand artwork. The
- * emblem is a direct crop of that master (colours and proportions unchanged)
- * used only where a compact mark is required, and app icons are derived from
- * the same emblem. The design reference is local-only and must never be
- * rendered on public pages.
+ * The supplied Deogiri Hospital logo is a proposed identity (pending hospital
+ * approval), not an officially approved brand artwork. The emblem is a direct
+ * crop of the left-hand cross mark of that logo (colours and proportions
+ * unchanged) used only where a compact mark is required; app icons are derived
+ * from the same logo. The doctor photograph is supplied for the homepage hero
+ * only and is never used in the About or Doctor profile sections. The design
+ * reference is local-only and must never be rendered on public pages.
+ *
+ * Old Tawde Hospital assets remain in the repository for reference but are no
+ * longer referenced by active Deogiri image slots.
  */
 export const assets = {
   hospitalLogo: {
-    src: "/images/tawde-hospital-logo.png",
+    src: "/images/deogiri-hospital-logo.png",
     width: 1536,
     height: 1024,
-    alt: "Tawde Hospital — logo",
+    alt: "Deogiri Hospital, General & Surgical Trauma — proposed logo",
   },
   hospitalEmblem: {
-    src: "/images/tawde-hospital-emblem.png",
-    width: 588,
-    height: 447,
+    src: "/images/deogiri-hospital-emblem.png",
+    width: 451,
+    height: 428,
     alt: "",
   },
   doctorPortrait: {
     /** Supplied photograph, unaltered (actual payload PNG; .jpg kept as supplied). */
-    src: "/images/doctor-pradip-tawde.jpg",
-    width: 1278,
-    height: 1230,
-    alt: "Portrait of Dr. Pradip Tawde, Pulmonology / Chest Physician at Tawde Hospital, Hadgaon",
-    /** Configurable face-safe focal point for the existing 4:5 portrait frames. */
-    objectPosition: "50% 18%",
+    src: "/images/doctor-chetan-pawar.jpg",
+    width: 1156,
+    height: 1361,
+    alt: "Portrait of Dr. Chetan S. Pawar",
+    /** Configurable face-safe focal point for the existing 4:5 hero portrait frame. */
+    objectPosition: "50% 20%",
   },
   designReference: {
     /** Local design reference only — never rendered on the public website. */
-    path: "design-reference/tawde-reference-homepage.webp",
+    path: "design-reference/deogiri-reference-homepage.webp",
     note: "Supplied layout reference (JPEG payload stored with a .webp extension as supplied).",
   },
 } as const;
@@ -243,16 +248,14 @@ export const doctor = {
 /**
  * Doctor-section photograph visibility.
  *
- * The original supplied photograph of Dr. Pradip Tawde is shown unaltered in
- * a restrained, factual directory presentation (no promotional overlay or
- * retouching). Publication requires the doctor's approval and compliance with
- * applicable Indian medical-professional communication rules; written approval
- * should be kept on file before launch. Setting
- * `NEXT_PUBLIC_DOCTOR_PORTRAIT_APPROVED=false` is an explicit opt-out that
- * restores the brand-led non-photographic panel.
+ * Deogiri Hospital authorises a single doctor photograph and it is reserved
+ * exclusively for the homepage hero (`assets.doctorPortrait`). The Doctor
+ * profile section always renders the brand-led non-photographic panel, so no
+ * doctor photograph appears outside the homepage hero — including the About
+ * and Doctor profile sections.
  */
 export const doctorPortraitVisibility = {
-  approved: process.env.NEXT_PUBLIC_DOCTOR_PORTRAIT_APPROVED !== "false",
+  approved: false,
 } as const;
 
 /**

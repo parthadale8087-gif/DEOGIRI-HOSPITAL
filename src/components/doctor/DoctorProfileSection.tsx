@@ -4,7 +4,6 @@ import Image from "next/image";
 import {
   assets,
   doctor,
-  doctorPortraitVisibility,
   doctorRegistrationVisibility,
 } from "@/lib/site";
 import { SectionHeader } from "@/components/shared/SectionHeader";
@@ -16,11 +15,13 @@ import { useLanguage } from "@/lib/language";
 /**
  * Doctor profile section (#doctor).
  *
- * Factual directory-style profile: name, listed speciality, supplied portrait
- * in a restrained frame, listed qualifications and the associated hospital.
- * No promotional claims, no invented credentials and no unfinished internal
- * verification notes are rendered publicly. Registration details render only
- * when `NEXT_PUBLIC_DOCTOR_REGISTRATION_PUBLISHED=true`.
+ * Factual directory-style profile: name, listed speciality, brand-led
+ * non-photographic panel, listed qualifications and the associated hospital.
+ * The supplied doctor photograph is reserved for the homepage hero only and
+ * is never rendered in this section. No promotional claims, no invented
+ * credentials and no unfinished internal verification notes are rendered
+ * publicly. Registration details render only when
+ * `NEXT_PUBLIC_DOCTOR_REGISTRATION_PUBLISHED=true`.
  */
 export function DoctorProfileSection() {
   const { t } = useLanguage();
@@ -49,9 +50,9 @@ export function DoctorProfileSection() {
         />
 
         <div className="grid grid-cols-1 gap-y-7 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:items-start lg:gap-x-10 xl:gap-x-12">
-          {/* Factual directory portrait */}
+          {/* Brand-led non-photographic panel (doctor photo is hero-only) */}
           <div className="mx-auto w-full max-w-[320px] lg:mx-0">
-            <DoctorPhoto />
+            <PortraitPlaceholder />
           </div>
 
           {/* Profile details */}
@@ -102,47 +103,10 @@ export function DoctorProfileSection() {
 }
 
 /**
- * Doctor photograph area — original supplied photo, unaltered, in a restrained
- * factual directory card when enabled. An explicit env opt-out restores the
- * brand-led non-photographic card.
- */
-function DoctorPhoto() {
-  const { t } = useLanguage();
-
-  if (doctorPortraitVisibility.approved) {
-    return (
-      <figure className="overflow-hidden rounded-[24px] border border-line bg-white p-2 shadow-portrait ring-1 ring-navy/[0.04]">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-tint">
-          <Image
-            src={assets.doctorPortrait.src}
-            alt={assets.doctorPortrait.alt}
-            width={assets.doctorPortrait.width}
-            height={assets.doctorPortrait.height}
-            sizes="(min-width: 1024px) 320px, (min-width: 640px) 320px, 80vw"
-            className="h-full w-full object-cover"
-            style={{ objectPosition: assets.doctorPortrait.objectPosition }}
-            loading="lazy"
-          />
-        </div>
-        <figcaption className="px-2.5 pb-1.5 pt-3.5">
-          <p className="font-display text-[16px] font-semibold leading-none tracking-[-0.01em] text-navy sm:text-[17px]">
-            {t("doctorName")}
-          </p>
-          <p className="mt-1.5 text-[9.5px] font-bold uppercase leading-[1.5] tracking-[0.12em] text-muted">
-            {t("doctorListedSpecialityLabel")} · {doctor.listedSpeciality}
-          </p>
-        </figcaption>
-      </figure>
-    );
-  }
-
-  return <PortraitPlaceholder />;
-}
-
-/**
- * Brand-consistent non-photographic card kept as an explicit opt-out when
- * `NEXT_PUBLIC_DOCTOR_PORTRAIT_APPROVED=false`. Built only from Tawde design
- * tokens and the supplied emblem — no synthetic photo.
+ * Brand-consistent non-photographic card for the Doctor profile section.
+ * The sole authorised doctor photograph is reserved for the homepage hero, so
+ * this section never renders a doctor image. Built only from existing design
+ * tokens and the supplied Deogiri emblem — no synthetic photo.
  */
 function PortraitPlaceholder() {
   const { t } = useLanguage();

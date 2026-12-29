@@ -9,13 +9,13 @@ type LogoProps = {
 };
 
 /**
- * Official Tawde Hospital logo.
+ * Proposed Deogiri Hospital logo (pending hospital approval).
  *
- * Renders the supplied master artwork `public/images/tawde-hospital-logo.png`
- * (1536×1024, transparent RGBA) directly — no recreation, recolouring or
- * distortion. The full transparent canvas is kept with `object-contain`, so
- * proportions and clarity match the source file; the height utilities choose a
- * size that keeps the visible lockup balanced in the header and drawer.
+ * Renders the supplied master artwork `public/images/deogiri-hospital-logo.png`
+ * (1536×1024, white background) directly — no recreation, recolouring or
+ * distortion. The full canvas is kept with `object-contain`, so proportions and
+ * clarity match the source file; the height utilities choose a size that keeps
+ * the visible lockup balanced in the header, footer and drawer.
  */
 export function Logo({
   className = "h-[60px]",

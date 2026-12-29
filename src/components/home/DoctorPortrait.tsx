@@ -5,13 +5,14 @@ import { assets, portraitApproval } from "@/lib/site";
 import { useLanguage } from "@/lib/language";
 
 /**
- * Hero doctor visual for Dr. Pradip Tawde.
+ * Homepage hero doctor visual for Dr. Chetan S. Pawar.
  *
- * The original supplied photograph is shown unaltered inside the arched
+ * The sole authorised supplied photograph is shown unaltered inside the arched
  * portrait frame with responsive `object-cover` cropping focused on the face.
- * The focal point is configured centrally in `assets.doctorPortrait`.
- * Setting `NEXT_PUBLIC_PORTRAIT_APPROVED=false` explicitly is an opt-out that
- * restores the brand-led placeholder for the same frame.
+ * This is the only section allowed to render the doctor photograph. The focal
+ * point is configured centrally in `assets.doctorPortrait`. Setting
+ * `NEXT_PUBLIC_PORTRAIT_APPROVED=false` explicitly is an opt-out that restores
+ * the brand-led placeholder for the same frame.
  */
 export function DoctorPortrait() {
   if (!portraitApproval.confirmed) {
