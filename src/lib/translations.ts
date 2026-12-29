@@ -229,6 +229,64 @@ export const translations: Record<Language, Record<string, string>> = {
       "Get Directions will be enabled once the exact map location is confirmed by the hospital.",
     getDirections: "Get Directions",
 
+    // ---------- FAQ ----------
+    faqEyebrow: "Frequently Asked Questions",
+    faqHeading: "Frequently Asked Questions",
+    faqIntro:
+      "Find helpful information about Deogiri Hospital, its location and the available enquiry process.",
+    faqQ1: "Where is Deogiri Hospital located?",
+    faqA1:
+      "Deogiri Hospital is located at Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra – 431127, India. This address is publicly listed and is awaiting direct confirmation from the hospital.",
+    faqQ2: "Which doctor is featured on the website?",
+    faqA2:
+      "Dr. Chetan S. Pawar is the doctor featured in this proposed website profile for Deogiri Hospital. Qualifications, registration details and practice information will be published only after confirmation from Dr. Pawar and the hospital.",
+    faqQ3: "What medical services are associated with the hospital?",
+    faqA3:
+      "The proposed website currently presents directory-listed categories such as general healthcare, general surgery and trauma care. These are provisional and the actual services must be confirmed with hospital management. No unverified services or procedures are promised.",
+    faqQ4: "How can I request an appointment?",
+    faqA4:
+      "The website includes an appointment enquiry interface where you can share your preferred date and time. However, the submission channel is not yet activated, so appointments cannot be submitted or confirmed online at this time.",
+    faqQ5: "What are the hospital timings?",
+    faqA5:
+      "Official operating and consultation timings are awaiting confirmation from hospital management. Conflicting directory listings are not published. Please contact the hospital directly for current timings.",
+    faqQ6: "What are the consultation fees?",
+    faqA6:
+      "Official consultation fees have not yet been confirmed by Deogiri Hospital. Any fee figures seen in third-party directories are not approved for publication here.",
+    faqQ7: "How can I contact the hospital?",
+    faqA7:
+      "Public directory listings contain contact numbers for Deogiri Hospital, but these numbers require hospital confirmation before they are activated for calls or WhatsApp. Please check back once the hospital has verified its official contact details.",
+    faqQ8: "How can I find the hospital?",
+    faqA8:
+      "Deogiri Hospital is listed at Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra – 431127, India. The exact Google Maps pin and hospital entrance are awaiting hospital confirmation and are not shown on this website until verified.",
+    faqCallToAction:
+      "For confirmed appointment, contact and location details, please check back once the hospital has verified its official information.",
+
+    // ---------- Visitor Guidance ----------
+    visitorEyebrow: "Before Your Visit",
+    visitorHeading: "Before Your Visit",
+    visitorIntro:
+      "Helpful information to review before visiting Deogiri Hospital. All details are pending hospital confirmation.",
+    visitorLocationLabel: "Hospital location",
+    visitorLocation:
+      "Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra – 431127, India. This address is publicly listed and awaiting direct hospital confirmation.",
+    visitorDocumentsLabel: "Previous medical documents",
+    visitorDocuments:
+      "You may bring previous prescriptions and relevant medical reports, if available, to help the doctor understand your medical history. This is a general suggestion, not a mandatory hospital requirement.",
+    visitorAppointmentLabel: "Appointment enquiries",
+    visitorAppointment:
+      "The online appointment enquiry interface is currently in DEMO mode and is not submitting requests. The hospital's official contact channel will be enabled after confirmation.",
+    visitorTimingsLabel: "Visit timings",
+    visitorTimings:
+      "Official visit and consultation timings need to be confirmed directly with hospital management. Please contact the hospital for current timings before planning your visit.",
+    visitorContactLabel: "Contact information",
+    visitorContact:
+      "The contact numbers listed publicly need hospital verification before they are activated for calls or WhatsApp. Verified contact details will be published once confirmed by the hospital.",
+
+    // ---------- Need More Information ----------
+    needMoreInfoHeading: "Need More Information?",
+    needMoreInfoMessage:
+      "Official contact, appointment and location details for Deogiri Hospital are awaiting hospital confirmation. Verified information will be published here once approved.",
+
     // ---------- Mobile menu ----------
     mobileHospitalInfoHeading: "Hospital Information",
 
@@ -436,6 +494,64 @@ export const translations: Record<Language, Record<string, string>> = {
     locationDirectionsDisabledNote:
       "दिशा मिळवा (Get Directions) हॉस्पिटलद्वारे खऱ्या मॅप स्थानाची पुष्टी केल्यावर सक्षम केले जाईल.",
     getDirections: "दिशा मिळवा",
+
+    // ---------- FAQ ----------
+    faqEyebrow: "अवारंकार्य व एकवार विचारले जाणारे प्रश्न",
+    faqHeading: "अवारंकार्य व एकवार विचारले जाणारे प्रश्न",
+    faqIntro:
+      "देवगिरी हॉस्पिटल, त्यांचा स्थान व उपलब्ध विचारपूस प्रक्रियेबद्दल उपयुक्त माहिती खालीलप्रमाणे आहे.",
+    faqQ1: "देवगिरी हॉस्पिटल कुठे स्थित आहे?",
+    faqA1:
+      "देवगिरी हॉस्पिटल सरस्वती कॉलनी नं. १, शिवसेना कार्यालयाजवळ, बीड–जालना रस्ता, गेवराई (Gevrai), बीड, महाराष्ट्र – 431127, भारत येथे स्थित आहे. हा पत्ता सार्वजनिक सूचीमध्ये आहे व हॉस्पिटलकडून थेट पुष्टीच्या प्रतीक्षेत आहे.",
+    faqQ2: "वेबसाइटवर कोणता डॉक्टर दर्शविलेला आहे?",
+    faqA2:
+      "डॉ. चेतन एस. पावार देवगिरी हॉस्पिटलच्या प्रस्तावित वेबसाइट प्रोफाइलमध्ये समाविष्ट असलेले डॉक्टर आहेत. पात्रता, नोंदणी तपशील व प्रॅक्टिस माहिती डॉ. पावार आणि हॉस्पिटलकडून पुष्टी झाल्यावरच प्रकाशित केली जाईल.",
+    faqQ3: "हॉस्पिटलशी कोणती वैद्यकीय सेवा संबंधित आहे?",
+    faqA3:
+      "प्रस्तावित वेबसाइटवर सध्या सार्वजनिक नोंदीच्या श्रेणी दर्शवल्या आहेत जसे की सामान्य आरोग्यसेवा, जनरल सर्जरी व ट्रॉमा केअर. ही तात्पुरती श्रेणी असून वास्तविक सेवा हॉस्पिटल व्यवस्थापनाकडून पुष्टीकृत केली पाहिजे. कोणतीही असत्यापित सेवा किंवा प्रक्रियेचा वादा केला जात नाही.",
+    faqQ4: "मला अपॉइंटमेंट कसा मागता येईल?",
+    faqA4:
+      "वेबसाइटवर अपॉइंटमेंट विचारपूस इंटरफेस उपलब्ध आहे जिथे आपली पसंतीची तारीख व वेळ शेअर केली जाऊ शकते. परंतु सादरीकरण चॅनल सध्या सक्षम केलेले नाही, त्यामुळे ऑनलाइन अपॉइंटमेंट सादर किंवा पुष्टीकृत केला जाऊ शकत नाही.",
+    faqQ5: "हॉस्पिटलचे वेळ काय आहे?",
+    faqA5:
+      "हॉस्पिटलचे अधिकृत संचालन व सल्लामसलत वेळ हॉस्पिटल व्यवस्थापनाकडून पुष्टीच्या प्रतीक्षेत आहे. विरोधित सार्वजनिक नोदीची वेळ प्रकाशित केली जात नाही. सध्याच्या वेळेसाठी कृपया हॉस्पिटलशी थेट संपर्क साधा.",
+    faqQ6: "सल्लामसलत फी काय आहे?",
+    faqA6:
+      "देवगिरी हॉस्पिटलकडून अधिकृत सल्लामसलत फी अद्याप पुष्टीकृत केलेली नाही. तिसऱ्या पक्षाच्या निर्देशिकेत दिसलेली कोणतीही फी येथे प्रकाशित करण्यास मंजूर नाही.",
+    faqQ7: "मी हॉस्पिटलशी कसा संपर्क साधू शकतो?",
+    faqA7:
+      "सार्वजनिक नोदीच्या नोंदींमध्ये देवगिरी हॉस्पिटलचे संपर्क क्रमांक आहेत, परंतु या क्रमांकांना कॉल किंवा व्हाट्सअपसाठी सक्षम करण्यापूर्वी हॉस्पिटलची पुष्टी आवश्यक आहे. हॉस्पिटलकडून त्यांचे अधिकृत संपर्क तपशील पुष्टीकृत झाल्यावर कृपया पुन्हा तपासा.",
+    faqQ8: "मी हॉस्पिटल कसे शोधू शकतो?",
+    faqA8:
+      "देवगिरी हॉस्पिटल सरस्वती कॉलनी नं. १, शिवसेना कार्यालयाजवळ, बीड–जालना रस्ता, गेवराई (Gevrai), बीड, महाराष्ट्र – 431127, भारत या पत्त्यावर सूचीबद्ध आहे. खऱ्या गूगल मॅप पिन व हॉस्पिटल प्रवेशद्वाराची पुष्टी हॉस्पिटलकडून प्रतीक्षेत आहे व पुष्टीपर्यंत वेबसाइटवर दर्शविले जात नाही.",
+    faqCallToAction:
+      "पुष्टीकृत अपॉइंटमेंट, संपर्क व स्थान तपशीलासाठी, हॉस्पिटलकडून अधिकृत माहिती पुष्टीकृत होईपर्यंत कृपया पुन्हा तपासा.",
+
+    // ---------- Visitor Guidance ----------
+    visitorEyebrow: "आपली भेटपूर्वी",
+    visitorHeading: "आपली भेटपूर्वी",
+    visitorIntro:
+      "देवगिरी हॉस्पिटलला भेट देण्यापूर्वी तपासण्यासाठी उपयुक्त माहिती. सर्व तपशील हॉस्पिटल पुष्टीच्या प्रतीक्षेत आहेत.",
+    visitorLocationLabel: "हॉस्पिटल स्थान",
+    visitorLocation:
+      "सरस्वती कॉलनी नं. १, शिवसेना कार्यालयाजवळ, बीड–जालना रस्ता, गेवराई (Gevrai), बीड, महाराष्ट्र – 431127, भारत. हा पत्ता सार्वजनिक सूचीमध्ये आहे व हॉस्पिटलकडून थेट पुष्टीच्या प्रतीक्षेत आहे.",
+    visitorDocumentsLabel: "मागील वैद्यकीय कागदपत्रे",
+    visitorDocuments:
+      "जर उपलब्ध असतील, तर आपले मागील औषधोपचार सल्ला व संबंधित वैद्यकीय अहवाल आणू शकता, जेणेकरून डॉक्टराला तुमचा वैद्यकीय इतिहास समजून घेता येईल. हे एक सामान्य सुझाव आहे, हॉस्पिटलची आवश्यकता नाही.",
+    visitorAppointmentLabel: "अपॉइंटमेंट विचारपूस",
+    visitorAppointment:
+      "ऑनलाइन अपॉइंटमेंट विचारपूस इंटरफेस सध्या डेमो मोडमध्ये आहे व विचारपूस सादर करत नाही. हॉस्पिटलचं अधिकृत संपर्क चॅनल पुष्टीनंतर सक्षम केले जाईल.",
+    visitorTimingsLabel: "भेटीच्या वेळ",
+    visitorTimings:
+      "ऑफिशियल भेट व सल्लामसलत वेळ हॉस्पिटल व्यवस्थापनाकडून थेट पुष्टीकृत केली पाहिजे. भेट नियोजित करण्यापूर्वी सध्याच्या वेळेसाठी हॉस्पिटलशी संपर्क साधा.",
+    visitorContactLabel: "संपर्क माहिती",
+    visitorContact:
+      "सार्वजनिकरित्या नोंदवलेले संपर्क क्रमांक कॉल किंवा व्हाट्सअपसाठी सक्षम करण्यापूर्वी हॉस्पिटलकडून पडताळले जाणे आवश्यक आहे. पडताळलेले संपर्क तपशील हॉस्पिटलकडून पुष्टीकृत झाल्यावर प्रकाशित केले जाईल.",
+
+    // ---------- Need More Information ----------
+    needMoreInfoHeading: "अधिक माहितीची आवश्यकता आहे का?",
+    needMoreInfoMessage:
+      "देवगिरी हॉस्पिटलच्या अधिकृत संपर्क, अपॉइंटमेंट व स्थान तपशील हॉस्पिटल पुष्टीच्या प्रतीक्षेत आहेत. मंजूरी मिळाल्यानंतर पडताळलेली माहिती येथे प्रकाशित केली जाईल.",
 
     // ---------- Mobile menu ----------
     mobileHospitalInfoHeading: "हॉस्पिटलची माहिती",

@@ -599,9 +599,10 @@ export type NavItem = {
  * Primary navigation in page order.
  *
  * Links only to implemented and factually safe sections on the active page:
- * Home, About Hospital, Doctor, Medical Services, Appointment, Contact and
- * Location. Unfinished legacy sections remain in the repository as reusable
- * components but are not rendered and are not linked in the navigation.
+ * Home, About Hospital, Doctor, Medical Services, Appointment, Contact,
+ * Location and FAQ. Unfinished legacy sections remain in the repository as
+ * reusable components but are not rendered and are not linked in the
+ * navigation.
  */
 export const primaryNavigation: readonly NavItem[] = [
   { label: "Home", href: "#top", current: true },
@@ -611,4 +612,5 @@ export const primaryNavigation: readonly NavItem[] = [
   { label: "Appointment", href: "#appointment" },
   { label: "Contact", href: "#contact" },
   { label: "Location", href: "#location" },
+  { label: "FAQ", href: "#faq" },
 ];

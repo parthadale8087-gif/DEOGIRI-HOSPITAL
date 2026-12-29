@@ -2,7 +2,7 @@
 
 Bilingual (English / Marathi) website for **Deogiri Hospital, General & Surgical Trauma**, Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra – 431127.
 
-> **Current status:** Prompt 4 of 6 — Deogiri brand, homepage, About Hospital, Doctor Profile, Medical Services, Appointment Enquiry, Contact Information and Hospital Location are implemented on branch `deogiri-hospital`. The site remains in demo/noindex mode unless a dedicated domain and indexation switch are explicitly configured. The supplied logo is a proposed identity pending hospital approval, and the listed phone numbers remain inactive pending verification.
+> **Current status:** Prompt 5 of 6 — Deogiri brand, homepage, About Hospital, Doctor Profile, Medical Services, Appointment Enquiry, Contact Information, Hospital Location, Frequently Asked Questions, Before Your Visit visitor guidance, footer refinement and navigation consistency are implemented on branch `deogiri-hospital`. The site remains in demo/noindex mode unless a dedicated domain and indexation switch are explicitly configured. The supplied logo is a proposed identity pending hospital approval, and the listed phone numbers remain inactive pending verification.
 
 Project facts, research restrictions and pending approvals are tracked in [`DEOGIRI_PROJECT_BRIEF.md`](./DEOGIRI_PROJECT_BRIEF.md) and [`DEOGIRI_OWNER_APPROVAL_CHECKLIST.md`](./DEOGIRI_OWNER_APPROVAL_CHECKLIST.md). These are internal documents and are never rendered on the public website.
 
@@ -19,10 +19,12 @@ Project facts, research restrictions and pending approvals are tracked in [`DEOG
 - Appointment Enquiry section (`#appointment`) — preview form with Patient Name, Mobile Number, Preferred Date and Preferred Time (all required), Indian mobile validation, valid-date checking with past dates disabled, and clear validation errors. Submission is disabled in DEMO mode; a valid submit shows a clear preview notice. No patient data is transmitted, stored or logged.
 - Contact Information section (`#contact`) — hospital identity, complete publicly listed address (shown once), both directory-listed numbers marked `needsConfirmation` (non-interactive, no `tel:`/WhatsApp links), discreet DEMO verification notice, and an appointment shortcut.
 - Hospital Location section (`#location`) — "Find Our Hospital", hospital name, full address, location icon, structured info card and map preview. Exact map pin/entrance unverified — no invented coordinates or marker; Get Directions disabled. States "Exact Google Maps location pending hospital confirmation."
-- Navy footer with proposed logo, identity, quick links (including Appointment, Contact, Location) and address.
+- Frequently Asked Questions section (`#faq`) — accessible accordion with 8 questions covering location, doctor, services, appointment requests, timings, fees, contact and finding the hospital. All answers based only on directory-listed information pending hospital confirmation.
+- Before Your Visit section (`#visitor-guidance`) — visitor guidance on hospital location, previous medical documents (general suggestion, not mandatory), appointment enquiries (DEMO mode), visit timings (awaiting confirmation) and contact information (verification pending).
+- Navy footer with proposed logo, identity, directory-listed address with demo verification notice, quick links (including Appointment, Contact, Location, FAQ) and dynamically updated copyright year.
 - No active phone, appointment or WhatsApp action while listed contact ownership/affiliation is unverified.
 
-Unfinished legacy sections (FAQ, Patient Information, Diabetes Care) remain in the repository as reusable components but are not rendered or linked on the active page.
+Unfinished legacy sections (Patient Information, Diabetes Care) remain in the repository as reusable components but are not rendered or linked on the active page.
 
 ---
 

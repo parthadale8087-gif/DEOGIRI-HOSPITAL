@@ -1,6 +1,6 @@
 # Deogiri Hospital — Project Master Brief
 
-**Project status:** Prompt 4 of 6 complete — Deogiri identity, homepage, About Hospital, Doctor Profile, Medical Services, Appointment Enquiry, Contact Information and Hospital Location implemented (demo/noindex verification notices active).
+**Project status:** Prompt 5 of 6 complete — Deogiri identity, homepage, About Hospital, Doctor Profile, Medical Services, Appointment Enquiry, Contact Information, Hospital Location, Frequently Asked Questions, Before Your Visit visitor guidance, footer refinement and navigation consistency implemented (demo/noindex verification notices active).
 **Repository:** existing Tawde Hospital / Mane Hospital Next.js project, continued in place (no new application created).
 **Working branch:** `deogiri-hospital` (created from `origin/main`; `main` remains unchanged).
 **Project directory:** `/Users/parthshivprasadadale/Documents/deogiri-hospital-website`
@@ -397,5 +397,56 @@ Completed in Prompt 4:
 
 Still deferred to later prompts:
 
-- FAQ, Patient Information and Diabetes Care sections. Phone/WhatsApp and map
+- Patient Information and Diabetes Care sections. Phone/WhatsApp and map
+  actions remain inactive pending hospital verification.
+
+---
+
+## 12. Prompt 5 scope and verification record
+
+Completed in Prompt 5:
+
+- **FAQ section (`#faq`)** — accessible accordion with 8 questions covering:
+  hospital location (directory-listed address, pending confirmation), featured
+  doctor (Dr. Chetan S. Pawar, no invented credentials), medical services
+  (directory-listed categories, must be confirmed), appointment requests
+  (interface exists but submission not activated), hospital timings (awaiting
+  confirmation), consultation fees (not confirmed), contact information
+  (numbers need verification), and finding the hospital (address shown, map pin
+  pending). Accordion supports click-to-expand, `aria-expanded`, keyboard
+  navigation, visible focus states, subtle transitions, and correct chevron
+  direction (down when collapsed, up when expanded). Desktop layout pairs the
+  accordion with a "Need More Information?" card; mobile stacks naturally.
+  Get Directions is gated by `getApprovedGoogleMapsDirectionsUrl()` and disabled
+  while map location is unverified.
+- **Before Your Visit section (`#visitor-guidance`)** — visitor guidance
+  covering hospital location, previous medical documents (general suggestion,
+  not mandatory), appointment enquiries (DEMO mode, not submitting), visit
+  timings (awaiting confirmation), and contact information (verification
+  pending). No invented registration procedures, visiting rules, admission
+  policies, payment methods or insurance claims.
+- **Footer refinement** — navy footer with hospital logo, name, designation,
+  directory-listed address with demo verification notice, quick links from
+  `primaryNavigation` (now including FAQ), and dynamically updated copyright
+  year. No unverified active phone links, fake social media, invented emails
+  or accreditation badges.
+- **Navigation consistency** — all 8 sections (Home, About Hospital, Doctor,
+  Medical Services, Appointment, Contact, Location, FAQ) linked in
+  `primaryNavigation` with correct anchors, sticky-header scroll offsets,
+  active-section tracking, smooth scrolling and mobile menu open/close. Footer
+  uses the same destinations.
+- **Translations (`src/lib/translations.ts`)** — natural EN/MR translations
+  for all FAQ questions/answers, visitor guidance, footer notices, "Need More
+  Information" card, and demo/pending-confirmation notices. Both directions
+  verified.
+- **Files modified:** `src/app/page.tsx`, `src/lib/site.ts`,
+  `src/lib/translations.ts`, `src/components/faq/FaqSection.tsx`,
+  `src/components/visitor-guidance/BeforeYourVisitSection.tsx` (new),
+  `src/components/layout/Footer.tsx`.
+- **Checks passed:** `npx tsc --noEmit`, `npm run lint`, `npm run build`.
+- **Not pushed, not deployed, `main` untouched.**
+
+Still deferred to later prompts:
+
+- Patient Information and Diabetes Care sections. Phone/WhatsApp and map
   actions remain inactive pending hospital verification.

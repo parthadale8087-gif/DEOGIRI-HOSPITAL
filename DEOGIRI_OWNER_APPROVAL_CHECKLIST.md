@@ -147,6 +147,22 @@
 | 65 | Operating hours | Not confirmed — not published on the site | Confirm OPD days/hours and whether they may be published |
 | 66 | Consultation hours by doctor | Not confirmed — not published on the site | Confirm whether consultation hours differ by doctor and whether per-doctor schedules may be published |
 
+---
+
+## 12. Prompt 5 confirmations — FAQ, Visitor Guidance, Footer and Navigation Consistency
+
+| # | Item | Current information on file | Status / action needed |
+| --- | --- | --- | --- |
+| 67 | Official hospital timings | Not confirmed — not published; FAQ states timings await confirmation | Confirm OPD days/hours and whether they may be published |
+| 68 | Consultation fees | Not confirmed — not published; FAQ states fees await confirmation | Confirm current consultation fee and whether it may be published |
+| 69 | Appointment enquiry process | Online interface exists in DEMO mode; submission channel disabled | Confirm how appointment enquiries should be received and processed |
+| 70 | Patient document guidance | General suggestion to bring previous prescriptions/reports; not a mandatory rule | Confirm whether this guidance is acceptable and whether additional document requirements exist |
+| 71 | FAQ content approval | 8 FAQ questions/answers drafted in EN + MR based on directory-listed info only | Review and approve all FAQ content before publication |
+| 72 | Marathi translations | All Prompt 5 UI copy translated into Marathi | Hospital to review Marathi translations for accuracy and natural phrasing |
+| 73 | Footer identity and branding | Navy footer with logo, hospital name, designation, address + demo notice, quick links from primaryNavigation | Approve footer layout, logo usage and branding elements |
+| 74 | Navigation consistency | All 8 sections (Home, About, Doctor, Services, Appointment, Contact, Location, FAQ) linked in nav and footer | Confirm navigation order and anchor targets |
+| 75 | Demo/noindex status | Site remains in demo/noindex mode with verification notices | Confirm when site may exit demo mode and be indexed |
+
 ## Publication safeguards (internal only)
 
 The following remain **unpublished / inactive** until hospital confirmation:

@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin, Navigation, Phone, PhoneCall } from "lucide-react";
-import { googleMaps, hospital } from "@/lib/site";
+import { MapPin, Navigation, PhoneCall } from "lucide-react";
+import {
+  getApprovedGoogleMapsDirectionsUrl,
+  googleMaps,
+} from "@/lib/site";
 import { SectionHeader } from "@/components/shared/SectionHeader";
-import { pillButtonBase, primaryPill } from "@/lib/styles";
 import { useLanguage } from "@/lib/language";
 
 type FaqItem = {
@@ -17,10 +19,10 @@ type FaqItem = {
  *
  * An accessible accordion of frequently asked questions answered only from
  * verified project information. On desktop the FAQ accordion sits beside a
- * compact "Need Help?" contact card so the full width is used purposefully.
+ * compact "Need More Information?" card so the full width is used purposefully.
  * No fees, opening hours, emergency services, insurance or diagnostic-facility
- * claims are invented; visitors are directed to call the hospital for those
- * details.
+ * claims are invented; visitors are directed to confirm details with the
+ * hospital directly.
  */
 export function FaqSection() {
   const { t } = useLanguage();
@@ -37,6 +39,8 @@ export function FaqSection() {
   ];
 
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const mapApproved = googleMaps.verificationStatus === "approved";
+  const approvedDirectionsUrl = getApprovedGoogleMapsDirectionsUrl();
 
   return (
     <section
@@ -82,7 +86,7 @@ export function FaqSection() {
             ))}
           </div>
 
-          {/* Right column — Need Help contact card */}
+          {/* Right column — Need More Information card */}
           <div className="hidden lg:block">
             <div className="overflow-hidden rounded-[24px] border border-line bg-white p-6 sm:p-8 shadow-panel ring-1 ring-navy/[0.04]">
               <div className="flex items-start gap-3 sm:gap-4 mb-5 sm:mb-6">
@@ -93,47 +97,17 @@ export function FaqSection() {
                 />
                 <div className="min-w-0">
                   <p className="text-[10px] font-bold uppercase leading-none tracking-[0.12em] text-muted sm:text-[10.5px]">
-                    {t("contactHospitalCardLabel")}
+                    {t("needMoreInfoHeading")}
                   </p>
-                  <a
-                    href={hospital.phoneHref}
-                    className="mt-1 inline-flex min-h-11 items-center gap-2.5 font-display text-[20px] font-semibold leading-none tracking-[-0.01em] text-navy transition-colors duration-200 hover:text-primary sm:text-[22px]"
-                  >
-                    <span className="whitespace-nowrap">{hospital.phoneDisplay}</span>
-                  </a>
+                  <p className="mt-1 text-[13px] leading-relaxed text-ink sm:text-[13.5px]">
+                    {t("needMoreInfoMessage")}
+                  </p>
                 </div>
               </div>
 
-              <a
-                href={hospital.phoneHref}
-                aria-label={t("appointmentCallButton")}
-                className={`${pillButtonBase} ${primaryPill} mt-4 w-full shrink-0 items-center justify-center gap-2.5 px-6 text-[11px] sm:h-[52px] sm:w-auto sm:px-7 sm:text-[11.5px]`}
-              >
-                <Phone
-                  aria-hidden="true"
-                  className="size-[17px] shrink-0"
-                  strokeWidth={2}
-                />
-                <span className="whitespace-nowrap">{t("appointmentCallButton")}</span>
-              </a>
-
-              <p className="mt-5 text-[12.5px] leading-relaxed text-muted sm:text-[13px]">
-                {t("appointmentNote")}
-              </p>
-
-              <div className="mt-6 border-t border-line pt-5">
-                <div className="flex items-start gap-2 sm:gap-2.5 mb-3">
-                  <MapPin
-                    aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-primary sm:size-5"
-                    strokeWidth={1.9}
-                  />
-                  <span className="text-[13px] leading-relaxed text-ink sm:text-[13.5px]">
-                    {t("patientLocation")}
-                  </span>
-                </div>
+              {mapApproved && approvedDirectionsUrl ? (
                 <a
-                  href={googleMapsDirectionsUrl()}
+                  href={approvedDirectionsUrl}
                   rel="noopener noreferrer"
                   target="_blank"
                   className="inline-flex items-center gap-2 text-[13px] font-semibold leading-none tracking-[-0.01em] text-primary transition-colors duration-200 hover:text-primary-strong sm:text-[13.5px]"
@@ -145,7 +119,18 @@ export function FaqSection() {
                   />
                   <span className="whitespace-nowrap">{t("getDirections")}</span>
                 </a>
-              </div>
+              ) : (
+                <div className="mt-2 flex items-start gap-2 text-[13px] leading-relaxed text-muted">
+                  <MapPin
+                    aria-hidden="true"
+                    className="mt-0.5 size-4 shrink-0 text-muted"
+                    strokeWidth={1.9}
+                  />
+                  <span className="whitespace-nowrap">
+                    {t("locationDirectionsDisabledNote")}
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -154,17 +139,6 @@ export function FaqSection() {
           <p className="text-[15.5px] leading-[1.72] text-ink sm:text-[16.5px]">
             {t("faqCallToAction")}
           </p>
-          <a
-            href={hospital.phoneHref}
-            className="mt-3 inline-flex items-center gap-2 font-display text-[20px] font-semibold leading-none tracking-[-0.01em] text-primary transition-colors duration-200 hover:text-primary-strong sm:text-[22px]"
-          >
-            <Phone
-              aria-hidden="true"
-              className="size-5 shrink-0 text-primary sm:size-6"
-              strokeWidth={1.9}
-            />
-            <span className="whitespace-nowrap">{hospital.phoneDisplay}</span>
-          </a>
         </div>
       </div>
     </section>
@@ -225,8 +199,4 @@ function FaqItem({
       </div>
     </div>
   );
-}
-
-function googleMapsDirectionsUrl(): string {
-  return googleMaps.directionsUrl;
 }

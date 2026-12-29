@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ChevronRight, MapPin } from "lucide-react";
-import { hospital, primaryNavigation } from "@/lib/site";
+import { ChevronRight, Info, MapPin } from "lucide-react";
+import { hospital, primaryNavigation, demoMode } from "@/lib/site";
 import { Logo } from "./Logo";
 import { useLanguage } from "@/lib/language";
 
@@ -120,6 +120,16 @@ export function Footer() {
                 ))}
               </address>
             </div>
+            {demoMode && (
+              <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-white/50">
+                <Info
+                  aria-hidden="true"
+                  className="mt-0.5 size-3.5 shrink-0 text-accent"
+                  strokeWidth={1.8}
+                />
+                <span>{t("locationAddressNote")}</span>
+              </p>
+            )}
           </div>
         </div>
 
