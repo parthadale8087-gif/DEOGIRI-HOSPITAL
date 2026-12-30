@@ -226,24 +226,26 @@ export const hospital = {
  * Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road,
  * Georai (Gevrai), Beed, Maharashtra 431127, India.
  *
- * The Google Maps Place ID and Plus Code below are candidate identifiers
- * only. They have NOT been independently verified against a live Google Maps
- * listing, so they are intentionally NOT used to build map links. All map
- * links are address-based so they cannot resolve to Sub District Hospital,
- * Georai or any other listing.
+ * The Google Maps Place ID and Plus Code below were independently verified
+ * against the live Google Maps listing: Place ID
+ * `ChIJS9yrybzZ2jsRh-H-7_6vo6Y` resolves to "Deogiri Surgical & Genral
+ * Hospital" (Google's listing name) at 7Q62+7M6, Aurangabad – Solapur Hwy,
+ * near Shiv Sena Bhavan, Gevrai, Maharashtra 431127, with the approved main
+ * hospital number +91 90676 86975. This is Deogiri Hospital in Georai
+ * (Gevrai), not Sub District Hospital, Georai.
  */
 export const hospitalMapAddress =
   "Deogiri Hospital, General & Surgical Trauma, Saraswati Colony No. 1, Near Shiv Sena Office, Beed–Jalna Road, Georai (Gevrai), Beed, Maharashtra 431127, India";
 
-/** Candidate Google Maps Place ID (unverified — not used in map links). */
+/** Verified Google Maps Place ID for Deogiri Hospital, Georai (Gevrai). */
 export const googleMapsPlaceId = "ChIJS9yrybzZ2jsRh-H-7_6vo6Y";
 
-/** Candidate Google Maps Plus Code (unverified — not used in map links). */
+/** Verified Google Maps Plus Code for Deogiri Hospital, Georai (Gevrai). */
 export const googleMapsPlusCode = "7Q62+7M6";
 
 /**
- * Builds an address-based Google Maps place search URL. No Place ID is bound,
- * so the result is an address search rather than a verified entrance pin.
+ * Builds the Google Maps place search URL using the canonical address text
+ * bound to the verified Place ID via `query_place_id`.
  */
 export function googleMapsSearchUrl(
   address: string = hospitalMapAddress,
@@ -252,14 +254,15 @@ export function googleMapsSearchUrl(
   url.search = new URLSearchParams({
     api: "1",
     query: address,
+    query_place_id: googleMapsPlaceId,
   }).toString();
   return url.toString();
 }
 
 /**
- * Builds an address-based Google Maps directions URL. No Place ID is bound
- * and no invented origin is used — Google Maps uses the visitor's current
- * location as the origin.
+ * Builds the Google Maps directions URL using the canonical address text
+ * bound to the verified Place ID via `destination_place_id`. No invented
+ * origin — Google Maps uses the visitor's current location.
  */
 export function googleMapsDirectionsUrl(
   address: string = hospitalMapAddress,
@@ -268,23 +271,54 @@ export function googleMapsDirectionsUrl(
   url.search = new URLSearchParams({
     api: "1",
     destination: address,
+    destination_place_id: googleMapsPlaceId,
   }).toString();
   return url.toString();
 }
 
-/** Address-based Google Maps embed preview (no Place ID, no API key). */
-export const googleMapsEmbedUrl = `https://www.google.com/maps/search/?output=embed&q=${encodeURIComponent(
-  hospitalMapAddress,
-)}`;
+/**
+ * Optional browser-restricted Google Maps Embed API key.
+ *
+ * When configured, the official Maps Embed API (`/maps/embed/v1/place`) is
+ * used with the verified Place ID. When absent, the keyless address-based
+ * Google Maps embed is used instead; it was verified in a real browser to
+ * resolve to Deogiri Hospital's Google Maps listing in Georai (Gevrai).
+ */
+const googleMapsEmbedApiKey =
+  process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY?.trim();
 
 /**
- * Google Maps destination for the hospital.
+ * Live Google Maps embed URL for the Location section.
  *
- * Map links are address-based. The Place ID is NOT independently verified, so
- * the map preview is explicitly not labelled as a verified entrance pin.
+ * - With `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY`: Google Maps Embed API
+ *   `place` mode using the verified Place ID.
+ * - Without a key: keyless address-based embed using the complete hospital
+ *   address. `q=place_id:...` is intentionally NOT used in the keyless embed
+ *   because that variant renders world-scale rather than a locality view.
+ */
+export const googleMapsEmbedUrl = (() => {
+  if (googleMapsEmbedApiKey) {
+    const url = new URL("https://www.google.com/maps/embed/v1/place");
+    url.search = new URLSearchParams({
+      key: googleMapsEmbedApiKey,
+      q: `place_id:${googleMapsPlaceId}`,
+    }).toString();
+    return url.toString();
+  }
+
+  const url = new URL("https://maps.google.com/maps");
+  url.search = new URLSearchParams({
+    q: hospitalMapAddress,
+    output: "embed",
+  }).toString();
+  return url.toString();
+})();
+
+/**
+ * Google Maps destination for the hospital (independently verified listing).
  */
 export const googleMaps = {
-  verificationStatus: "needsConfirmation" as VerificationStatus,
+  verificationStatus: "approved" as VerificationStatus,
   placeId: googleMapsPlaceId,
   placeUrl: googleMapsSearchUrl(),
   directionsUrl: googleMapsDirectionsUrl(),

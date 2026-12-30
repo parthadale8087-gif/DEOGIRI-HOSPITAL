@@ -117,17 +117,42 @@
    ========================================================================== */
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    /* Clears the sticky header (incl. its border) with a little breathing room. */
-    scroll-padding-top: 5.5rem;
-    -webkit-text-size-adjust: 100%;
+  /* Sticky header height per breakpoint — mirrors the header classes
+     (h-[70px], xs:h-[76px], sm:h-[82px], nav:h-[92px], xl:h-[96px]) so anchor
+     navigation always clears the header with consistent breathing room. */
+  :root {
+    --header-height: 70px;
   }
 
-  @media (width >= 1200px) {
-    html {
-      scroll-padding-top: 7rem;
+  @media (width >= 23.75rem) {
+    :root {
+      --header-height: 76px;
     }
+  }
+
+  @media (width >= 40rem) {
+    :root {
+      --header-height: 82px;
+    }
+  }
+
+  @media (width >= 75rem) {
+    :root {
+      --header-height: 92px;
+    }
+  }
+
+  @media (width >= 80rem) {
+    :root {
+      --header-height: 96px;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Clears the sticky header (incl. its border) with consistent 1rem room. */
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
   }
 
   body {

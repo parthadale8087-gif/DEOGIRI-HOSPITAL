@@ -213,17 +213,10 @@ export const translations: Record<Language, Record<string, string>> = {
     locationMapEyebrow: "Map Preview",
     locationMapHeading: "Find Our Hospital on Google Maps",
     locationMapTitle: "Deogiri Hospital location",
-    locationMapPendingBadge: "Address-based map",
-    locationMapPending:
-      "Map preview shows Deogiri Hospital's address on Google Maps.",
-    locationMapPendingDetail:
-      "The map is centred on the publicly listed address. An exact entrance pin has not been independently verified, so this is an address-based map rather than a verified Place ID pin.",
-    locationVerifiedLabel: "Verified on Google Maps",
     locationDirectionsNote:
-      "Directions use Deogiri Hospital's publicly listed address on Google Maps. Please confirm the exact entrance with the hospital.",
-    locationVerifiedNote:
-      "Map preview shows Deogiri Hospital's address on Google Maps. Confirm the exact entrance with the hospital.",
+      "Map and directions use Deogiri Hospital's Google Maps listing in Georai (Gevrai). Please confirm the exact entrance with the hospital.",
     getDirections: "Get Directions",
+    openInGoogleMaps: "Open in Google Maps",
     contactInfoLabel: "Contact information",
     contactInfoNotice:
       "The number below is active for calls and WhatsApp. The other directory-listed number awaits hospital confirmation before it is used for calls or WhatsApp.",
@@ -480,19 +473,11 @@ export const translations: Record<Language, Record<string, string>> = {
     locationAddressNote: "पत्ता सार्वजनिक नोंदीत आहे.",
     locationMapEyebrow: "मॅप पूर्वावलोकन",
     locationMapHeading: "गूगल मॅप्सवर आमचे हॉस्पिटल शोधा",
-    locationMapPendingBadge: "स्थान प्रतीक्षेत",
-    locationMapPending: "खऱ्या गूगल मॅप्स स्थानाची पुष्टी हॉस्पिटलच्या प्रतीक्षेत आहे.",
-    locationMapPendingDetail:
-      "हॉस्पिटलचे अचूक मॅप पिन व प्रवेशद्वार अद्याप पडताळलेले नाहीत. हा मॅप पत्त्यावर आधारित असून खऱ्या प्रवेशद्वाराची पुष्टी हॉस्पिटलशी करा.",
     locationMapTitle: "देवगिरी हॉस्पिटल स्थान",
-    locationVerifiedLabel: "गूगल मॅप्सवर पडताळलेले",
-    locationDirectionsDisabledNote:
-      "दिशा मिळवा (Get Directions) हॉस्पिटलद्वारे खऱ्या मॅप स्थानाची पुष्टी केल्यावर सक्षम केले जाईल.",
     locationDirectionsNote:
-      "दिशांसाठी देवगिरी हॉस्पिटलच्या पत्त्यावर आधारित गूगल मॅप्स माहिती वापरली जाते. कृपया हॉस्पिटलशी अचूक प्रवेशद्वाराची पुष्टी करा.",
-    locationVerifiedNote:
-      "मॅप पूर्वावलोकन देवगिरी हॉस्पिटलच्या पत्त्यावर आधारित आहे. अचूक प्रवेशद्वाराची पुष्टी हॉस्पिटलशी करा.",
+      "नकाशा व दिशा गेवराई (Gevrai) येथील देवगिरी हॉस्पिटलच्या गूगल मॅप्स सूचीवर आधारित आहेत. कृपया हॉस्पिटलशी अचूक प्रवेशद्वाराची पुष्टी करा.",
     getDirections: "दिशा मिळवा",
+    openInGoogleMaps: "गूगल मॅप्समध्ये उघडा",
     contactInfoLabel: "संपर्क माहिती",
     contactInfoNotice:
       "खालील क्रमांक कॉल व व्हॉट्सअपसाठी सक्रिय आहे. इतर सार्वजनिक नोंदीचा क्रमांक हॉस्पिटलच्या पुष्टीच्या प्रतीक्षेत आहे, त्यानंतरच तो कॉल किंवा व्हॉट्सअपसाठी वापरला जाईल.",

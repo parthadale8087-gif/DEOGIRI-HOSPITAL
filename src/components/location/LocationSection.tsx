@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ExternalLink,
   Hospital,
   Info,
   Map as MapIcon,
@@ -8,29 +9,32 @@ import {
   Navigation,
 } from "lucide-react";
 import {
-  googleMaps,
   googleMapsDirectionsUrl,
+  googleMapsEmbedUrl,
+  googleMapsSearchUrl,
   hospital,
   hospitalMapAddress,
 } from "@/lib/site";
 import { SectionHeader } from "@/components/shared/SectionHeader";
-import { pillButtonBase, primaryPill } from "@/lib/styles";
+import {
+  pillButtonBase,
+  primaryPill,
+  secondaryPill,
+} from "@/lib/styles";
 import { useLanguage } from "@/lib/language";
 
 /**
  * Location section (#location).
  *
  * Presents the hospital name, publicly listed address and location information
- * in a structured card beside a Google Maps preview centred on the verified
- * Deogiri Hospital Place ID. A functional Get Directions button opens Google
- * Maps directions to the verified listing. No invented coordinates or fallback
- * pins are used.
+ * in a structured card beside a live, interactive Google Maps embed. The
+ * embed uses the keyless address-based map unless a browser-restricted Maps
+ * Embed API key is configured. Get Directions and Open in Google Maps are
+ * bound to the independently verified Deogiri Hospital listing. No invented
+ * coordinates or placeholder map are used.
  */
 export function LocationSection() {
   const { t } = useLanguage();
-
-  const mapApproved = googleMaps.verificationStatus === "approved";
-  const embedUrl = googleMaps.embedUrl;
 
   /** Canonical publicly listed address as display lines for the location card. */
   const addressLines = hospitalMapAddress.split(",").map((part) =>
@@ -54,9 +58,9 @@ export function LocationSection() {
           {t("locationSupporting")}
         </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 lg:mt-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-stretch lg:gap-6 xl:gap-7">
+        <div className="mt-8 grid grid-cols-1 gap-5 lg:mt-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-6 xl:gap-7">
           {/* Location information card */}
-          <article className="flex h-full flex-col rounded-[28px] border border-line bg-white p-6 shadow-panel ring-1 ring-navy/[0.04] sm:p-8">
+          <article className="flex flex-col rounded-[28px] border border-line bg-white p-6 shadow-panel ring-1 ring-navy/[0.04] sm:p-8">
             <div className="flex items-start gap-3.5">
               <span
                 aria-hidden="true"
@@ -102,90 +106,75 @@ export function LocationSection() {
                 {t("locationAddressNote")}
               </p>
             </div>
-
-            <p className="mt-auto border-t border-line pt-5 text-[12px] leading-relaxed text-muted [margin-top:1.5rem]">
-              {t("locationAddressNote")}
-            </p>
           </article>
 
-          {/* Map preview + directions card */}
-          <div className="flex h-full flex-col rounded-[28px] border border-line bg-white p-6 shadow-panel ring-1 ring-navy/[0.04] sm:p-8">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="flex items-start gap-3">
-                <span
-                  aria-hidden="true"
-                  className="flex size-10 shrink-0 items-center justify-center rounded-full bg-tint text-accent-strong ring-1 ring-accent/20"
-                >
-                  <MapIcon className="size-4" strokeWidth={1.9} />
-                </span>
-                <div>
-                  <p className="text-[10px] font-bold uppercase leading-none tracking-[0.13em] text-accent-strong sm:text-[10.5px]">
-                    {t("locationMapEyebrow")}
-                  </p>
-                  <h3 className="mt-1.5 font-display text-[clamp(1.35rem,4vw,1.65rem)] font-semibold leading-[1.12] tracking-[-0.015em] text-navy">
-                    {t("locationMapHeading")}
-                  </h3>
-                </div>
+          {/* Live Google Maps embed + directions card */}
+          <div className="flex min-w-0 flex-col rounded-[28px] border border-line bg-white p-6 shadow-panel ring-1 ring-navy/[0.04] sm:p-8">
+            <div className="flex items-start gap-3">
+              <span
+                aria-hidden="true"
+                className="flex size-10 shrink-0 items-center justify-center rounded-full bg-tint text-accent-strong ring-1 ring-accent/20"
+              >
+                <MapIcon className="size-4" strokeWidth={1.9} />
+              </span>
+              <div>
+                <p className="text-[10px] font-bold uppercase leading-none tracking-[0.13em] text-accent-strong sm:text-[10.5px]">
+                  {t("locationMapEyebrow")}
+                </p>
+                <h3 className="mt-1.5 font-display text-[clamp(1.35rem,4vw,1.65rem)] font-semibold leading-[1.12] tracking-[-0.015em] text-navy">
+                  {t("locationMapHeading")}
+                </h3>
               </div>
-
-              {!mapApproved ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-tint/60 px-3 py-1.5 text-[8.5px] font-bold uppercase leading-[1.4] tracking-[0.1em] text-accent-strong sm:text-[9px]">
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 shrink-0 rounded-full bg-accent"
-                  />
-                  {t("locationMapPendingBadge")}
-                </span>
-              ) : null}
             </div>
 
             <div className="mt-5 flex-1">
-              {mapApproved && embedUrl ? (
-                <div className="overflow-hidden rounded-[22px] border border-line bg-mist">
-                  <iframe
-                    src={embedUrl}
-                    title={`${t("locationMapTitle")} — ${hospital.name}`}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    allowFullScreen
-                    className="block min-h-[260px] w-full border-0 sm:min-h-[300px]"
-                  />
-                </div>
-              ) : (
-                <div className="flex min-h-[250px] flex-col items-center justify-center rounded-[22px] border border-line bg-mist px-5 py-9 text-center sm:min-h-[290px]">
-                  <span
-                    aria-hidden="true"
-                    className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-accent-strong shadow-panel ring-1 ring-accent/15"
-                  >
-                    <MapIcon className="size-[22px]" strokeWidth={1.8} />
-                  </span>
-                  <p className="mt-4 max-w-[22rem] font-display text-[18px] font-semibold leading-[1.25] tracking-[-0.01em] text-navy sm:text-[19px]">
-                    {t("locationMapPending")}
-                  </p>
-                  <p className="mt-2 max-w-[25rem] text-[13px] leading-relaxed text-muted">
-                    {t("locationMapPendingDetail")}
-                  </p>
-                </div>
-              )}
+              <div className="overflow-hidden rounded-[22px] border border-line bg-mist">
+                <iframe
+                  src={googleMapsEmbedUrl}
+                  title={`${t("locationMapTitle")} — ${hospital.name}`}
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  className="block h-[280px] w-full border-0 sm:h-[320px] lg:h-[350px]"
+                />
+              </div>
             </div>
 
             <div className="mt-5 border-t border-line pt-5">
-              <a
-                href={googleMapsDirectionsUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${t("getDirections")} — ${hospital.name} (Google Maps)`}
-                className={`${pillButtonBase} ${primaryPill} min-h-[50px] w-full shrink-0 gap-2.5 px-6 text-[11.5px] sm:w-auto sm:px-7`}
-              >
-                <Navigation
-                  aria-hidden="true"
-                  className="size-[17px] shrink-0"
-                  strokeWidth={2}
-                />
-                <span className="whitespace-nowrap">
-                  {t("getDirections")}
-                </span>
-              </a>
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+                <a
+                  href={googleMapsDirectionsUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t("getDirections")} — ${hospital.name} (Google Maps)`}
+                  className={`${pillButtonBase} ${primaryPill} min-h-[50px] w-full shrink-0 gap-2.5 px-6 text-[11.5px] sm:w-auto sm:px-7`}
+                >
+                  <Navigation
+                    aria-hidden="true"
+                    className="size-[17px] shrink-0"
+                    strokeWidth={2}
+                  />
+                  <span className="whitespace-nowrap">
+                    {t("getDirections")}
+                  </span>
+                </a>
+                <a
+                  href={googleMapsSearchUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t("openInGoogleMaps")} — ${hospital.name} (Google Maps)`}
+                  className={`${pillButtonBase} ${secondaryPill} min-h-[50px] w-full shrink-0 gap-2.5 px-6 text-[11.5px] sm:w-auto sm:px-7`}
+                >
+                  <ExternalLink
+                    aria-hidden="true"
+                    className="size-[15px] shrink-0 text-accent-strong"
+                    strokeWidth={2}
+                  />
+                  <span className="whitespace-nowrap">
+                    {t("openInGoogleMaps")}
+                  </span>
+                </a>
+              </div>
               <p
                 id="location-directions-note"
                 className="mt-3 flex items-start gap-2 text-[12.5px] leading-relaxed text-muted"
